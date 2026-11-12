@@ -1,0 +1,44 @@
+name: afm-kz-securecode
+x-common: &common
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  tmpfs: [/tmp:mode=1777]
+  working_dir: /tmp
+  restart: "no"
+services:
+  semgrep:
+    <<: *common
+    image: semgrep/semgrep:1.145.0
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    network_mode: none
+    environment:
+      HOME: /tmp
+      SEMGREP_SEND_METRICS: "off"
+      SEMGREP_ENABLE_VERSION_CHECK: "0"
+    volumes:
+      - ${SOURCE_DIR:-./examples/java-demo}:/src:ro
+      - ./rules:/rules:ro
+      - ${REPORTS_DIR:-./reports}:/reports
+      - ./scripts:/scripts:ro
+    entrypoint: [semgrep]
+    command: [scan, --config, /rules/java-security.yaml, --metrics=off, --disable-version-check, --strict, --json, --output, /reports/semgrep.json, /src]
+  trivy:
+    <<: *common
+    image: aquasec/trivy:0.69.3
+    volumes:
+      - ${SOURCE_DIR:-./examples/java-demo}:/src:ro
+      - ${REPORTS_DIR:-./reports}:/reports
+      - trivy-cache:/cache
+    command: [fs, --scanners, vuln, --exit-code, "0", --cache-dir, /cache, --format, json, --output, /reports/trivy.json, /src]
+  gitleaks:
+    <<: *common
+    image: zricethezav/gitleaks:v8.30.0
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    network_mode: none
+    volumes:
+      - ${SOURCE_DIR:-./examples/java-demo}:/src:ro
+      - ${REPORTS_DIR:-./reports}:/reports
+    command: [dir, /src, --redact=100, --exit-code, "10", --report-format, json, --report-path, /reports/gitleaks.json, --no-banner, --log-level, error]
+volumes:
+  trivy-cache:

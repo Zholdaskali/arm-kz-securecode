@@ -1,0 +1,318 @@
+# Local Java review rules, version 2.0.0. Authored for SecureCode.
+rules:
+  - id: "java-insecure-md5"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: MD5 для хеширования. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-327"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "java.security.MessageDigest.getInstance(\"MD5\")"
+  - id: "java-insecure-sha1"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: SHA-1 для хеширования. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-327"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "java.security.MessageDigest.getInstance(\"SHA-1\")"
+      - pattern: "java.security.MessageDigest.getInstance(\"SHA1\")"
+  - id: "java-weak-cipher"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Устаревший алгоритм шифрования. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-327"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    patterns:
+      - pattern: "javax.crypto.Cipher.getInstance($ALG)"
+      - metavariable-regex:
+          metavariable: "$ALG"
+          regex: "(?i)^\"(?:DES|DESede|RC2|RC4|ARCFOUR|Blowfish)(?:/[^\"]*)?\"$"
+  - id: "java-ecb-cipher"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: ECB или неявный режим AES. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-327"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    patterns:
+      - pattern: "javax.crypto.Cipher.getInstance($ALG)"
+      - metavariable-regex:
+          metavariable: "$ALG"
+          regex: "(?i)^\"(?:AES|AES/ECB/[^\"]+)\"$"
+  - id: "java-predictable-random"
+    languages:
+      - "java"
+    severity: "INFO"
+    message: "Возможная проблема: Некриптографический генератор случайных чисел. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-338"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "new java.util.Random(...)"
+  - id: "java-native-deserialization"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Нативная десериализация Java. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-502"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "(java.io.ObjectInputStream $STREAM).readObject()"
+  - id: "java-xxe-doctype-enabled"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Разрешён DOCTYPE в XML-парсере. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-611"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "$FACTORY.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", false)"
+  - id: "java-xxe-external-entities"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Разрешены внешние сущности XML. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-611"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "$FACTORY.setFeature(\"http://xml.org/sax/features/external-general-entities\", true)"
+      - pattern: "$FACTORY.setFeature(\"http://xml.org/sax/features/external-parameter-entities\", true)"
+  - id: "java-tls-hostname-verification-disabled"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Проверка имени TLS-сервера всегда успешна. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-295"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "$CONN.setHostnameVerifier(($HOST, $SESSION) -> true)"
+      - pattern: "javax.net.ssl.HttpsURLConnection.setDefaultHostnameVerifier(($HOST, $SESSION) -> true)"
+  - id: "java-tls-trust-all-certificates"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Пустая проверка сертификата сервера. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-295"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "public void checkServerTrusted(java.security.cert.X509Certificate[] $CHAIN, String $AUTH) { }"
+  - id: "java-cookie-httponly-disabled"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: HttpOnly явно отключён у cookie. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-1004"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "$COOKIE.setHttpOnly(false)"
+  - id: "java-cookie-secure-disabled"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Secure явно отключён у cookie. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-614"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "$COOKIE.setSecure(false)"
+  - id: "java-spring-csrf-disabled"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Защита CSRF отключена. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-352"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "$HTTP.csrf().disable()"
+      - pattern: "$HTTP.csrf($CSRF -> $CSRF.disable())"
+  - id: "java-spring-cors-wildcard"
+    languages:
+      - "java"
+    severity: "INFO"
+    message: "Возможная проблема: CORS разрешает произвольный origin. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-942"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "$CONFIG.allowedOrigins(\"*\")"
+      - pattern: "$CONFIG.addAllowedOrigin(\"*\")"
+      - pattern: "$CONFIG.allowedOriginPatterns(\"*\")"
+  - id: "java-sql-request-input"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Данные HTTP-запроса в SQL. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-89"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "taint-intraprocedural"
+    mode: "taint"
+    pattern-sources:
+      - pattern: "$REQUEST.getParameter(...)"
+      - pattern: "$REQUEST.getHeader(...)"
+      - pattern: "$REQUEST.getQueryString()"
+    pattern-sinks:
+      - patterns:
+          - pattern: "(java.sql.Statement $STMT).executeQuery($INPUT)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "(java.sql.Statement $STMT).executeUpdate($INPUT)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "(java.sql.Statement $STMT).execute($INPUT)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "(java.sql.Connection $CONN).prepareStatement($INPUT, ...)"
+          - focus-metavariable: "$INPUT"
+  - id: "java-command-request-input"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Данные HTTP-запроса в запуске процесса. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-78"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "taint-intraprocedural"
+    mode: "taint"
+    pattern-sources:
+      - pattern: "$REQUEST.getParameter(...)"
+      - pattern: "$REQUEST.getHeader(...)"
+      - pattern: "$REQUEST.getQueryString()"
+    pattern-sinks:
+      - patterns:
+          - pattern: "java.lang.Runtime.getRuntime().exec($INPUT, ...)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "Runtime.getRuntime().exec($INPUT, ...)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "new java.lang.ProcessBuilder($INPUT)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "new ProcessBuilder($INPUT)"
+          - focus-metavariable: "$INPUT"
+  - id: "java-path-request-input"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Данные HTTP-запроса в файловом пути. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-22"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "taint-intraprocedural"
+    mode: "taint"
+    pattern-sources:
+      - pattern: "$REQUEST.getParameter(...)"
+      - pattern: "$REQUEST.getHeader(...)"
+      - pattern: "$REQUEST.getQueryString()"
+    pattern-sinks:
+      - patterns:
+          - pattern: "new java.io.File($INPUT)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "new java.io.File($BASE, $INPUT)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "java.nio.file.Paths.get($INPUT, ...)"
+          - focus-metavariable: "$INPUT"
+  - id: "java-ssrf-request-input"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Данные HTTP-запроса в URL. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-918"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "taint-intraprocedural"
+    mode: "taint"
+    pattern-sources:
+      - pattern: "$REQUEST.getParameter(...)"
+      - pattern: "$REQUEST.getHeader(...)"
+      - pattern: "$REQUEST.getQueryString()"
+    pattern-sinks:
+      - patterns:
+          - pattern: "new java.net.URL($INPUT)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "java.net.URI.create($INPUT)"
+          - focus-metavariable: "$INPUT"
+  - id: "java-xss-request-input"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Данные HTTP-запроса в ответе без явного экранирования. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-79"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "taint-intraprocedural"
+    mode: "taint"
+    pattern-sources:
+      - pattern: "$REQUEST.getParameter(...)"
+      - pattern: "$REQUEST.getHeader(...)"
+      - pattern: "$REQUEST.getQueryString()"
+    pattern-sinks:
+      - patterns:
+          - pattern: "$RESPONSE.getWriter().print($INPUT)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "$RESPONSE.getWriter().println($INPUT)"
+          - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: "$RESPONSE.getWriter().write($INPUT)"
+          - focus-metavariable: "$INPUT"
+  - id: "java-weak-pbe"
+    languages:
+      - "java"
+    severity: "WARNING"
+    message: "Возможная проблема: Устаревшая схема PBE. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-327"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    patterns:
+      - pattern: "javax.crypto.SecretKeyFactory.getInstance($ALG)"
+      - metavariable-regex:
+          metavariable: "$ALG"
+          regex: "(?i)^\"PBEWith(?:MD5|SHA1)And(?:DES|DESede|RC2).*\"$"

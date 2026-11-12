@@ -1,0 +1,14 @@
+reports/*
+!reports/.gitkeep
+.env
+.DS_Store
+__pycache__/
+
+# Local configuration and projects supplied for analysis
+.env.*
+!.env.example
+/source/
+
+# Java build output
+target/
+*.class
