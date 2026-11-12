@@ -123,7 +123,7 @@ def run_one(name, env, folder, run_id, timeout):
     except subprocess.TimeoutExpired:
         status['reason'] = 'timeout'
     except (OSError, ValueError, TypeError, KeyError):
-        status['reason'] = 'invalid_report_or_empty_coverage'
+        status.update(status='technical_error', reason='invalid_report_or_empty_coverage')
     finally:
         # A killed Compose client is not proof that its container stopped.
         try:

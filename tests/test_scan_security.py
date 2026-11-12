@@ -51,6 +51,17 @@ class ScanSecurityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate('trivy', trivy)
 
+    def test_missing_language_coverage_sets_scanner_technical_error(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            data = {'results': [], 'errors': [], 'paths': {'scanned': ['/src/App.java']}}
+            (p / 'semgrep.json').write_text(json.dumps(data))
+            with patch('run_scan.compose', return_value=subprocess.CompletedProcess([], 0)):
+                with patch('run_scan.subprocess.run'):
+                    status = run_one('semgrep', {'SCAN_LANGUAGES': '["java", "python"]'}, p, 'coverage-test', 10)
+            self.assertEqual(status['status'], 'technical_error')
+            self.assertEqual(status['reason'], 'invalid_report_or_empty_coverage')
+
     def test_timeout_removes_named_container_and_records_failure(self):
         with tempfile.TemporaryDirectory() as folder:
             with patch('run_scan.compose', side_effect=subprocess.TimeoutExpired('docker', 1)):
