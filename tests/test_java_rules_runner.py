@@ -15,13 +15,13 @@ class JavaRuleTests(unittest.TestCase):
         catalog = json.loads((ROOT / 'rules/catalog.json').read_text())
         positive, negative = expectations(ROOT / 'tests/java-rules', set(catalog['rules']))
         self.assertEqual(len(catalog['rules']), 20)
-        self.assertEqual(len(positive), 36)
-        self.assertEqual(len(negative), 20)
+        self.assertEqual(len(positive), 49)
+        self.assertEqual(len(negative), 22)
 
     def test_misses_false_positives_and_unannotated_results_are_distinct(self):
         positive = {('java-example', 'Example.java', 10)}
         negative = {('java-example', 'Example.java', 20)}
-        data = {'results': [], 'errors': []}
+        data = {'results': [], 'errors': [], 'paths': {'scanned': ['/src/Example.java']}}
         self.assertEqual(compare(data, positive, negative), (positive, set(), set()))
         data['results'] = [dict(check_id='rules.java-example', path='/src/Example.java', start={'line': line})
                            for line in (20, 30)]

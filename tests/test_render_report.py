@@ -13,7 +13,7 @@ class ReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)
             data = {
-                'semgrep': {'results': [], 'errors': []},
+                'semgrep': {'results': [], 'errors': [], 'paths': {'scanned': ['/src/Example.java']}},
                 'trivy': {'SchemaVersion': 2, 'ArtifactName': '/src', 'ArtifactType': 'filesystem',
                           'Results': [{'Target': 'pom.xml', 'Vulnerabilities': [
                               {'VulnerabilityID': 'CVE-TEST', 'PkgName': 'demo', 'Severity': 'HIGH'}]}]},

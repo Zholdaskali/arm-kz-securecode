@@ -18,7 +18,7 @@ from self_test import assess, run_locked
 class TrapTests(unittest.TestCase):
     def test_empty_reports_fail_positive_tests(self):
         reports = {
-            'semgrep': {'results': [], 'errors': []},
+            'semgrep': {'results': [], 'errors': [], 'paths': {'scanned': ['/src/Example.java']}},
             'trivy': {'SchemaVersion': 2, 'ArtifactType': 'filesystem', 'ArtifactName': '/src'},
             'gitleaks': [],
         }
@@ -29,7 +29,7 @@ class TrapTests(unittest.TestCase):
 
     def test_missed_traps_are_reported_and_exit_nonzero(self):
         empty = {
-            'semgrep': {'results': [], 'errors': []},
+            'semgrep': {'results': [], 'errors': [], 'paths': {'scanned': ['/src/Example.java']}},
             'trivy': {'SchemaVersion': 2, 'ArtifactType': 'filesystem', 'ArtifactName': '/src'},
             'gitleaks': [],
         }

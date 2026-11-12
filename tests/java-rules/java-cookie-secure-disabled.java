@@ -9,4 +9,13 @@ class RuleExample {
         // ok: java-cookie-secure-disabled
         cookie.setSecure(true);
     }
+    void unrelated(DemoConfiguration config) {
+        // ok: java-cookie-secure-disabled
+        config.setSecure(false);
+    }
+    static class DemoConfiguration { void setSecure(boolean value) {} }
+    void legacy(javax.servlet.http.Cookie cookie) {
+        // ruleid: java-cookie-secure-disabled
+        cookie.setSecure(false);
+    }
 }

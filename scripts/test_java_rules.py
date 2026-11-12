@@ -46,6 +46,7 @@ def run():
     os.umask(0o077)
     folder = ROOT / 'reports/java-rules'
     folder.mkdir(parents=True, exist_ok=True)
+    folder.chmod(0o700)
     lock = folder / '.lock'
     try:
         lock.mkdir()

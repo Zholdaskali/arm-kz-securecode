@@ -18,4 +18,14 @@ class RuleExample {
         // ruleid: java-sql-request-input
         statement.executeQuery(sql);
     }
+    void spring(@org.springframework.web.bind.annotation.RequestParam String name, java.sql.Connection connection) throws Exception {
+        String sql = "SELECT id FROM users WHERE name='" + name + "'";
+        // ruleid: java-sql-request-input
+        connection.prepareStatement(sql);
+    }
+    void bound(@org.springframework.web.bind.annotation.RequestParam String name, java.sql.Connection connection) throws Exception {
+        // ok: java-sql-request-input
+        java.sql.PreparedStatement query = connection.prepareStatement("SELECT id FROM users WHERE name=?");
+        query.setString(1, name);
+    }
 }

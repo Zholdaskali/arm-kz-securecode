@@ -30,6 +30,18 @@ def render(reports, output, technical_failure=False):
              'Это предположения автоматических сканеров, а не подтверждённые ошибки. '
              'Для каждого пункта нужно проверить контекст и применимость вручную.', '',
              'Фрагменты исходного кода и значения возможных секретов в этот отчёт не включаются.', '']
+    manifest_path = reports / 'run.json'
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text())
+        lines += [f"Запуск: {safe(manifest.get('run_id', 'не указан'))}.", '',
+                  f"Источник: {safe(manifest.get('source', 'не указан'))}.", '',
+                  f"Начало (UTC): {safe(manifest.get('started_at', 'не указано'))}.", '',
+                  f"Снимок SHA-256: {safe(manifest.get('snapshot', {}).get('sha256', 'не указан'))}.", '',
+                  f"Java-файлов в снимке: {manifest.get('snapshot', {}).get('java_files', 'не указано')}.", '',
+                  f"Git commit источника: {safe(manifest.get('git', {}).get('commit') or 'Git не определён')}. "
+                  f"Изменения в рабочем дереве: {safe(manifest.get('git', {}).get('dirty'))}.", '',
+                  'Подробный статус, версии и коды инструментов: run.json.', '']
+        technical_failure |= manifest.get('status') != 'complete'
     failed = technical_failure
     if technical_failure:
         lines += ['**Сканирование неполное:** один или несколько инструментов завершились с технической ошибкой. '
@@ -49,6 +61,8 @@ def render(reports, output, technical_failure=False):
             lines += ['Сканер не сообщил о потенциальных проблемах в пределах выполненной проверки. '
                       'Это не гарантирует их отсутствия.', '']
         if name == 'semgrep':
+            lines += [f"Фактически просмотрено файлов: {len(data['paths']['scanned'])}.", '',
+                      'Исключения проекта могут уменьшать покрытие; число просмотренных файлов не означает полный анализ.', '']
             for item in data['results']:
                 lines += [f"### Возможная проблема: {safe(item['check_id'])}", '',
                           f"Место: {location(item['path'], item['start'].get('line'))}.", '',

@@ -16,4 +16,8 @@ class RuleExample {
         // ruleid: java-path-request-input
         java.nio.file.Paths.get(name);
     }
+    void spring(@org.springframework.web.bind.annotation.PathVariable String file) throws Exception {
+        // ruleid: java-path-request-input
+        new java.io.File("/srv/data", file);
+    }
 }

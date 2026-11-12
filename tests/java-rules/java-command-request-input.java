@@ -21,4 +21,35 @@ class RuleExample {
         // ruleid: java-command-request-input
         java.lang.Runtime.getRuntime().exec(cmd);
     }
+    void spring(@org.springframework.web.bind.annotation.RequestParam String command) throws Exception {
+        // ruleid: java-command-request-input
+        Runtime.getRuntime().exec(command);
+    }
+    void springNamed(@org.springframework.web.bind.annotation.RequestParam("cmd") String command) throws Exception {
+        // ruleid: java-command-request-input
+        Runtime.getRuntime().exec(command);
+    }
+    void shell(jakarta.servlet.http.HttpServletRequest request) throws Exception {
+        String cmd = request.getParameter("cmd");
+        // ruleid: java-command-request-input
+        new ProcessBuilder("/bin/sh", "-c", cmd);
+    }
+    void alias(jakarta.servlet.http.HttpServletRequest request) throws Exception {
+        String cmd = request.getParameter("cmd");
+        Runtime runtime = Runtime.getRuntime();
+        // ruleid: java-command-request-input
+        runtime.exec(cmd);
+    }
+    void body(@org.springframework.web.bind.annotation.RequestBody String command) throws Exception {
+        // ruleid: java-command-request-input
+        Runtime.getRuntime().exec(command);
+    }
+    void header(@org.springframework.web.bind.annotation.RequestHeader String command) throws Exception {
+        // ruleid: java-command-request-input
+        Runtime.getRuntime().exec(command);
+    }
+    void path(@org.springframework.web.bind.annotation.PathVariable String command) throws Exception {
+        // ruleid: java-command-request-input
+        Runtime.getRuntime().exec(command);
+    }
 }

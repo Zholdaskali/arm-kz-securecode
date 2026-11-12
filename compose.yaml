@@ -6,10 +6,13 @@ x-common: &common
   tmpfs: [/tmp:mode=1777]
   working_dir: /tmp
   restart: "no"
+  cpus: 2
+  mem_limit: 2g
+  pids_limit: 256
 services:
   semgrep:
     <<: *common
-    image: semgrep/semgrep:1.145.0
+    image: semgrep/semgrep:1.145.0@sha256:b68f9b68483955b85042dac7b4533757779625a02dcf91e470da4c2df1b430be
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     network_mode: none
     environment:
@@ -17,27 +20,42 @@ services:
       SEMGREP_SEND_METRICS: "off"
       SEMGREP_ENABLE_VERSION_CHECK: "0"
     volumes:
-      - ${SOURCE_DIR:-./examples/java-demo}:/src:ro
+      - type: bind
+        source: ${SOURCE_DIR:-./examples/java-demo}
+        target: /src
+        read_only: true
+        bind:
+          create_host_path: false
       - ./rules:/rules:ro
       - ${REPORTS_DIR:-./reports}:/reports
       - ./scripts:/scripts:ro
     entrypoint: [semgrep]
-    command: [scan, --config, /rules/java-security.yaml, --metrics=off, --disable-version-check, --strict, --json, --output, /reports/semgrep.json, /src]
+    command: [scan, --jobs, "2", --config, /rules/java-security.yaml, --metrics=off, --disable-version-check, --strict, --json, --output, /reports/semgrep.json, /src]
   trivy:
     <<: *common
-    image: aquasec/trivy:0.69.3
+    image: aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c
     volumes:
-      - ${SOURCE_DIR:-./examples/java-demo}:/src:ro
+      - type: bind
+        source: ${SOURCE_DIR:-./examples/java-demo}
+        target: /src
+        read_only: true
+        bind:
+          create_host_path: false
       - ${REPORTS_DIR:-./reports}:/reports
       - trivy-cache:/cache
     command: [fs, --scanners, vuln, --exit-code, "0", --cache-dir, /cache, --format, json, --output, /reports/trivy.json, /src]
   gitleaks:
     <<: *common
-    image: zricethezav/gitleaks:v8.30.0
+    image: zricethezav/gitleaks:v8.30.0@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     network_mode: none
     volumes:
-      - ${SOURCE_DIR:-./examples/java-demo}:/src:ro
+      - type: bind
+        source: ${SOURCE_DIR:-./examples/java-demo}
+        target: /src
+        read_only: true
+        bind:
+          create_host_path: false
       - ${REPORTS_DIR:-./reports}:/reports
     command: [dir, /src, --redact=100, --exit-code, "10", --report-format, json, --report-path, /reports/gitleaks.json, --no-banner, --log-level, error]
 volumes:

@@ -13,4 +13,8 @@ class RuleExample {
         // ruleid: java-insecure-md5
         java.security.MessageDigest.getInstance("MD5");
     }
+    void lowerCase() throws Exception {
+        // ruleid: java-insecure-md5
+        java.security.MessageDigest.getInstance("md5");
+    }
 }

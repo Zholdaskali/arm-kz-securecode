@@ -14,9 +14,14 @@ def validate(name, data):
         require(isinstance(data, dict))
         require(isinstance(data.get("results"), list))
         require(isinstance(data.get("errors"), list) and not data["errors"])
+        paths = data.get("paths")
+        require(isinstance(paths, dict) and isinstance(paths.get("scanned"), list))
+        require(bool(paths["scanned"]) and all(isinstance(p, str) and p for p in paths["scanned"]))
         for item in data["results"]:
             require(isinstance(item, dict) and isinstance(item.get("check_id"), str)
                     and isinstance(item.get("path"), str) and isinstance(item.get("start"), dict))
+            line = item["start"].get("line")
+            require(type(line) is int and line > 0)
         return len(data["results"])
     if name == "trivy":
         require(isinstance(data, dict) and data.get("SchemaVersion") == 2)
@@ -26,17 +31,20 @@ def validate(name, data):
         count = 0
         for item in results:
             require(isinstance(item, dict) and isinstance(item.get("Target"), str))
-            vulns = item.get("Vulnerabilities") or []
+            vulns = item.get("Vulnerabilities")
+            if vulns is None:
+                vulns = []
             require(isinstance(vulns, list))
             for vuln in vulns:
                 require(isinstance(vuln, dict) and isinstance(vuln.get("VulnerabilityID"), str)
                         and isinstance(vuln.get("PkgName"), str) and isinstance(vuln.get("Severity"), str))
             count += len(vulns)
         return count
+    require(name == "gitleaks")
     require(isinstance(data, list))
     for item in data:
         require(isinstance(item, dict) and isinstance(item.get("RuleID"), str)
-                and isinstance(item.get("File"), str) and isinstance(item.get("StartLine"), int))
+                and isinstance(item.get("File"), str) and type(item.get("StartLine")) is int and item["StartLine"] > 0)
         require(item.get("Secret") == "REDACTED" and item.get("Match") == "REDACTED")
     return len(data)
 

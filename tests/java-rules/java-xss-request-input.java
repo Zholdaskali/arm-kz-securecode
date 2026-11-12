@@ -16,4 +16,8 @@ class RuleExample {
         // ruleid: java-xss-request-input
         response.getWriter().write(text);
     }
+    void spring(@org.springframework.web.bind.annotation.RequestParam String name, jakarta.servlet.http.HttpServletResponse response) throws Exception {
+        // ruleid: java-xss-request-input
+        response.getWriter().print(name);
+    }
 }

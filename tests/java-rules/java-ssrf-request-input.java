@@ -16,4 +16,8 @@ class RuleExample {
         // ruleid: java-ssrf-request-input
         java.net.URI.create(url);
     }
+    void spring(@org.springframework.web.bind.annotation.RequestParam String url) throws Exception {
+        // ruleid: java-ssrf-request-input
+        new java.net.URL(url);
+    }
 }

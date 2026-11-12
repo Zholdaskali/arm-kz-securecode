@@ -40,6 +40,7 @@ def run():
     os.umask(0o077)
     reports = ROOT / 'reports' / 'self-test'
     reports.mkdir(parents=True, exist_ok=True)
+    reports.chmod(0o700)
     lock = reports / '.lock'
     try:
         lock.mkdir()
@@ -74,6 +75,7 @@ def run_locked(reports):
     for case in ('production-like', 'clean'):
         folder = reports / case
         folder.mkdir(exist_ok=True)
+        folder.chmod(0o700)
         env = dict(os.environ, SOURCE_DIR=str(ROOT / 'tests' / 'fixtures' / case),
                    REPORTS_DIR=str(folder), LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
         def scan_one(name):
