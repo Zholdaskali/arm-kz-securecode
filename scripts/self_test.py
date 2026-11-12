@@ -57,12 +57,12 @@ def run():
         code = run_locked(reports)
         if code == 2:
             return code
-        from test_java_rules import run as run_java_rules
-        rules_code = run_java_rules()
+        from test_rules import run_all
+        rules_code = run_all()
         with (reports / 'summary.md').open('a') as summary:
             status = 'ПРОЙДЕНА' if rules_code == 0 else 'НЕ ПРОЙДЕНА — проверьте пропуски или технические сбои'
-            summary.write('\n## Расширенная проверка Java-правил\n\n'
-                          + status + '. [Результаты по каждому правилу](../java-rules/coverage.md).\n')
+            summary.write('\n## Расширенная проверка языковых правил\n\n'
+                          + status + '. [Результаты по всем языкам](../rules-coverage.md).\n')
         return max(code, rules_code)
     finally:
         lock.rmdir()

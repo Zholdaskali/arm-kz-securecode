@@ -31,7 +31,7 @@ if 'config' in args:
     sys.exit(0)
 if 'run' not in args:
     sys.exit(0)
-name = args[-1]
+name = args[args.index('--name') + 2] if '--name' in args else args[-1]
 if name == 'trivy-cache-init':
     sys.exit(0)
 time.sleep(0.1 if name == 'trivy' else 0.01)

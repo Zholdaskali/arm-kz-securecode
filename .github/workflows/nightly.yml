@@ -35,7 +35,8 @@ jobs:
           name: nightly-regression
           path: |
             reports/self-test/summary.md
-            reports/java-rules/coverage.md
+            reports/*-rules/coverage.md
+            reports/rules-coverage.md
           if-no-files-found: warn
           retention-days: 7
 

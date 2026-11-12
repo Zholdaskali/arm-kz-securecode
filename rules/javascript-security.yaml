@@ -1,0 +1,144 @@
+# Local review rules; synthetic fixtures are never executed.
+rules:
+  - id: "js-dynamic-evaluation"
+    languages:
+      - "javascript"
+      - "typescript"
+    severity: "WARNING"
+    message: "Возможная проблема: Выполнение JavaScript через eval. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-95"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "eval(...)"
+  - id: "js-dynamic-function"
+    languages:
+      - "javascript"
+      - "typescript"
+    severity: "WARNING"
+    message: "Возможная проблема: Создание функции из строки. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-95"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "new Function(...)"
+  - id: "js-child-process-exec"
+    languages:
+      - "javascript"
+      - "typescript"
+    severity: "WARNING"
+    message: "Возможная проблема: Shell-команда через child_process.exec. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-78"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "child_process.exec(...)"
+      - pattern: "require(\"child_process\").exec(...)"
+      - pattern: "require(\"node:child_process\").exec(...)"
+      - patterns:
+          - pattern-inside: "import {exec as $EXEC} from \"node:child_process\"; ..."
+          - pattern: "$EXEC(...)"
+      - patterns:
+          - pattern-inside: "const $CP = require(\"node:child_process\"); ..."
+          - pattern: "$CP.exec(...)"
+      - patterns:
+          - pattern-inside: "import * as $CP from \"node:child_process\"; ..."
+          - pattern: "$CP.exec(...)"
+  - id: "js-request-sql-input"
+    languages:
+      - "javascript"
+      - "typescript"
+    severity: "WARNING"
+    message: "Возможная проблема: Данные запроса в SQL query. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-89"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "taint-intraprocedural"
+    mode: "taint"
+    pattern-sources:
+      - pattern: "$REQ.query.$KEY"
+      - pattern: "$REQ.body.$KEY"
+    pattern-sinks:
+      - patterns:
+          - pattern: "$DB.query($SQL, ...)"
+          - focus-metavariable: "$SQL"
+  - id: "js-dom-html-input"
+    languages:
+      - "javascript"
+      - "typescript"
+    severity: "WARNING"
+    message: "Возможная проблема: Данные URL в innerHTML. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-79"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "taint-intraprocedural"
+    mode: "taint"
+    pattern-sources:
+      - pattern: "location.search"
+      - pattern: "window.location.search"
+      - pattern: "location.hash"
+    pattern-sinks:
+      - patterns:
+          - pattern: "$NODE.innerHTML = $HTML"
+          - focus-metavariable: "$HTML"
+  - id: "js-tls-verification-disabled"
+    languages:
+      - "javascript"
+      - "typescript"
+    severity: "WARNING"
+    message: "Возможная проблема: Проверка TLS отключена для Node.js. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-295"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "process.env.NODE_TLS_REJECT_UNAUTHORIZED = \"0\""
+      - pattern: "new https.Agent({..., rejectUnauthorized: false, ...})"
+      - patterns:
+          - pattern-inside: "import * as $HTTPS from \"node:https\"; ..."
+          - pattern: "new $HTTPS.Agent({..., rejectUnauthorized: false, ...})"
+  - id: "js-weak-hash"
+    languages:
+      - "javascript"
+      - "typescript"
+    severity: "WARNING"
+    message: "Возможная проблема: Слабый хеш MD5/SHA-1. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-327"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    patterns:
+      - pattern-either:
+          - pattern: "crypto.createHash($ALG)"
+          - patterns:
+              - pattern-inside: "import {createHash as $HASH} from \"node:crypto\"; ..."
+              - pattern: "$HASH($ALG)"
+          - patterns:
+              - pattern-inside: "import {createHash} from \"node:crypto\"; ..."
+              - pattern: "createHash($ALG)"
+          - patterns:
+              - pattern-inside: "const $CRYPTO = require(\"node:crypto\"); ..."
+              - pattern: "$CRYPTO.createHash($ALG)"
+      - metavariable-regex:
+          metavariable: "$ALG"
+          regex: "(?i)^[\"'](?:md5|sha1|sha-1)[\"']$"
+  - id: "js-predictable-random"
+    languages:
+      - "javascript"
+      - "typescript"
+    severity: "WARNING"
+    message: "Возможная проблема: Некриптографическая случайность. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-338"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "Math.random()"

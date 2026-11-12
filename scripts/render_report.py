@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from validate_reports import validate
+from language_profiles import coverage
 
 # Only local guidance is displayed; scanner-provided messages/snippets may contain secrets.
 RULE_CATALOG = json.loads((Path(__file__).resolve().parents[1] / 'rules/catalog.json').read_text())
@@ -38,10 +39,14 @@ def render(reports, output, technical_failure=False):
                   f"Источник: {safe(manifest.get('source', 'не указан'))}.", '',
                   f"Начало (UTC): {safe(manifest.get('started_at', 'не указано'))}.", '',
                   f"Снимок SHA-256: {safe(manifest.get('snapshot', {}).get('sha256', 'не указан'))}.", '',
-                  f"Java-файлов в снимке: {manifest.get('snapshot', {}).get('java_files', 'не указано')}.", '',
+                  f"Языки проверки: {safe(', '.join(manifest.get('languages', ['java'])))}.", '',
                   f"Git commit источника: {safe(manifest.get('git', {}).get('commit') or 'Git не определён')}. "
                   f"Изменения в рабочем дереве: {safe(manifest.get('git', {}).get('dirty'))}.", '',
                   'Подробный статус, версии и коды инструментов: run.json.', '']
+        excluded = [name for name, count in manifest.get('snapshot', {}).get('language_files', {}).items()
+                    if count and name not in manifest.get('languages', ['java'])]
+        if excluded:
+            lines += ['**Вне выбранного SAST-профиля:** ' + safe(', '.join(excluded)) + '. Эти языки не проверялись локальными правилами.', '']
         technical_failure |= manifest.get('status') != 'complete'
     failed = technical_failure
     if technical_failure:
@@ -55,6 +60,8 @@ def render(reports, output, technical_failure=False):
         try:
             data = json.loads((reports / f'{name}.json').read_text())
             count = validate(name, data)
+            if name == 'semgrep' and manifest.get('languages'):
+                coverage(data, manifest['languages'])
         except (OSError, ValueError, TypeError, KeyError):
             failed = True
             lines += ['**Не проверено:** отчёт отсутствует, повреждён или содержит ошибку сканера. '

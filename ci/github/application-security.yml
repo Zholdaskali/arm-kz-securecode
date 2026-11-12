@@ -23,5 +23,6 @@ jobs:
     uses: Zholdaskali/arm-kz-securecode/.github/workflows/securecode-scan.yml@COMMIT_SHA
     with:
       source-path: '.'
+      language-profile: auto
       scan-profile: ${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && 'fast' || 'full' }}
       gate-mode: report

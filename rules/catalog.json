@@ -1,125 +1,257 @@
 {
-  "version": "2.1.0",
+  "version": "3.0.0",
   "rules": {
     "java-insecure-md5": {
       "title": "MD5 для хеширования",
       "cwe": "CWE-327",
       "review": "Проверьте назначение хеша. MD5 может быть допустим как некриптографическая контрольная сумма, но не для защиты от подмены. Подберите алгоритм под задачу; для паролей нужен специализированный парольный хеш.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-insecure-sha1": {
       "title": "SHA-1 для хеширования",
       "cwe": "CWE-327",
       "review": "Проверьте, требуется ли устойчивость к коллизиям. Использование SHA-1 для защиты целостности может быть недостаточным; оцените переход на современный алгоритм.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-weak-cipher": {
       "title": "Устаревший алгоритм шифрования",
       "cwe": "CWE-327",
       "review": "Проверьте выбранный алгоритм и совместимость. Возможно, используется устаревшая криптография; рассмотрите подходящий современный режим с аутентификацией.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-ecb-cipher": {
       "title": "ECB или неявный режим AES",
       "cwe": "CWE-327",
       "review": "Проверьте режим шифрования. ECB раскрывает повторяющиеся блоки; одиночное имя AES может выбирать ECB у провайдера. Для защищаемых данных рассмотрите явный режим с аутентификацией.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-predictable-random": {
       "title": "Некриптографический генератор случайных чисел",
       "cwe": "CWE-338",
       "review": "Проверьте, используется ли результат для токенов, кодов восстановления или ключей. Для таких задач нужен SecureRandom. Для моделирования и обычной случайной выборки Random может быть уместен.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-native-deserialization": {
       "title": "Нативная десериализация Java",
       "cwe": "CWE-502",
       "review": "Проверьте происхождение потока и фильтрацию классов. Если данные недоверенные, readObject может представлять риск. Оцените отказ от нативной десериализации или строгий ObjectInputFilter.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-xxe-doctype-enabled": {
       "title": "Разрешён DOCTYPE в XML-парсере",
       "cwe": "CWE-611",
       "review": "Проверьте, поступает ли XML извне. Настройка явно разрешает DOCTYPE; оцените запрет DTD и внешних сущностей. Отсутствие этой находки не подтверждает безопасную конфигурацию парсера.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-xxe-external-entities": {
       "title": "Разрешены внешние сущности XML",
       "cwe": "CWE-611",
       "review": "Проверьте обработку недоверенного XML и возможность внешних обращений. Возможно, следует отключить внешние сущности и ограничить ACCESS_EXTERNAL_DTD/SCHEMA.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-tls-hostname-verification-disabled": {
       "title": "Проверка имени TLS-сервера всегда успешна",
       "cwe": "CWE-295",
       "review": "Проверьте, выполняется ли независимая проверка имени сервера. Lambda с постоянным true может отключать защиту от подключения к чужому TLS-серверу.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-tls-trust-all-certificates": {
       "title": "Пустая проверка сертификата сервера",
       "cwe": "CWE-295",
       "review": "Проверьте использование TrustManager. Пустой checkServerTrusted может принимать недоверенные сертификаты; используйте стандартную проверку цепочки или корректно настроенное хранилище доверия.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-cookie-httponly-disabled": {
       "title": "HttpOnly явно отключён у cookie",
       "cwe": "CWE-1004",
       "review": "Проверьте, содержит ли cookie идентификатор сессии или чувствительные данные. Для таких cookie обычно нужен HttpOnly; некоторые несекретные cookie намеренно читаются JavaScript.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-cookie-secure-disabled": {
       "title": "Secure явно отключён у cookie",
       "cwe": "CWE-614",
       "review": "Проверьте назначение cookie и рабочее окружение. Сессионные cookie следует передавать по HTTPS с Secure. Локальный HTTP-тест может иметь другую конфигурацию.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-spring-csrf-disabled": {
       "title": "Защита CSRF отключена",
       "cwe": "CWE-352",
       "review": "Проверьте способ аутентификации. Отключение CSRF может быть опасным при cookie-сессиях; для stateless API с токеном в заголовке решение может быть обосновано.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-spring-cors-wildcard": {
       "title": "CORS разрешает произвольный origin",
       "cwe": "CWE-942",
       "review": "Проверьте, какие данные открыты сторонним origin и используются ли credentials. Wildcard может быть допустим для публичного API; чувствительным ресурсам нужен ограниченный список origin.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
     },
     "java-sql-request-input": {
       "title": "Данные HTTP-запроса в SQL",
       "cwe": "CWE-89",
       "review": "Проверьте, влияют ли данные запроса на структуру SQL. Используйте параметры PreparedStatement для значений; имена таблиц и столбцов проверяйте по разрешённому списку. Срабатывание требует проверки контекста.",
-      "scope": "taint-intraprocedural"
+      "scope": "taint-intraprocedural",
+      "language": "java"
     },
     "java-command-request-input": {
       "title": "Данные HTTP-запроса в запуске процесса",
       "cwe": "CWE-78",
       "review": "Проверьте, может ли пользователь выбирать программу или её аргументы. Избегайте shell и произвольных команд; задавайте разрешённые операции явно. Сам факт передачи данных ещё не доказывает эксплуатацию.",
-      "scope": "taint-intraprocedural"
+      "scope": "taint-intraprocedural",
+      "language": "java"
     },
     "java-path-request-input": {
       "title": "Данные HTTP-запроса в файловом пути",
       "cwe": "CWE-22",
       "review": "Проверьте, используется ли путь для чтения или записи и может ли выйти за разрешённый каталог. Нужны нормализация, проверка принадлежности каталогу и учёт символических ссылок. Создание File само по себе не выполняет доступ.",
-      "scope": "taint-intraprocedural"
+      "scope": "taint-intraprocedural",
+      "language": "java"
     },
     "java-ssrf-request-input": {
       "title": "Данные HTTP-запроса в URL",
       "cwe": "CWE-918",
       "review": "Проверьте, выполняется ли серверный запрос по этому URL. Создание URL/URI само по себе не означает SSRF. Если запрос выполняется, проверьте разрешённые схемы/узлы, DNS, внутренние адреса и перенаправления.",
-      "scope": "taint-intraprocedural"
+      "scope": "taint-intraprocedural",
+      "language": "java"
     },
     "java-xss-request-input": {
       "title": "Данные HTTP-запроса в ответе без явного экранирования",
       "cwe": "CWE-79",
       "review": "Проверьте Content-Type и контекст вывода. Для HTML требуется контекстное экранирование. Текстовый ответ или уже проверенные данные могут не создавать XSS; правило не моделирует все библиотеки экранирования.",
-      "scope": "taint-intraprocedural"
+      "scope": "taint-intraprocedural",
+      "language": "java"
     },
     "java-weak-pbe": {
       "title": "Устаревшая схема PBE",
       "cwe": "CWE-327",
       "review": "Проверьте применяемую парольную криптографию и совместимость данных. Возможно, схема PBE устарела; оцените современную KDF, параметры стоимости и аутентифицированное шифрование.",
-      "scope": "pattern"
+      "scope": "pattern",
+      "language": "java"
+    },
+    "python-dynamic-evaluation": {
+      "title": "Выполнение строки как Python-кода",
+      "cwe": "CWE-95",
+      "review": "Проверьте происхождение строки. Если она недоверенная, eval/exec могут выполнять чужой код. Для литералов рассмотрите literal_eval с лимитами размера; для JSON — JSON-парсер.",
+      "scope": "pattern",
+      "language": "python"
+    },
+    "python-pickle-deserialization": {
+      "title": "Десериализация pickle",
+      "cwe": "CWE-502",
+      "review": "Проверьте доверенность сериализованных данных. Pickle может выполнять код при загрузке; используйте формат данных без выполнения объектов, если источник недоверенный.",
+      "scope": "pattern",
+      "language": "python"
+    },
+    "python-unsafe-yaml": {
+      "title": "Небезопасный YAML loader",
+      "cwe": "CWE-502",
+      "review": "Проверьте, может ли YAML поступить извне. Используйте safe_load и ограничения размера/сложности; правило не моделирует все пользовательские loaders.",
+      "scope": "pattern",
+      "language": "python"
+    },
+    "python-shell-enabled": {
+      "title": "Запуск процесса с shell=True",
+      "cwe": "CWE-78",
+      "review": "Проверьте данные команды и необходимость shell. Предпочитайте фиксированную программу и отдельные аргументы; статическая команда может не создавать угрозы.",
+      "scope": "pattern",
+      "language": "python"
+    },
+    "python-tls-verification-disabled": {
+      "title": "Проверка TLS явно отключена",
+      "cwe": "CWE-295",
+      "review": "Проверьте окружение и настройки доверенных CA. verify=False может позволять подмену сервера; настройте корректное хранилище сертификатов вместо отключения проверки.",
+      "scope": "pattern",
+      "language": "python"
+    },
+    "python-weak-hash": {
+      "title": "Слабый хеш MD5/SHA-1",
+      "cwe": "CWE-327",
+      "review": "Проверьте назначение хеша. Для некриптографической контрольной суммы такой вызов может быть допустим; для защиты от подмены требуется подходящий стойкий алгоритм.",
+      "scope": "pattern",
+      "language": "python"
+    },
+    "python-insecure-tempfile": {
+      "title": "Генерация имени временного файла без создания",
+      "cwe": "CWE-377",
+      "review": "Проверьте жизненный цикл файла. Между выбором имени и созданием возможна гонка; рассмотрите NamedTemporaryFile/mkstemp и безопасные права доступа.",
+      "scope": "pattern",
+      "language": "python"
+    },
+    "python-flask-sql-input": {
+      "title": "Данные Flask-запроса в SQL",
+      "cwe": "CWE-89",
+      "review": "Проверьте, влияет ли HTTP-ввод на структуру SQL. Используйте параметры драйвера. Источники ограничены Flask args/form.get; межфункциональный поток и другие ORM/фреймворки не покрыты.",
+      "scope": "taint-intraprocedural",
+      "language": "python"
+    },
+    "js-dynamic-evaluation": {
+      "title": "Выполнение JavaScript через eval",
+      "cwe": "CWE-95",
+      "review": "Проверьте источник строки. Недоверенные данные в eval могут выполняться как код; для данных используйте парсер и валидацию формата.",
+      "scope": "pattern",
+      "language": "javascript"
+    },
+    "js-dynamic-function": {
+      "title": "Создание функции из строки",
+      "cwe": "CWE-95",
+      "review": "Проверьте, кто задаёт тело функции. new Function компилирует строку; при внешнем вводе рассмотрите отказ от динамического выполнения.",
+      "scope": "pattern",
+      "language": "javascript"
+    },
+    "js-child-process-exec": {
+      "title": "Shell-команда через child_process.exec",
+      "cwe": "CWE-78",
+      "review": "Проверьте содержимое команды. exec использует shell; предпочитайте фиксированную программу и execFile со списком аргументов. Статическая доверенная команда может быть допустима.",
+      "scope": "pattern",
+      "language": "javascript"
+    },
+    "js-request-sql-input": {
+      "title": "Данные запроса в SQL query",
+      "cwe": "CWE-89",
+      "review": "Проверьте параметризацию SQL и тип библиотеки db. req.query/req.body — эвристические источники; правило не моделирует все фреймворки и ORM.",
+      "scope": "taint-intraprocedural",
+      "language": "javascript"
+    },
+    "js-dom-html-input": {
+      "title": "Данные URL в innerHTML",
+      "cwe": "CWE-79",
+      "review": "Проверьте контекст DOM и экранирование. Для текста используйте textContent; для HTML нужна проверенная политика очистки. Источники и DOM API покрыты частично.",
+      "scope": "taint-intraprocedural",
+      "language": "javascript"
+    },
+    "js-tls-verification-disabled": {
+      "title": "Проверка TLS отключена для Node.js",
+      "cwe": "CWE-295",
+      "review": "Проверьте, отключается ли доверие к сертификатам в рабочем окружении. Настройте нужные CA; правило не покрывает все TLS-клиенты и формы конфигурации.",
+      "scope": "pattern",
+      "language": "javascript"
+    },
+    "js-weak-hash": {
+      "title": "Слабый хеш MD5/SHA-1",
+      "cwe": "CWE-327",
+      "review": "Проверьте назначение хеша: контрольная сумма и криптографическая защита имеют разные требования. Срабатывание само по себе не подтверждает уязвимость.",
+      "scope": "pattern",
+      "language": "javascript"
+    },
+    "js-predictable-random": {
+      "title": "Некриптографическая случайность",
+      "cwe": "CWE-338",
+      "review": "Проверьте назначение значения. Для секретных токенов и кодов Math.random не подходит; обычная выборка или моделирование могут быть безопасным применением.",
+      "scope": "pattern",
+      "language": "javascript"
     }
   }
 }

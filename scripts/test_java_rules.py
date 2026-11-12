@@ -9,15 +9,16 @@ from time import monotonic
 
 from render_report import safe
 from validate_reports import validate
+from language_profiles import PROFILES, semgrep_arguments
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def expectations(source, rule_ids):
+def expectations(source, rule_ids, extensions=('.java',)):
     positive, negative = set(), set()
-    for path in sorted(source.glob('*.java')):
+    for path in sorted(p for p in source.iterdir() if p.suffix in extensions):
         for line, text in enumerate(path.read_text().splitlines(), 1):
-            match = re.search(r'//\s*(ruleid|ok):\s*([\w-]+)\s*$', text)
+            match = re.search(r'(?:#|//)\s*(ruleid|ok):\s*([\w-]+)\s*$', text)
             if match:
                 kind, rule = match.groups()
                 if rule not in rule_ids:
@@ -41,10 +42,10 @@ def compare(data, positive, negative):
     return missed, false_positives, unexpected
 
 
-def run():
+def run(language='java'):
     os.chdir(ROOT)
     os.umask(0o077)
-    folder = ROOT / 'reports/java-rules'
+    folder = ROOT / 'reports' / (language + '-rules')
     folder.mkdir(parents=True, exist_ok=True)
     folder.chmod(0o700)
     lock = folder / '.lock'
@@ -54,12 +55,12 @@ def run():
         print('Проверка правил уже запущена: reports/java-rules/.lock', file=sys.stderr)
         return 2
     try:
-        return run_locked(folder)
+        return run_locked(folder, language)
     finally:
         lock.rmdir()
 
 
-def run_locked(folder):
+def run_locked(folder, language='java'):
     started = monotonic()
     output = folder / 'coverage.md'
     output.unlink(missing_ok=True)
@@ -67,22 +68,22 @@ def run_locked(folder):
     target.unlink(missing_ok=True)
     try:
         catalog = json.loads((ROOT / 'rules/catalog.json').read_text())
-        rule_ids = set(catalog['rules'])
-        configured = set(re.findall(r'^\s*- id: "([\w-]+)"', (ROOT / 'rules/java-security.yaml').read_text(), re.M))
+        rule_ids = {id for id, item in catalog['rules'].items() if item.get('language', 'java') == language}
+        configured = set(re.findall(r'^\s*- id: "([\w-]+)"', (ROOT / 'rules' / PROFILES[language]['rules']).read_text(), re.M))
         if configured != rule_ids:
             raise ValueError('Catalog differs from configured rules')
-        source = ROOT / 'tests/java-rules'
-        positive, negative = expectations(source, rule_ids)
+        source = ROOT / 'tests' / (language + '-rules')
+        positive, negative = expectations(source, rule_ids, PROFILES[language]['extensions'])
         env = dict(os.environ, SOURCE_DIR=str(source), REPORTS_DIR=str(folder),
                    LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
-        print(f'Проверка {len(rule_ids)} Java-правил: {len(positive)} ловушек и {len(negative)} отрицательных примеров…', flush=True)
-        result = subprocess.run(['docker', 'compose', 'run', '--rm', '-T', '--no-deps', 'semgrep'],
+        print(f'Проверка {len(rule_ids)} {language}-правил: {len(positive)} ловушек и {len(negative)} отрицательных примеров…', flush=True)
+        result = subprocess.run(['docker', 'compose', 'run', '--rm', '-T', '--no-deps', 'semgrep', *semgrep_arguments([language])],
                                 env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
         if result.returncode:
             raise RuntimeError('Scanner failed')
         data = json.loads(target.read_text())
         missed, false_positives, unexpected = compare(data, positive, negative)
-        lines = ['# Проверка Java-правил', '', f"Версия набора: {catalog['version']}. Правил: {len(rule_ids)}.", '',
+        lines = [f'# Проверка правил {language}', '', f"Версия набора: {catalog['version']}. Правил: {len(rule_ids)}.", '',
                  'Это проверка известных синтетических примеров; она не измеряет полноту анализа реальных проектов.', '',
                  '| Правило | Ловушки | Отрицательные примеры |', '| --- | --- | --- |']
         for rule in sorted(rule_ids):
@@ -100,7 +101,7 @@ def run_locked(folder):
                   f'Время: {monotonic() - started:.1f} с.', '']
         code = int(failed)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.TimeoutExpired):
-        lines = ['# Проверка Java-правил', '', '**ТЕХНИЧЕСКИЙ СБОЙ — покрытие не подтверждено.**', '',
+        lines = [f'# Проверка правил {language}', '', '**ТЕХНИЧЕСКИЙ СБОЙ — покрытие не подтверждено.**', '',
                  'Проверьте доступ к Docker, корректность конфигурации, каталога и JSON Semgrep. '
                  'Отсутствующий результат не считается успешным тестом.', '']
         code = 2
@@ -108,7 +109,7 @@ def run_locked(folder):
     output.chmod(0o600)
     if target.exists():
         target.chmod(0o600)
-    print('Отчёт: reports/java-rules/coverage.md')
+    print(f'Отчёт: reports/{language}-rules/coverage.md')
     print('Тесты пройдены' if code == 0 else 'Есть пропуски/ложные срабатывания' if code == 1 else 'Технический сбой')
     return code
 

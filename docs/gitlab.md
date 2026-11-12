@@ -1,9 +1,10 @@
-# Подключение любого Java-проекта к GitLab CI
+# Подключение любого проекта Java/Python/JS/TS к GitLab CI
 
 SecureCode — внешний инструмент. Этот файл описывает pipeline **приложения**,
 а не тестирование самого SecureCode. Конкретный репозиторий приложения не нужен
 для разработки адаптера: CI автоматически предоставляет checkout через CI_PROJECT_DIR.
-Текущий профиль SAST рассчитан на Java; Python/JS-правила ещё не подключены.
+Поддерживаются Java, Python и JavaScript/TypeScript. auto определяет языки;
+SECURECODE_LANGUAGE_PROFILE позволяет выбрать один профиль. [Покрытие и ограничения](language-profiles.md).
 
 ## Быстрое подключение
 
@@ -98,3 +99,7 @@ GitLab-шаблон проверен на YAML/синтаксис shell; его 
 Профиль можно проверить локально: `SCAN_PROFILE=fast bash scripts/scan.sh`.
 Fast проверяет весь снимок поддерживаемого кода, а не только diff-строки; сравнение
 новых находок с main пока не реализовано. Для релиза предусмотрен tag pipeline full.
+
+SECURECODE_LANGUAGE_PROFILE=auto выбирает все обнаруженные поддерживаемые языки.
+Возможные явные значения: java, python, javascript, typescript (алиас JS/TS).
+Примеры в examples/python-demo и examples/javascript-demo — учебные, не сервисы.

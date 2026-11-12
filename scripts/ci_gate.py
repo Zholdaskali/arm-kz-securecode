@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from validate_reports import validate
+from language_profiles import coverage
 
 
 def evaluate(folder, mode):
@@ -25,6 +26,8 @@ def evaluate(folder, mode):
     reports = {name: json.loads((folder / (name + '.json')).read_text())
                for name in selected}
     counts = {name: validate(name, data) for name, data in reports.items()}
+    if manifest.get('languages'):
+        coverage(reports['semgrep'], manifest['languages'])
     semgrep_high = 0
     for item in reports['semgrep']['results']:
         severity = item.get('extra', {}).get('severity')

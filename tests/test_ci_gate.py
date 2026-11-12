@@ -74,6 +74,16 @@ class CIGateTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluate(p, 'report')
 
+    def test_partial_language_coverage_cannot_pass(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            self.fixture(p)
+            manifest = json.loads((p / 'run.json').read_text())
+            manifest['languages'] = ['java', 'python']
+            (p / 'run.json').write_text(json.dumps(manifest))
+            with self.assertRaises(ValueError):
+                evaluate(p, 'report')
+
     def test_invalid_severity_or_zero_coverage_cannot_pass(self):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)

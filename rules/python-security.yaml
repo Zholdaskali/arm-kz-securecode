@@ -1,0 +1,114 @@
+# Local review rules; synthetic fixtures are never executed.
+rules:
+  - id: "python-dynamic-evaluation"
+    languages:
+      - "python"
+    severity: "WARNING"
+    message: "Возможная проблема: Выполнение строки как Python-кода. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-95"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "eval(...)"
+      - pattern: "exec(...)"
+  - id: "python-pickle-deserialization"
+    languages:
+      - "python"
+    severity: "WARNING"
+    message: "Возможная проблема: Десериализация pickle. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-502"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "pickle.loads(...)"
+      - pattern: "pickle.load(...)"
+  - id: "python-unsafe-yaml"
+    languages:
+      - "python"
+    severity: "WARNING"
+    message: "Возможная проблема: Небезопасный YAML loader. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-502"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "yaml.load($DATA)"
+      - pattern: "yaml.load($DATA, Loader=yaml.Loader, ...)"
+      - pattern: "yaml.load($DATA, Loader=yaml.UnsafeLoader, ...)"
+      - pattern: "yaml.unsafe_load(...)"
+  - id: "python-shell-enabled"
+    languages:
+      - "python"
+    severity: "WARNING"
+    message: "Возможная проблема: Запуск процесса с shell=True. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-78"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "subprocess.run(..., shell=True, ...)"
+      - pattern: "subprocess.Popen(..., shell=True, ...)"
+      - pattern: "subprocess.call(..., shell=True, ...)"
+      - pattern: "subprocess.check_output(..., shell=True, ...)"
+  - id: "python-tls-verification-disabled"
+    languages:
+      - "python"
+    severity: "WARNING"
+    message: "Возможная проблема: Проверка TLS явно отключена. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-295"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "requests.get(..., verify=False, ...)"
+      - pattern: "requests.post(..., verify=False, ...)"
+      - pattern: "requests.request(..., verify=False, ...)"
+  - id: "python-weak-hash"
+    languages:
+      - "python"
+    severity: "WARNING"
+    message: "Возможная проблема: Слабый хеш MD5/SHA-1. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-327"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern-either:
+      - pattern: "hashlib.md5(...)"
+      - pattern: "hashlib.sha1(...)"
+  - id: "python-insecure-tempfile"
+    languages:
+      - "python"
+    severity: "WARNING"
+    message: "Возможная проблема: Генерация имени временного файла без создания. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-377"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "pattern"
+    pattern: "tempfile.mktemp(...)"
+  - id: "python-flask-sql-input"
+    languages:
+      - "python"
+    severity: "WARNING"
+    message: "Возможная проблема: Данные Flask-запроса в SQL. Проверьте контекст вручную."
+    metadata:
+      cwe: "CWE-89"
+      category: "security"
+      confidence: "MEDIUM"
+      scope: "taint-intraprocedural"
+    mode: "taint"
+    pattern-sources:
+      - pattern: "flask.request.args.get(...)"
+      - pattern: "flask.request.form.get(...)"
+    pattern-sinks:
+      - patterns:
+          - pattern: "$CURSOR.execute($SQL, ...)"
+          - focus-metavariable: "$SQL"

@@ -22,6 +22,7 @@ securecode:
   tags: [securecode]
   variables:
     SECURECODE_SOURCE_PATH: '.'
+    SECURECODE_LANGUAGE_PROFILE: auto
     SECURECODE_GATE_MODE: report
 
 # Your existing deploy job should use needs: [securecode, ...other checks].

@@ -54,7 +54,8 @@ jobs:
           name: self-test-summaries
           path: |
             reports/self-test/summary.md
-            reports/java-rules/coverage.md
+            reports/*-rules/coverage.md
+            reports/rules-coverage.md
           if-no-files-found: warn
           retention-days: 7
 
@@ -71,4 +72,19 @@ jobs:
     with:
       source-path: examples/java-demo
       scan-profile: fast
+      gate-mode: report
+
+  language-demos:
+    name: Language demo ${{ matrix.example }} (${{ matrix.profile }})
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        example: [python-demo, javascript-demo]
+        profile: [fast, full]
+    uses: ./.github/workflows/securecode-scan.yml
+    with:
+      source-path: examples/${{ matrix.example }}
+      scan-profile: ${{ matrix.profile }}
+      language-profile: auto
       gate-mode: report

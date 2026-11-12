@@ -2,6 +2,7 @@
 import json
 import sys
 from pathlib import Path
+from language_profiles import coverage
 
 
 def require(condition):
@@ -60,6 +61,8 @@ def main():
         try:
             data = json.loads((Path("/reports") / (name + ".json")).read_text())
             count = validate(name, data)
+            if name == 'semgrep' and manifest.get('languages'):
+                coverage(data, manifest['languages'])
             print(f"{name}: JSON корректен, находок: {count}")
         except (OSError, ValueError, TypeError, KeyError):
             print(f"{name}: отсутствующий, некорректный или ошибочный отчёт", file=sys.stderr)

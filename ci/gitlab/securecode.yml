@@ -9,6 +9,7 @@
     SECURECODE_SOURCE_PATH: '.'
     SECURECODE_GATE_MODE: report
     SECURECODE_SCAN_PROFILE: full
+    SECURECODE_LANGUAGE_PROFILE: auto
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       variables:
@@ -38,6 +39,7 @@
         --source-path "$SECURECODE_SOURCE_PATH" \
         --output "$securecode_workspace/export" \
         --profile "$SECURECODE_SCAN_PROFILE" \
+        --language-profile "$SECURECODE_LANGUAGE_PROFILE" \
         --mode "$SECURECODE_GATE_MODE" || securecode_status=$?
       mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
       chmod 700 "$CI_PROJECT_DIR/.securecode-reports"

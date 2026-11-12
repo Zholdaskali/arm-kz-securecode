@@ -13,8 +13,8 @@ from test_java_rules import ROOT, compare, expectations, run_locked
 class JavaRuleTests(unittest.TestCase):
     def test_every_rule_has_both_kinds_of_examples(self):
         catalog = json.loads((ROOT / 'rules/catalog.json').read_text())
-        positive, negative = expectations(ROOT / 'tests/java-rules', set(catalog['rules']))
-        self.assertEqual(len(catalog['rules']), 20)
+        positive, negative = expectations(ROOT / 'tests/java-rules', {id for id, item in catalog['rules'].items() if item['language'] == 'java'})
+        self.assertEqual(len([id for id, item in catalog['rules'].items() if item['language'] == 'java']), 20)
         self.assertEqual(len(positive), 49)
         self.assertEqual(len(negative), 22)
 

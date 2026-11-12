@@ -11,6 +11,7 @@ import sys
 import uuid
 
 from render_report import render
+from language_profiles import PROFILES, language_of, select_languages, semgrep_arguments, coverage
 from validate_reports import validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +53,7 @@ def snapshot(source, destination, reports):
     shutil.copytree(source, destination, symlinks=True, ignore=excluded)
     digest = hashlib.sha256()
     java = 0
+    counts = {name: 0 for name in PROFILES}
     files = 0
     for path in sorted(destination.rglob('*')):
         if path.is_symlink():
@@ -68,9 +70,12 @@ def snapshot(source, destination, reports):
             digest.update(file_digest.digest())
             files += 1
             java += int(path.suffix == '.java')
-    if not files or not java:
-        raise ValueError('В проекте нет обычных Java-файлов: текущий профиль SAST не применим')
-    return dict(sha256=digest.hexdigest(), files=files, java_files=java,
+            language = language_of(relative)
+            if language:
+                counts[language] += 1
+    if not files or not any(counts.values()):
+        raise ValueError('В проекте нет поддерживаемых файлов Java/Python/JavaScript/TypeScript')
+    return dict(sha256=digest.hexdigest(), files=files, java_files=java, language_files=counts,
                 symlink_policy='excluded', git_history='excluded')
 
 
@@ -93,8 +98,11 @@ def run_one(name, env, folder, run_id, timeout):
     container = f'securecode-{run_id}-{name}'
     status = dict(exit_code=None, status='technical_error', reason='scanner_error')
     try:
-        result = compose('run', '--rm', '-T', '--no-deps', '--name', container, name,
-                         env=env, timeout=timeout, capture=False)
+        command = ['run', '--rm', '-T', '--no-deps', '--name', container, name]
+        if name == 'semgrep':
+            languages = json.loads(env.get('SCAN_LANGUAGES', '["java"]'))
+            command += semgrep_arguments(languages)
+        result = compose(*command, env=env, timeout=timeout, capture=False)
         status['exit_code'] = result.returncode
         if result.returncode not in ((0, 10) if name == 'gitleaks' else (0,)):
             return status
@@ -104,6 +112,7 @@ def run_one(name, env, folder, run_id, timeout):
             raise ValueError('inconsistent Gitleaks status')
         status.update(status='complete', reason=None, findings=count)
         if name == 'semgrep':
+            status['language_files_scanned'] = coverage(data, languages)
             status['scanned_files'] = len(data['paths']['scanned'])
             status['java_files_scanned'] = sum(p.endswith('.java') for p in data['paths']['scanned'])
         elif name == 'trivy':
@@ -185,12 +194,19 @@ def run():
         config = json.loads(configured.stdout)
         source = source_from_config(config)
         manifest.update(source=str(source), git=git_state(source),
-                        images={n: config['services'][n]['image'] for n in SCANNERS},
-                        rules_sha256=hashlib.sha256((ROOT / 'rules/java-security.yaml').read_bytes()).hexdigest())
+                        images={n: config['services'][n]['image'] for n in SCANNERS})
         snapshot_path = reports / 'snapshots' / run_id
         snapshot_path.parent.mkdir(mode=0o700, exist_ok=True)
         snapshot_path.parent.chmod(0o700)
         manifest['snapshot'] = snapshot(source, snapshot_path, reports)
+        requested_language = os.environ.get('LANGUAGE_PROFILE', 'auto')
+        languages = select_languages(manifest['snapshot']['language_files'], requested_language)
+        manifest['language_profile'] = requested_language
+        manifest['rule_catalog_version'] = json.loads((ROOT / 'rules/catalog.json').read_text())['version']
+        manifest['languages'] = languages
+        manifest['rule_files_sha256'] = {PROFILES[name]['rules']: hashlib.sha256(
+            (ROOT / 'rules' / PROFILES[name]['rules']).read_bytes()).hexdigest() for name in languages}
+        manifest['rules_sha256'] = hashlib.sha256(json.dumps(manifest['rule_files_sha256'], sort_keys=True).encode()).hexdigest()
         manifest['status'] = 'scanning'
         atomic_json(folder / 'run.json', manifest)
         info = subprocess.run(['docker', 'info'], stdout=subprocess.DEVNULL,
@@ -198,7 +214,7 @@ def run():
         if info.returncode:
             raise ValueError('Docker недоступен: запустите Docker Desktop и проверьте права')
         env = dict(os.environ, SOURCE_DIR=str(snapshot_path), REPORTS_DIR=str(folder),
-                   LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
+                   LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()), SCAN_LANGUAGES=json.dumps(languages))
         if 'trivy' in selected:
             cache = compose('run', '--rm', '-T', '--no-deps', 'trivy-cache-init', env=env, timeout=120, capture=False)
             if cache.returncode:

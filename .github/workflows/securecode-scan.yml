@@ -4,9 +4,13 @@ on:
   workflow_call:
     inputs:
       source-path:
-        description: Java project directory relative to the caller repository
+        description: Supported source directory relative to the caller repository
         type: string
         default: '.'
+      language-profile:
+        description: auto, java, python, javascript or typescript
+        type: string
+        default: auto
       scan-profile:
         description: fast (Semgrep/Gitleaks) or full (all scanners)
         type: string
@@ -86,6 +90,7 @@ jobs:
         working-directory: securecode
         env:
           SCAN_PROFILE: ${{ inputs.scan-profile }}
+          LANGUAGE_PROFILE: ${{ inputs.language-profile }}
         run: bash scripts/scan.sh
       - name: Evaluate findings policy
         id: gate
