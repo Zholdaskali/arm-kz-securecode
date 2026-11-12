@@ -72,6 +72,9 @@ jobs:
           with open(os.environ['GITHUB_ENV'], 'a') as output:
               output.write('SOURCE_DIR=' + str(path) + '\n')
           PY
+      - name: Prepare Trivy vulnerability database
+        working-directory: securecode
+        run: docker compose run --rm -T --no-deps trivy image --download-db-only --cache-dir /cache
       - name: Run scanners
         id: scan
         continue-on-error: true
