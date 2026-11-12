@@ -56,6 +56,24 @@ class CIGateTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     evaluate(p, mode)
 
+    def test_fast_requires_explicit_skip_and_never_claims_sca_passed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            self.fixture(p)
+            manifest_path = p / 'run.json'
+            manifest = json.loads(manifest_path.read_text())
+            manifest['profile'] = 'fast'
+            manifest['scanners']['trivy'] = {'status': 'skipped_profile'}
+            manifest_path.write_text(json.dumps(manifest))
+            (p / 'trivy.json').unlink()
+            code, text = evaluate(p, 'report')
+            self.assertEqual(code, 0)
+            self.assertIn('зависимости не проверены', text)
+            manifest['scanners']['trivy'] = {'status': 'technical_error'}
+            manifest_path.write_text(json.dumps(manifest))
+            with self.assertRaises(ValueError):
+                evaluate(p, 'report')
+
     def test_invalid_severity_or_zero_coverage_cannot_pass(self):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)

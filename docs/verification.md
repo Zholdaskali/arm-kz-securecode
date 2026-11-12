@@ -91,3 +91,18 @@ credentials checkout не сохраняются, pull_request_target и secrets
 официальный actionlint 1.7.12, скачанный во временный каталог с проверкой SHA-256.
 До публикации первый запуск на GitHub-hosted Linux ещё не подтверждён.
 Required checks/ruleset должны быть отдельно включены владельцем main.
+
+## Универсальная интеграция приложений и Linux
+
+Первый реальный GitHub CI выявил отказ Trivy при записи в приватный host-owned
+каталог на Linux. Trivy переведён на UID/GID пользователя; отдельный cache-init
+подготавливает только владельца кеша, не монтируя исходники или отчёты.
+После исправления все jobs GitHub Actions прошли успешно:
+https://github.com/Zholdaskali/arm-kz-securecode/actions/runs/43214207231
+В том числе протестирован reusable workflow с точной callee-версией инструмента.
+
+Добавлены готовые caller-шаблоны GitHub/GitLab и общий ci_scan.py для любого
+checkout приложения. Тесты проверяют запрет выхода source-path за пределы checkout
+и экспорт только review.md/run.json/gate.md. Всего 21 unit-тест пройден.
+GitLab не требует DinD, но требует выделенный shell runner с локальным Docker.
+Реальный запуск GitLab пока не выполнен; его YAML и shell проверяются отдельно.

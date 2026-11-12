@@ -64,3 +64,11 @@ jobs:
     with:
       source-path: examples/java-demo
       gate-mode: report
+
+  fast-scan:
+    name: Fast profile lifecycle
+    uses: ./.github/workflows/securecode-scan.yml
+    with:
+      source-path: examples/java-demo
+      scan-profile: fast
+      gate-mode: report

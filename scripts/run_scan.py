@@ -166,6 +166,10 @@ def run():
             (reports / name).unlink(missing_ok=True)
         (reports / 'review.md').write_text('# SecureCode\n\n**НЕ ПРОВЕРЕНО: запуск ещё не завершён.**\n')
         mode = os.environ.get('SCAN_MODE', 'parallel')
+        profile = os.environ.get('SCAN_PROFILE', 'full')
+        if profile not in ('fast', 'full'):
+            raise ValueError('SCAN_PROFILE должен быть fast или full')
+        selected = ('semgrep', 'gitleaks') if profile == 'fast' else SCANNERS
         timeout = int(os.environ.get('SCAN_TIMEOUT_SECONDS', '600'))
         if mode not in ('parallel', 'sequential') or not 1 <= timeout <= 3600:
             raise ValueError('Проверьте SCAN_MODE и SCAN_TIMEOUT_SECONDS (1–3600)')
@@ -173,7 +177,7 @@ def run():
         folder = reports / 'runs' / run_id
         folder.mkdir(parents=True, mode=0o700)
         manifest = dict(run_id=run_id, started_at=datetime.now(timezone.utc).isoformat(),
-                        status='running', mode=mode, timeout_seconds=timeout)
+                        status='running', mode=mode, profile=profile, timeout_seconds=timeout)
         atomic_json(folder / 'run.json', manifest)
         configured = compose('config', '--format', 'json')
         if configured.returncode:
@@ -195,14 +199,17 @@ def run():
             raise ValueError('Docker недоступен: запустите Docker Desktop и проверьте права')
         env = dict(os.environ, SOURCE_DIR=str(snapshot_path), REPORTS_DIR=str(folder),
                    LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
-        cache = compose('run', '--rm', '-T', '--no-deps', 'trivy-cache-init', env=env, timeout=120, capture=False)
-        if cache.returncode:
-            raise ValueError('Не удалось подготовить права кеша Trivy')
+        if 'trivy' in selected:
+            cache = compose('run', '--rm', '-T', '--no-deps', 'trivy-cache-init', env=env, timeout=120, capture=False)
+            if cache.returncode:
+                raise ValueError('Не удалось подготовить права кеша Trivy')
         def task(name):
             return run_one(name, env, folder, run_id, timeout)
         with ThreadPoolExecutor(max_workers=3 if mode == 'parallel' else 1) as pool:
-            statuses = dict(zip(SCANNERS, pool.map(task, SCANNERS)))
+            statuses = dict(zip(selected, pool.map(task, selected)))
         failed = any(s['status'] != 'complete' for s in statuses.values())
+        if profile == 'fast':
+            statuses['trivy'] = dict(status='skipped_profile', reason='fast profile; SCA requires full scan')
         shutil.rmtree(snapshot_path)
         manifest['snapshot']['retained'] = False
         manifest.update(scanners=statuses, status='failed' if failed else 'complete',

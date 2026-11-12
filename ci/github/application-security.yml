@@ -1,0 +1,26 @@
+# Copy to the APPLICATION's .github/workflows/security.yml.
+# Replace COMMIT_SHA with a tested full 40-character SecureCode commit SHA.
+name: Application security
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  schedule:
+    # 03:17 Asia/Almaty, every day; scans latest default branch.
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: application-security-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  securecode:
+    uses: Zholdaskali/arm-kz-securecode/.github/workflows/securecode-scan.yml@COMMIT_SHA
+    with:
+      source-path: '.'
+      scan-profile: ${{ (github.event_name == 'pull_request' || github.event_name == 'merge_group') && 'fast' || 'full' }}
+      gate-mode: report

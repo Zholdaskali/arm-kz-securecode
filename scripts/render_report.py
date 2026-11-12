@@ -30,6 +30,7 @@ def render(reports, output, technical_failure=False):
              'Это предположения автоматических сканеров, а не подтверждённые ошибки. '
              'Для каждого пункта нужно проверить контекст и применимость вручную.', '',
              'Фрагменты исходного кода и значения возможных секретов в этот отчёт не включаются.', '']
+    manifest = {}
     manifest_path = reports / 'run.json'
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text())
@@ -48,6 +49,9 @@ def render(reports, output, technical_failure=False):
                   'Даже корректный JSON может содержать только часть результатов.', '']
     for name in ('semgrep', 'trivy', 'gitleaks'):
         lines += [f'## {name}', '']
+        if name == 'trivy' and manifest.get('profile') == 'fast' and manifest.get('scanners', {}).get(name, {}).get('status') == 'skipped_profile':
+            lines += ['**Не запускался:** быстрый профиль проверяет SAST и секреты. Зависимости не проверены; нужен полный запуск.', '']
+            continue
         try:
             data = json.loads((reports / f'{name}.json').read_text())
             count = validate(name, data)

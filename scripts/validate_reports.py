@@ -51,7 +51,12 @@ def validate(name, data):
 
 def main():
     failed = False
+    manifest_path = Path('/reports/run.json')
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     for name in ("semgrep", "trivy", "gitleaks"):
+        if name == 'trivy' and manifest.get('profile') == 'fast' and manifest.get('scanners', {}).get(name, {}).get('status') == 'skipped_profile':
+            print('trivy: не запускался в fast-профиле; SCA не проверен')
+            continue
         try:
             data = json.loads((Path("/reports") / (name + ".json")).read_text())
             count = validate(name, data)

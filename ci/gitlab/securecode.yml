@@ -1,0 +1,57 @@
+# Include this file at a full commit SHA. Requires a dedicated shell runner
+# with Python 3.9+, Git, Docker Engine and Compose v2; no privileged DinD.
+.securecode:
+  stage: test
+  interruptible: true
+  timeout: 25 minutes
+  allow_failure: false
+  variables:
+    SECURECODE_SOURCE_PATH: '.'
+    SECURECODE_GATE_MODE: report
+    SECURECODE_SCAN_PROFILE: full
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      variables:
+        SECURECODE_SCAN_PROFILE: fast
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+  script:
+    - |
+      set -eu
+      umask 077
+      if [ -L "$CI_PROJECT_DIR/.securecode-reports" ]; then exit 2; fi
+      mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
+      chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
+      rm -f "$CI_PROJECT_DIR/.securecode-reports/review.md" "$CI_PROJECT_DIR/.securecode-reports/run.json" "$CI_PROJECT_DIR/.securecode-reports/gate.md"
+      python3 -c 'import os,re; assert re.fullmatch(r"[0-9a-f]{40}", os.environ.get("SECURECODE_REF", "")), "SECURECODE_REF must be a full commit SHA"'
+      securecode_workspace=$(mktemp -d)
+      trap 'rm -rf "$securecode_workspace"' EXIT
+      git init -q "$securecode_workspace/tool"
+      git -C "$securecode_workspace/tool" remote add origin https://github.com/Zholdaskali/arm-kz-securecode.git
+      git -C "$securecode_workspace/tool" fetch -q --depth=1 origin "$SECURECODE_REF"
+      git -C "$securecode_workspace/tool" checkout -q --detach FETCH_HEAD
+      securecode_status=0
+      python3 "$securecode_workspace/tool/scripts/ci_scan.py" \
+        --project-root "$CI_PROJECT_DIR" \
+        --source-path "$SECURECODE_SOURCE_PATH" \
+        --output "$securecode_workspace/export" \
+        --profile "$SECURECODE_SCAN_PROFILE" \
+        --mode "$SECURECODE_GATE_MODE" || securecode_status=$?
+      mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
+      chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
+      for securecode_file in review.md run.json gate.md; do
+        if [ -f "$securecode_workspace/export/$securecode_file" ]; then
+          cp "$securecode_workspace/export/$securecode_file" "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
+          chmod 600 "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
+        fi
+      done
+      exit "$securecode_status"
+  artifacts:
+    when: always
+    expire_in: 7 days
+    access: developer
+    paths:
+      - .securecode-reports/review.md
+      - .securecode-reports/run.json
+      - .securecode-reports/gate.md

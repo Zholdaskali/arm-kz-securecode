@@ -1,4 +1,11 @@
-# GitHub Actions: PR, main и ночные проверки
+# CI приложений: GitHub и GitLab
+
+Для GitLab используйте [отдельную инструкцию](gitlab.md) и готовый шаблон
+ci/gitlab/application.gitlab-ci.yml. Для GitHub готовый caller находится в
+ci/github/application-security.yml. Оба варианта проверяют текущий checkout
+любого подключённого Java-проекта; конкретная ссылка на приложение для создания
+шаблонов не требуется. Ниже — детали GitHub Actions.
+
 
 ## Два контура
 
@@ -61,6 +68,7 @@ jobs:
     uses: Zholdaskali/arm-kz-securecode/.github/workflows/securecode-scan.yml@COMMIT_SHA
     with:
       source-path: '.'
+      scan-profile: ${{ github.event_name == 'pull_request' && 'fast' || 'full' }}
       gate-mode: report
 ```
 
@@ -146,3 +154,18 @@ ruleset означает, что пользователь всё ещё може
 [job context](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#job-context),
 [schedule](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule),
 [защита веток](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+
+## Профили и базовый контекст
+
+GitLab/on-premise — базовый вариант платформы; GitHub — адаптер и площадка проверки
+самого инструмента. Ссылку на конкретное приложение не нужно зашивать в SecureCode:
+оба адаптера берут checkout из текущего CI job. PR/MR используют fast (Semgrep/Gitleaks),
+main/расписание — full (все три). Ночной запуск добавлен по уточнению пользователя
+вместо первоначальной еженедельной периодичности. Перед релизом вызывайте full
+на конкретном теге/commit и сохраняйте его run.json.
+
+Будущие этапы исходного контекста остаются отдельными задачами: Python/JS-профили,
+два пилотных репозитория, DefectDojo OSS с дедупликацией/историей и нормативная
+матрица «требование → контроль → правило → находка → доказательство». Ни один
+успешный CI run не подтверждает юридическое соответствие. На текущем этапе
+DefectDojo и внешние AI API не устанавливаются.

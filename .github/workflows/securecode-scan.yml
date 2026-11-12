@@ -7,6 +7,10 @@ on:
         description: Java project directory relative to the caller repository
         type: string
         default: '.'
+      scan-profile:
+        description: fast (Semgrep/Gitleaks) or full (all scanners)
+        type: string
+        default: full
       gate-mode:
         description: report, high, or strict; technical failures always fail
         type: string
@@ -73,12 +77,15 @@ jobs:
               output.write('SOURCE_DIR=' + str(path) + '\n')
           PY
       - name: Prepare Trivy vulnerability database
+        if: inputs.scan-profile == 'full'
         working-directory: securecode
         run: LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --rm -T trivy image --download-db-only --cache-dir /cache
       - name: Run scanners
         id: scan
         continue-on-error: true
         working-directory: securecode
+        env:
+          SCAN_PROFILE: ${{ inputs.scan-profile }}
         run: bash scripts/scan.sh
       - name: Evaluate findings policy
         id: gate
@@ -94,11 +101,16 @@ jobs:
           if [ -f securecode/reports/gate.md ]; then
             cat securecode/reports/gate.md >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Allocate unique artifact name
+        id: artifact-id
+        if: always()
+        shell: bash
+        run: python3 -c 'import os,uuid; open(os.environ["GITHUB_OUTPUT"], "a").write("id=" + uuid.uuid4().hex + "\n")'
       - name: Retain review artifacts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: securecode-review-${{ github.run_id }}-${{ github.run_attempt }}
+          name: securecode-review-${{ inputs.scan-profile }}-${{ steps.artifact-id.outputs.id }}
           path: |
             securecode/reports/review.md
             securecode/reports/run.json

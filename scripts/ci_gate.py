@@ -14,10 +14,16 @@ def evaluate(folder, mode):
     if manifest.get('status') != 'complete':
         raise ValueError('scan incomplete')
     statuses = manifest.get('scanners', {})
-    if any(statuses.get(name, {}).get('status') != 'complete' for name in ('semgrep', 'trivy', 'gitleaks')):
+    profile = manifest.get('profile', 'full')
+    if profile not in ('fast', 'full'):
+        raise ValueError('unknown scan profile')
+    selected = ('semgrep', 'gitleaks') if profile == 'fast' else ('semgrep', 'trivy', 'gitleaks')
+    if profile == 'fast' and statuses.get('trivy', {}).get('status') != 'skipped_profile':
+        raise ValueError('missing explicit SCA skip status')
+    if any(statuses.get(name, {}).get('status') != 'complete' for name in selected):
         raise ValueError('scanner incomplete')
     reports = {name: json.loads((folder / (name + '.json')).read_text())
-               for name in ('semgrep', 'trivy', 'gitleaks')}
+               for name in selected}
     counts = {name: validate(name, data) for name, data in reports.items()}
     semgrep_high = 0
     for item in reports['semgrep']['results']:
@@ -26,7 +32,7 @@ def evaluate(folder, mode):
             raise ValueError('invalid Semgrep severity')
         semgrep_high += severity == 'ERROR'
     trivy_high = 0
-    for result in reports['trivy'].get('Results', []):
+    for result in reports.get('trivy', {}).get('Results', []):
         for item in result.get('Vulnerabilities') or []:
             severity = item['Severity']
             if severity not in ('UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'):
@@ -34,7 +40,7 @@ def evaluate(folder, mode):
             trivy_high += severity in ('HIGH', 'CRITICAL')
     candidates = semgrep_high + trivy_high + counts['gitleaks']
     blocked = mode == 'high' and candidates > 0 or mode == 'strict' and sum(counts.values()) > 0
-    lines = ['# SecureCode — CI gate', '', f'Политика: {mode}.', '',
+    lines = ['# SecureCode — CI gate', '', f'Политика: {mode}. Профиль: {profile}.', '',
              '| Сканер | Предположений для ручной проверки |', '| --- | --- |',
              *[f'| {name} | {count} |' for name, count in counts.items()], '',
              f'Кандидатов по порогу high: {candidates}.', '',
@@ -42,6 +48,8 @@ def evaluate(folder, mode):
              'Срабатывания не подтверждают уязвимость автоматически. '
              'report не блокирует находки; high блокирует Semgrep ERROR, Trivy HIGH/CRITICAL и любой секрет; '
              'strict блокирует любые находки, включая информационные.', '']
+    if profile == 'fast':
+        lines += ['**Trivy не запускался: зависимости не проверены. Нужен полный запуск на main/по расписанию.**', '']
     return int(blocked), '\n'.join(lines)
 
 
