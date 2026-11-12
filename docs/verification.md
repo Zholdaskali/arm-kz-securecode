@@ -76,3 +76,18 @@ Compose config и git diff --check: успешно.
 
 Linux-хост, независимый BenchmarkJava, сигналы ОС и точные метаданные базы Trivy
 ещё не проверены/не реализованы; это остаётся дальнейшей работой.
+
+## Подготовка GitHub Actions
+
+Добавлены CI для PR/main/merge queue, ночной workflow (03:17 Asia/Almaty) и reusable
+workflow для Java-репозиториев. Checkout/setup-python/upload-artifact закреплены
+полными SHA из официальных репозиториев. Permissions ограничены contents:read,
+credentials checkout не сохраняются, pull_request_target и secrets:inherit не используются.
+Сырые JSON и снимки не загружаются в Actions artifacts.
+
+Добавлена политика ci_gate.py (report/high/strict). Пройдены 19 unit-тестов,
+включая пороги, неполные отчёты и запрет зелёного статуса при нулевом покрытии.
+Локальный report gate прошёл на штатном сканировании. Все workflow прошли
+официальный actionlint 1.7.12, скачанный во временный каталог с проверкой SHA-256.
+До публикации первый запуск на GitHub-hosted Linux ещё не подтверждён.
+Required checks/ruleset должны быть отдельно включены владельцем main.
