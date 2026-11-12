@@ -25,7 +25,9 @@
       if [ -L "$CI_PROJECT_DIR/.securecode-reports" ]; then exit 2; fi
       mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
       chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
-      rm -f "$CI_PROJECT_DIR/.securecode-reports/review.md" "$CI_PROJECT_DIR/.securecode-reports/run.json" "$CI_PROJECT_DIR/.securecode-reports/gate.md"
+      for securecode_old in review.md run.json gate.md controls-kz.md controls-kz.json; do
+        rm -f "$CI_PROJECT_DIR/.securecode-reports/$securecode_old"
+      done
       python3 -c 'import os,re; assert re.fullmatch(r"[0-9a-f]{40}", os.environ.get("SECURECODE_REF", "")), "SECURECODE_REF must be a full commit SHA"'
       securecode_workspace=$(mktemp -d)
       trap 'rm -rf "$securecode_workspace"' EXIT
@@ -43,7 +45,7 @@
         --mode "$SECURECODE_GATE_MODE" || securecode_status=$?
       mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
       chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
-      for securecode_file in review.md run.json gate.md; do
+      for securecode_file in review.md run.json gate.md controls-kz.md controls-kz.json; do
         if [ -f "$securecode_workspace/export/$securecode_file" ]; then
           cp "$securecode_workspace/export/$securecode_file" "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
           chmod 600 "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
@@ -58,3 +60,5 @@
       - .securecode-reports/review.md
       - .securecode-reports/run.json
       - .securecode-reports/gate.md
+      - .securecode-reports/controls-kz.md
+      - .securecode-reports/controls-kz.json

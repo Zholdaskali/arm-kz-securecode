@@ -11,6 +11,7 @@ import sys
 import uuid
 
 from render_report import render
+from controls_report import write_report as write_controls_report
 from language_profiles import PROFILES, language_of, select_languages, semgrep_arguments, coverage
 from validate_reports import validate
 
@@ -139,7 +140,7 @@ def run_one(name, env, folder, run_id, timeout):
 
 def publish(folder, reports):
     # Host-owned private copies also handle root-owned Trivy JSON on Linux.
-    for name in ('semgrep.json', 'trivy.json', 'gitleaks.json', 'run.json', 'review.md'):
+    for name in ('semgrep.json', 'trivy.json', 'gitleaks.json', 'run.json', 'review.md', 'controls-kz.md', 'controls-kz.json'):
         source = folder / name
         if source.exists():
             temp = reports / ('.' + name + '.tmp')
@@ -171,7 +172,7 @@ def run():
     manifest = {}
     try:
         # Old compatibility outputs must never be mistaken for this invocation.
-        for name in ('semgrep.json', 'trivy.json', 'gitleaks.json', 'run.json', 'review.md'):
+        for name in ('semgrep.json', 'trivy.json', 'gitleaks.json', 'run.json', 'review.md', 'controls-kz.md', 'controls-kz.json'):
             (reports / name).unlink(missing_ok=True)
         (reports / 'review.md').write_text('# SecureCode\n\n**НЕ ПРОВЕРЕНО: запуск ещё не завершён.**\n')
         mode = os.environ.get('SCAN_MODE', 'parallel')
@@ -233,9 +234,11 @@ def run():
                         seconds=round(monotonic() - started, 3))
         atomic_json(folder / 'run.json', manifest)
         failed |= bool(render(folder, folder / 'review.md', technical_failure=failed))
+        failed |= bool(write_controls_report(folder))
         if failed:
             manifest['status'] = 'failed'
             atomic_json(folder / 'run.json', manifest)
+            render(folder, folder / 'review.md', technical_failure=True)
         publish(folder, reports)
         print(f"Время: {manifest['seconds']} с ({mode}). Отчёт: reports/review.md")
         return int(failed)

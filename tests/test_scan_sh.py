@@ -17,6 +17,7 @@ class ScanScriptTests(unittest.TestCase):
             p = Path(folder)
             shutil.copytree(ROOT / 'scripts', p / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
             shutil.copytree(ROOT / 'rules', p / 'rules')
+            shutil.copytree(ROOT / 'controls', p / 'controls')
             (p / 'bin').mkdir()
             (p / 'source').mkdir()
             (p / 'source/App.java').write_text('class App {}')

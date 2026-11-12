@@ -120,6 +120,8 @@ jobs:
             securecode/reports/review.md
             securecode/reports/run.json
             securecode/reports/gate.md
+            securecode/reports/controls-kz.md
+            securecode/reports/controls-kz.json
           if-no-files-found: warn
           retention-days: 7
       - name: Enforce scan and gate results
