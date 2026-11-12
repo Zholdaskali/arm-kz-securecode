@@ -88,7 +88,11 @@ fork/MR доступ к постоянному runner с production-секрет
 
 GitLab-шаблон проверен на YAML/синтаксис shell; его точный script выполнен на двух
 временных проектах (full/report и fast/high) с настоящими сканерами.
-Реальный pipeline на GitLab-instance ещё не запускался; GitHub Actions на Linux
+Лабораторный job прошёл на локальном GitLab CE 19.5.5 (Mac ARM64): full на main
+и fast в MR, с проверкой ожидаемых ловушек и артефактов.
+[Стенд и ограничения](../lab/local-gitlab/validation.md).
+Переносимый шаблон выше пока не запускался на отдельном Linux GitLab runner;
+GitHub Actions на Linux
 подтвердил работу того же scanner runner, прав файлов и реальных сканеров.
 
 Источники: [MR pipelines](https://docs.gitlab.com/ci/pipelines/merge_request_pipelines/),

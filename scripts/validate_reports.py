@@ -46,7 +46,11 @@ def validate(name, data):
     for item in data:
         require(isinstance(item, dict) and isinstance(item.get("RuleID"), str)
                 and isinstance(item.get("File"), str) and type(item.get("StartLine")) is int and item["StartLine"] > 0)
-        require(item.get("Secret") == "REDACTED" and item.get("Match") == "REDACTED")
+        # Gitleaks replaces the secret substring, retaining non-secret context.
+        # Some rules match the whole token; generic-api-key also matches its key.
+        match = item.get("Match")
+        require(item.get("Secret") == "REDACTED" and isinstance(match, str)
+                and "REDACTED" in match)
     return len(data)
 
 

@@ -12,3 +12,6 @@ __pycache__/
 # Java build output
 target/
 *.class
+
+# Private local GitLab credentials, runner and imported repositories
+lab/local-gitlab/.state/

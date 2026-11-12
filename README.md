@@ -8,6 +8,10 @@ Python и JavaScript/TypeScript, включая смешанные репози�
 DefectDojo, экспертное утверждение нормативной матрицы и независимые пилоты остаются следующими этапами.
 Официальный заказчик не подтверждён; название проекта — рабочее.
 
+Для проверки настоящих GitLab pipeline на ноутбуке есть
+[локальный стенд GitLab + Runner + Django с ловушками](lab/local-gitlab/README.md).
+Установка для Mac ARM64: `python3 lab/local-gitlab/setup.py`.
+
 ## Запуск
 
 Требуются Linux/macOS, Docker Engine/Desktop, Compose v2+, Bash и Python 3.9+.
