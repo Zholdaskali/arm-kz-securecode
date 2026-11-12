@@ -31,8 +31,28 @@ services:
       - ./scripts:/scripts:ro
     entrypoint: [semgrep]
     command: [scan, --jobs, "2", --config, /rules/java-security.yaml, --metrics=off, --disable-version-check, --strict, --json, --output, /reports/semgrep.json, /src]
+  trivy-cache-init:
+    <<: *common
+    image: aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c
+    user: "0:0"
+    network_mode: none
+    # Only the DB cache is mounted; these capabilities never reach source/reports.
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    environment:
+      CACHE_UID: "${LOCAL_UID:-1000}"
+      CACHE_GID: "${LOCAL_GID:-1000}"
+    volumes:
+      - trivy-cache:/cache
+    entrypoint: [/bin/sh, -ec]
+    command: ['chown -R "$$CACHE_UID:$$CACHE_GID" /cache']
   trivy:
     <<: *common
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: /tmp
+    depends_on:
+      trivy-cache-init:
+        condition: service_completed_successfully
     image: aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c
     volumes:
       - type: bind

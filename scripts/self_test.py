@@ -48,6 +48,12 @@ def run():
         print('Self-test уже запущен; проверьте reports/self-test/.lock', file=sys.stderr)
         return 2
     try:
+        env = dict(os.environ, LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
+        cache = subprocess.run(['docker', 'compose', 'run', '--rm', '-T', '--no-deps', 'trivy-cache-init'],
+                               env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+        if cache.returncode:
+            (reports / 'summary.md').write_text('# Self-test\n\nТЕХНИЧЕСКИЙ СБОЙ: подготовка кеша Trivy.\n')
+            return 2
         code = run_locked(reports)
         if code == 2:
             return code

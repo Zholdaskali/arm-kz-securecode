@@ -195,6 +195,9 @@ def run():
             raise ValueError('Docker недоступен: запустите Docker Desktop и проверьте права')
         env = dict(os.environ, SOURCE_DIR=str(snapshot_path), REPORTS_DIR=str(folder),
                    LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
+        cache = compose('run', '--rm', '-T', '--no-deps', 'trivy-cache-init', env=env, timeout=120, capture=False)
+        if cache.returncode:
+            raise ValueError('Не удалось подготовить права кеша Trivy')
         def task(name):
             return run_one(name, env, folder, run_id, timeout)
         with ThreadPoolExecutor(max_workers=3 if mode == 'parallel' else 1) as pool:

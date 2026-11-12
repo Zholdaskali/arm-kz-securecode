@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Prepare Trivy vulnerability database
-        run: docker compose run --rm -T --no-deps trivy image --download-db-only --cache-dir /cache
+        run: LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --rm -T trivy image --download-db-only --cache-dir /cache
       - run: python3 scripts/self_test.py
       - name: Retain regression summaries
         if: always()

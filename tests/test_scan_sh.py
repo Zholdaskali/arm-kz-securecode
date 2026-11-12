@@ -32,6 +32,8 @@ if 'config' in args:
 if 'run' not in args:
     sys.exit(0)
 name = args[-1]
+if name == 'trivy-cache-init':
+    sys.exit(0)
 time.sleep(0.1 if name == 'trivy' else 0.01)
 folder = Path(os.environ['REPORTS_DIR'])
 assert folder not in Path(os.environ['SOURCE_DIR']).parents
