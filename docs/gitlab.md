@@ -36,7 +36,7 @@ SecureCode — внешний инструмент. Этот файл описы
 | Создание/обновление MR | Текущий commit MR: fast, Semgrep + Gitleaks |
 | Push/merge в default branch | Актуальный commit основной ветки: full, все три сканера |
 | Ночной Pipeline schedule | Актуальный default branch на момент запуска: full |
-| Ручной web pipeline | Выбранный ref |
+| Ручной web pipeline / tag pipeline | Выбранный ref: full |
 
 Обычный MR pipeline проверяет source branch. Если доступен и включён **merged results
 pipeline**, GitLab предоставит результат предполагаемого слияния. Это разные режимы;
@@ -85,7 +85,8 @@ fork/MR доступ к постоянному runner с production-секрет
 человеческое ревью бизнес-логики. AI API, автоматические комментарии/письма и
 самостоятельное исправление/слияние кода не подключаются.
 
-GitLab-шаблон проверен на YAML/синтаксис shell и локальным запуском общего адаптера.
+GitLab-шаблон проверен на YAML/синтаксис shell; его точный script выполнен на двух
+временных проектах (full/report и fast/high) с настоящими сканерами.
 Реальный pipeline на GitLab-instance ещё не запускался; GitHub Actions на Linux
 подтвердил работу того же scanner runner, прав файлов и реальных сканеров.
 
@@ -93,3 +94,7 @@ GitLab-шаблон проверен на YAML/синтаксис shell и ло�
 [правила pipeline](https://docs.gitlab.com/ci/yaml/workflow/),
 [расписания](https://docs.gitlab.com/ci/pipelines/schedules/),
 [справочник YAML](https://docs.gitlab.com/ci/yaml/).
+
+Профиль можно проверить локально: `SCAN_PROFILE=fast bash scripts/scan.sh`.
+Fast проверяет весь снимок поддерживаемого кода, а не только diff-строки; сравнение
+новых находок с main пока не реализовано. Для релиза предусмотрен tag pipeline full.

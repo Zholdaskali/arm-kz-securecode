@@ -103,6 +103,14 @@ https://github.com/Zholdaskali/arm-kz-securecode/actions/runs/43214207231
 
 Добавлены готовые caller-шаблоны GitHub/GitLab и общий ci_scan.py для любого
 checkout приложения. Тесты проверяют запрет выхода source-path за пределы checkout
-и экспорт только review.md/run.json/gate.md. Всего 21 unit-тест пройден.
+и экспорт только review.md/run.json/gate.md. Всего 22 unit-теста пройдены.
 GitLab не требует DinD, но требует выделенный shell runner с локальным Docker.
 Реальный запуск GitLab пока не выполнен; его YAML и shell проверяются отдельно.
+
+Профили fast/full проверены политикой: fast явно отмечает Trivy skipped_profile,
+не создаёт пустой SCA-отчёт и не объявляет зависимости проверенными.
+Точный script GitLab-шаблона выполнен на двух временных checkout с загрузкой
+закреплённого SecureCode: clean/full/report завершился 0; production-like/fast/high
+завершился 1 из-за тестового секрета. Экспортированы только три безопасных артефакта;
+незапущенный Trivy явно отражён в fast-отчёте. Это проверка shell-job на macOS,
+а не реального сервера GitLab. Нативный GitLab CI Lint/runner ещё не проверен.

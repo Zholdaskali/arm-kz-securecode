@@ -6,6 +6,7 @@ on:
     branches: [main]
   push:
     branches: [main]
+    tags: ['v*']
   merge_group:
     types: [checks_requested]
   schedule:
