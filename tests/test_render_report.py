@@ -40,6 +40,35 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(render(p, p / 'review.md'), 1)
             self.assertEqual((p / 'review.md').read_text().count('**Не проверено:**'), 3)
 
+    def test_fast_summary_does_not_present_sca_as_zero(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            (p / 'run.json').write_text(json.dumps({'status': 'complete', 'profile': 'fast',
+                'scanners': {'semgrep': {'status': 'complete'}, 'gitleaks': {'status': 'complete'},
+                             'trivy': {'status': 'skipped_profile'}}}))
+            (p / 'semgrep.json').write_text(json.dumps({'results': [], 'errors': [],
+                                                     'paths': {'scanned': ['/src/example.py']}}))
+            (p / 'gitleaks.json').write_text('[]')
+            self.assertEqual(render(p, p / 'review.md'), 0)
+            text = (p / 'review.md').read_text()
+            self.assertIn('| Зависимости — SCA | Не запускалась: fast | Не определено |', text)
+            self.assertIn('невыполненные проверки остаются непроверенными', text)
+            self.assertIn('controls-kz.md', text)
+
+    def test_valid_json_cannot_override_failed_scanner_status(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            (p / 'run.json').write_text(json.dumps({'status': 'complete', 'profile': 'fast',
+                'scanners': {'semgrep': {'status': 'technical_error'},
+                             'gitleaks': {'status': 'complete'}, 'trivy': {'status': 'skipped_profile'}}}))
+            (p / 'semgrep.json').write_text(json.dumps({'results': [], 'errors': [],
+                                                     'paths': {'scanned': ['/src/example.py']}}))
+            (p / 'gitleaks.json').write_text('[]')
+            self.assertEqual(render(p, p / 'review.md'), 1)
+            text = (p / 'review.md').read_text()
+            self.assertIn('| Код — SAST | Ошибка / не проверено | Не определено |', text)
+            self.assertNotIn('В выполненных проверках сигналы не обнаружены', text)
+
 
 if __name__ == '__main__':
     unittest.main()
