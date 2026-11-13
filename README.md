@@ -31,6 +31,17 @@ bash scripts/scan.sh
 SOURCE_DIR=/absolute/path/to/project bash scripts/scan.sh
 ```
 
+Для отдельной проверки исходников приложения, уже работающего в production:
+
+```bash
+python3 scripts/check_application.py --source /path/to/clean-checkout \
+  --commit FULL_40_CHARACTER_COMMIT_SHA --output /path/outside/checkout/new-result
+```
+
+Команда проверяет точный commit и чистоту checkout, выполняет full-анализ в отдельном
+рабочем каталоге и сохраняет новые результаты. Рабочее приложение не запускается
+и не изменяется. [Порядок проверки и ограничения](docs/check-existing-application.md).
+
 Путь можно задать в `.env`, скопировав `.env.example`. Несуществующий, пустой,
 домашний каталог целиком и источник без поддерживаемых исходников отклоняются.
 
