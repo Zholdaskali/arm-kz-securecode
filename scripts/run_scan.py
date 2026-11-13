@@ -12,8 +12,9 @@ import uuid
 
 from render_report import render
 from controls_report import write_report as write_controls_report
-from language_profiles import PROFILES, language_of, select_languages, semgrep_arguments, coverage
+from language_profiles import PROFILES, select_languages, semgrep_arguments, coverage
 from validate_reports import validate
+from source_snapshot import snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 SCANNERS = ('semgrep', 'trivy', 'gitleaks')
@@ -44,40 +45,6 @@ def source_from_config(config):
     if not any(source.iterdir()):
         raise ValueError('SOURCE_DIR пуст: проверять нечего')
     return source
-
-
-def snapshot(source, destination, reports):
-    if source == reports or reports in source.parents:
-        raise ValueError('Нельзя сканировать каталог отчётов')
-    def excluded(folder, names):
-        return [name for name in names if name == '.git' or Path(folder) / name == reports]
-    shutil.copytree(source, destination, symlinks=True, ignore=excluded)
-    digest = hashlib.sha256()
-    java = 0
-    counts = {name: 0 for name in PROFILES}
-    files = 0
-    for path in sorted(destination.rglob('*')):
-        if path.is_symlink():
-            # Do not expose links to files outside the source snapshot.
-            path.unlink()
-            continue
-        if path.is_file():
-            relative = path.relative_to(destination).as_posix()
-            digest.update(relative.encode() + b'\0')
-            file_digest = hashlib.sha256()
-            with path.open('rb') as stream:
-                for block in iter(lambda: stream.read(1024 * 1024), b''):
-                    file_digest.update(block)
-            digest.update(file_digest.digest())
-            files += 1
-            java += int(path.suffix == '.java')
-            language = language_of(relative)
-            if language:
-                counts[language] += 1
-    if not files or not any(counts.values()):
-        raise ValueError('В проекте нет поддерживаемых файлов Java/Python/JavaScript/TypeScript')
-    return dict(sha256=digest.hexdigest(), files=files, java_files=java, language_files=counts,
-                symlink_policy='excluded', git_history='excluded')
 
 
 def git_state(source):
