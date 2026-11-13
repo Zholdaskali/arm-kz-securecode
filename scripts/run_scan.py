@@ -120,6 +120,17 @@ def publish(folder, reports):
 def run():
     from time import monotonic
     started = monotonic()
+    phase_started = started
+    active_phase = 'preflight'
+    timings = {}
+
+    def advance_phase(next_phase):
+        nonlocal phase_started, active_phase
+        now = monotonic()
+        if active_phase is not None:
+            timings[active_phase] = round(now - phase_started, 6)
+        phase_started, active_phase = now, next_phase
+
     os.chdir(ROOT)
     os.umask(0o077)
     reports = ROOT / 'reports'
@@ -154,7 +165,8 @@ def run():
         folder = reports / 'runs' / run_id
         folder.mkdir(parents=True, mode=0o700)
         manifest = dict(run_id=run_id, started_at=datetime.now(timezone.utc).isoformat(),
-                        status='running', mode=mode, profile=profile, timeout_seconds=timeout)
+                        status='running', mode=mode, profile=profile, timeout_seconds=timeout,
+                        phase_seconds=timings)
         atomic_json(folder / 'run.json', manifest)
         configured = compose('config', '--format', 'json')
         if configured.returncode:
@@ -163,10 +175,12 @@ def run():
         source = source_from_config(config)
         manifest.update(source=str(source), git=git_state(source),
                         images={n: config['services'][n]['image'] for n in SCANNERS})
+        advance_phase('snapshot')
         snapshot_path = reports / 'snapshots' / run_id
         snapshot_path.parent.mkdir(mode=0o700, exist_ok=True)
         snapshot_path.parent.chmod(0o700)
         manifest['snapshot'] = snapshot(source, snapshot_path, reports)
+        advance_phase('scanner_setup')
         requested_language = os.environ.get('LANGUAGE_PROFILE', 'auto')
         languages = select_languages(manifest['snapshot']['language_files'], requested_language)
         manifest['language_profile'] = requested_language
@@ -187,15 +201,18 @@ def run():
             cache = compose('run', '--rm', '-T', '--no-deps', 'trivy-cache-init', env=env, timeout=120, capture=False)
             if cache.returncode:
                 raise ValueError('Не удалось подготовить права кеша Trivy')
+        advance_phase('scanning')
         def task(name):
             return run_one(name, env, folder, run_id, timeout)
         with ThreadPoolExecutor(max_workers=3 if mode == 'parallel' else 1) as pool:
             statuses = dict(zip(selected, pool.map(task, selected)))
+        advance_phase('snapshot_cleanup')
         failed = any(s['status'] != 'complete' for s in statuses.values())
         if profile == 'fast':
             statuses['trivy'] = dict(status='skipped_profile', reason='fast profile; SCA requires full scan')
         shutil.rmtree(snapshot_path)
         manifest['snapshot']['retained'] = False
+        advance_phase('reporting')
         manifest.update(scanners=statuses, status='failed' if failed else 'complete',
                         finished_at=datetime.now(timezone.utc).isoformat(),
                         seconds=round(monotonic() - started, 3))
@@ -206,16 +223,27 @@ def run():
             manifest['status'] = 'failed'
             atomic_json(folder / 'run.json', manifest)
             render(folder, folder / 'review.md', technical_failure=True)
+        advance_phase('publication')
         publish(folder, reports)
+        advance_phase(None)
+        manifest.update(seconds=round(monotonic() - started, 6),
+                        finished_at=datetime.now(timezone.utc).isoformat())
+        # Final metadata flush is excluded from the measured primary publication.
+        atomic_json(folder / 'run.json', manifest)
+        atomic_json(reports / 'run.json', manifest)
         print(f"Время: {manifest['seconds']} с ({mode}). Отчёт: reports/review.md")
         return int(failed)
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+        failed_phase = active_phase
+        advance_phase(None)
         # No raw scanner logs: they may contain source fragments or secrets.
         reason = str(error) if isinstance(error, ValueError) else type(error).__name__
         text = '# SecureCode\n\n**НЕ ПРОВЕРЕНО: технический сбой или неподходящий источник.**\n'
         (reports / 'review.md').write_text(text)
         if folder:
             manifest.update(status='failed', error_type=type(error).__name__,
+                            failed_phase=failed_phase, phase_seconds=timings,
+                            seconds=round(monotonic() - started, 6),
                             finished_at=datetime.now(timezone.utc).isoformat())
             atomic_json(folder / 'run.json', manifest)
             atomic_json(reports / 'run.json', manifest)

@@ -61,6 +61,22 @@ sys.exit({'semgrep': 2, 'trivy': 0, 'gitleaks': 10}[name])
             self.assertEqual((p / 'reports').stat().st_mode & 0o777, 0o700)
             self.assertEqual((p / 'reports/trivy.json').stat().st_mode & 0o777, 0o600)
             self.assertFalse((p / 'reports/.scan-lock').exists())
+            phases = data.get('phase_seconds', {})
+            self.assertTrue({'preflight', 'snapshot', 'scanner_setup', 'scanning',
+                             'snapshot_cleanup', 'reporting', 'publication'} <= phases.keys())
+            self.assertTrue(all(value >= 0 for value in phases.values()))
+            self.assertGreaterEqual(phases['scanning'], 0.1)
+            self.assertGreaterEqual(data['seconds'] + 0.01, sum(phases.values()))
+            rejected = subprocess.run(['bash', str(p / 'scripts/scan.sh')],
+                env=dict(os.environ, PATH=str(p / 'bin') + os.pathsep + os.environ['PATH'],
+                         TEST_SOURCE=str(p / 'source'), SNAPSHOT_MAX_BYTES='1'),
+                capture_output=True, text=True, timeout=10)
+            self.assertEqual(rejected.returncode, 2)
+            failed = json.loads((p / 'reports/run.json').read_text())
+            self.assertEqual(failed['failed_phase'], 'snapshot')
+            self.assertIn('snapshot', failed['phase_seconds'])
+            self.assertNotIn('scanning', failed['phase_seconds'])
+            self.assertFalse((p / 'reports/.scan-lock').exists())
 
 
 if __name__ == '__main__':
