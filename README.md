@@ -1,5 +1,7 @@
 # АФМ КЗ SecureCode — локальный MVP
 
+[Отчёт о реализации](docs/mvp-report.md) · [Документация](docs/README.md)
+
 On-premise-инструмент проверки исходников: Semgrep CE (SAST), Trivy (уязвимости
 зависимостей) и Gitleaks (секреты) в отдельных Docker-контейнерах. Поддержаны Java,
 Python и JavaScript/TypeScript, включая смешанные репозитории.
