@@ -1,4 +1,4 @@
-# Local Java review rules, version 2.1.0. Authored for SecureCode.
+# Local Java review rules, version 3.1.0. Authored for SecureCode.
 rules:
   - id: "java-insecure-md5"
     languages:
@@ -220,19 +220,49 @@ rules:
       - patterns:
           - pattern: "$RET $METHOD(..., @org.springframework.web.bind.annotation.PathVariable(...) $TYPE $INPUT, ...) { ... }"
           - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '$RET $METHOD(..., @org.springframework.web.bind.annotation.CookieValue(...) $TYPE $INPUT, ...) { ... }'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '$RET $METHOD(..., @org.springframework.web.bind.annotation.RequestPart(...) $TYPE $INPUT, ...) { ... }'
+          - focus-metavariable: $INPUT
     pattern-sinks:
       - patterns:
           - pattern: "(java.sql.Statement $STMT).executeQuery($INPUT)"
           - focus-metavariable: "$INPUT"
       - patterns:
-          - pattern: "(java.sql.Statement $STMT).executeUpdate($INPUT)"
+          - pattern: "(java.sql.Statement $STMT).executeUpdate($INPUT, ...)"
           - focus-metavariable: "$INPUT"
       - patterns:
-          - pattern: "(java.sql.Statement $STMT).execute($INPUT)"
+          - pattern: "(java.sql.Statement $STMT).execute($INPUT, ...)"
           - focus-metavariable: "$INPUT"
       - patterns:
           - pattern: "(java.sql.Connection $CONN).prepareStatement($INPUT, ...)"
           - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: '(java.sql.Statement $STMT).executeLargeUpdate($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(java.sql.Statement $STMT).addBatch($INPUT)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(java.sql.Connection $CONN).prepareCall($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(org.springframework.jdbc.core.JdbcTemplate $JDBC).queryForList($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(org.springframework.jdbc.core.JdbcTemplate $JDBC).queryForObject($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(org.springframework.jdbc.core.JdbcTemplate $JDBC).query($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(org.springframework.jdbc.core.JdbcTemplate $JDBC).update($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(org.springframework.jdbc.core.JdbcTemplate $JDBC).execute($INPUT, ...)'
+          - focus-metavariable: $INPUT
   - id: "java-command-request-input"
     languages:
       - "java"

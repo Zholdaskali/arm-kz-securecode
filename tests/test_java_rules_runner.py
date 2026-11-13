@@ -13,10 +13,10 @@ from test_java_rules import ROOT, compare, expectations, run_locked
 class JavaRuleTests(unittest.TestCase):
     def test_every_rule_has_both_kinds_of_examples(self):
         catalog = json.loads((ROOT / 'rules/catalog.json').read_text())
-        positive, negative = expectations(ROOT / 'tests/java-rules', {id for id, item in catalog['rules'].items() if item['language'] == 'java'})
-        self.assertEqual(len([id for id, item in catalog['rules'].items() if item['language'] == 'java']), 20)
-        self.assertEqual(len(positive), 49)
-        self.assertEqual(len(negative), 22)
+        ids = {id for id, item in catalog['rules'].items() if item['language'] == 'java'}
+        positive, negative = expectations(ROOT / 'tests/java-rules', ids)
+        self.assertEqual({item[0] for item in positive}, ids)
+        self.assertEqual({item[0] for item in negative}, ids)
 
     def test_misses_false_positives_and_unannotated_results_are_distinct(self):
         positive = {('java-example', 'Example.java', 10)}

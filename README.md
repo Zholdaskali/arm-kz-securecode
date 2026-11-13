@@ -57,7 +57,7 @@ SOURCE_DIR="$PWD/examples/javascript-demo" SCAN_PROFILE=fast bash scripts/scan.s
 SOURCE_DIR=/path/to/monorepo LANGUAGE_PROFILE=auto bash scripts/scan.sh
 ```
 
-Профили не требуют сетевой загрузки правил. Локальный каталог 3.0.0 содержит
+Профили не требуют сетевой загрузки правил. Локальный каталог 3.1.0 содержит
 **36 правил: Java 20, Python 8, JS/TS 8**. Это ограниченный проверенный набор,
 а не полное покрытие безопасности. [Каталог и ограничения](docs/language-profiles.md).
 

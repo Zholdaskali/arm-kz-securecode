@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "matrix_version": "0.1.0-draft",
+  "matrix_version": "0.1.1-draft",
   "status": "draft",
   "jurisdiction": "KZ",
   "sources_reviewed_on": "2026-11-12",
@@ -19,11 +19,11 @@
       "kind": "law",
       "official_url": "https://old.adilet.zan.kz/rus/docs/Z1500000418",
       "observed_source": "https://old.adilet.zan.kz/rus/docs/Z1500000418/info",
-      "observed_on": "2026-11-12",
+      "observed_on": "2026-11-13",
       "document_version": null,
       "full_text_verified": false,
       "applicability": "requires_expert",
-      "notes": "В официальной карточке/поиске текущее название отличается от прежнего «Об информатизации». Переходные положения и применимую редакцию проверить."
+      "notes": "В официальной карточке/поиске текущее название отличается от прежнего «Об информатизации». Переходные положения и применимую редакцию проверить. Повторная проверка 13.11.2026: официальная карточка/индекс подтверждает наименование; полный текст через old.adilet вернул 502. Пункты и применимость не подтверждены."
     },
     {
       "document_id": "KZ-DIGITAL-255",
@@ -42,12 +42,12 @@
       "title": "ПП РК №832 от 20.12.2016: единые требования",
       "kind": "government_resolution",
       "official_url": "https://adilet.zan.kz/rus/docs/P1600000832",
-      "observed_source": "https://www.gov.kz/org/infsecurity/documents/1?directions=_796",
-      "observed_on": "2026-11-12",
+      "observed_source": "https://old.adilet.zan.kz/rus/docs/P1600000832/info",
+      "observed_on": "2026-11-13",
       "document_version": null,
       "full_text_verified": false,
       "applicability": "requires_expert",
-      "notes": "Официальный перечень подтверждает ссылку; полный актуальный текст не проверен. Старое наименование/редакцию нельзя автоматически считать действующими."
+      "notes": "Официальный перечень подтверждает ссылку; полный актуальный текст не проверен. Старое наименование/редакцию нельзя автоматически считать действующими. Повторная проверка 13.11.2026: официальная карточка/индекс подтверждает наименование; полный текст через old.adilet вернул 502. Пункты и применимость не подтверждены."
     },
     {
       "document_id": "KZ-PD-94",
