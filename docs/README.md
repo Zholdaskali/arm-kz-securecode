@@ -5,7 +5,7 @@
 | [Лицензии OSS](oss-licenses.md) | Реестр лицензий основных закреплённых компонентов и границы проверки |
 | [DefectDojo](defectdojo.md) | Развёртывание, регистрация, импорт, центральный отчёт и история |
 | [Выполнение ТЗ](tz-acceptance.md) | Статус FR/AC и оставшиеся критерии |
-| [Аудит и план развития](development-audit.md) | Текущее состояние и этапы API/БД/Java Quality/Compliance Engine |
+| [Аудит и план развития](development-audit.md) | Проверки приложения в GitLab, качество обнаружения и Compliance CLI |
 | [Единый формат результатов](normalized-results.md) | Normalizer v1, evidence, ошибки, redaction и стабильные fingerprints |
 | [Отчёт о реализации MVP](mvp-report.md) | Что реализовано, доказательства проверок, ограничения и дальнейшие этапы |
 | [Отчёт по приложению](application-report.md) | Автоматическая генерация понятного Markdown по результатам сканирования |

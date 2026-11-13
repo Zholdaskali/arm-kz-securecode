@@ -111,8 +111,10 @@ Fingerprint — подсказка для группировки, не ID Defect
 - Git SHA может отсутствовать для обычной папки исходников; остаётся snapshot hash
   и `source_commit_unavailable` в gaps. Требующий Git SHA контроль должен считать
   это недостаточными данными.
-- История решений, привязки native Finding ID, YAML-контроли, пять compliance
-  статусов, API/БД и Java Quality ещё не входят в этот адаптер.
+- История решений и native Finding ID ведутся в DefectDojo. Контроли и пять
+  compliance-статусов относятся к отдельному Python CLI, Java Quality — к
+  опциональным анализаторам. Общий формат используется внутри GitLab CI;
+  отдельный сервер или база SecureCode для него не требуются.
 
 Проверки:
 

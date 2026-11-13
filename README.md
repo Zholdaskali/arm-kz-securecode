@@ -6,7 +6,10 @@ On-premise-инструмент проверки исходников: Semgrep C
 зависимостей) и Gitleaks (секреты) в отдельных Docker-контейнерах. Поддержаны Java,
 Python и JavaScript/TypeScript, включая смешанные репозитории.
 
-Основной CI-вариант — GitLab внутри контура. GitHub Actions предусмотрен как адаптер.
+Основной рабочий сценарий — проверка приложения в GitLab CI/CD: runner получает
+checkout конкретного SHA и вызывает SecureCode. Приоритет — качество обнаружения,
+покрытие и понятные доказательства. KZ Compliance Engine развивается как Python CLI
+в этом же pipeline. GitHub Actions предусмотрен как адаптер и CI инструмента.
 DefectDojo подключён: два локальных пилота, повторный импорт и история исправлений проверены.
 [Центральный реестр и запуск](docs/defectdojo.md) · [Выполнение ТЗ](docs/tz-acceptance.md).
 Экспертное утверждение нормативной матрицы и промышленная приёмка остаются открытыми.
@@ -137,7 +140,7 @@ python3 scripts/ci_scan.py \
 
 ## Общий формат результатов
 
-Независимый адаптер для будущих API, базы и Compliance Engine:
+Единый формат для сравнения проверок, отчётов и KZ Compliance Engine в CI:
 
 ```bash
 python3 scripts/normalize_results.py --reports /private/results/scan \
