@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "projects": [
+    {"id": "java-pilot", "name": "Java pilot", "repository": "https://github.com/Zholdaskali/arm-kz-securecode", "default_branch": "main", "languages": ["java"], "responsible_team": "SecureCode pilot", "source_path": "."},
+    {"id": "python-pilot", "name": "Python pilot", "repository": "https://github.com/Zholdaskali/arm-kz-securecode", "default_branch": "main", "languages": ["python"], "responsible_team": "SecureCode pilot", "source_path": "."}
+  ]
+}

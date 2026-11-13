@@ -2,7 +2,8 @@
 # with Python 3.9+, Git, Docker Engine and Compose v2; no privileged DinD.
 .securecode:
   stage: test
-  interruptible: true
+  interruptible: false
+  resource_group: securecode-$CI_COMMIT_REF_SLUG
   timeout: 25 minutes
   allow_failure: false
   variables:
@@ -12,6 +13,7 @@
     SECURECODE_LANGUAGE_PROFILE: auto
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      interruptible: true
       variables:
         SECURECODE_SCAN_PROFILE: fast
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
@@ -25,7 +27,7 @@
       if [ -L "$CI_PROJECT_DIR/.securecode-reports" ]; then exit 2; fi
       mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
       chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
-      for securecode_old in review.md run.json gate.md controls-kz.md controls-kz.json; do
+      for securecode_old in review.md run.json gate.md controls-kz.md controls-kz.json dojo-import.json central-report.json central-report.html; do
         rm -f "$CI_PROJECT_DIR/.securecode-reports/$securecode_old"
       done
       python3 -c 'import os,re; assert re.fullmatch(r"[0-9a-f]{40}", os.environ.get("SECURECODE_REF", "")), "SECURECODE_REF must be a full commit SHA"'
@@ -43,9 +45,30 @@
         --profile "$SECURECODE_SCAN_PROFILE" \
         --language-profile "$SECURECODE_LANGUAGE_PROFILE" \
         --mode "$SECURECODE_GATE_MODE" || securecode_status=$?
+      # Publication credentials must be protected File/Masked variables, available
+      # only to trusted protected refs. MR scans never invoke the publisher.
+      if [ -n "${SECURECODE_DOJO_PROJECT:-}" ] && [ "${CI_COMMIT_REF_PROTECTED:-false}" = true ] && [ "$CI_PIPELINE_SOURCE" != merge_request_event ]; then
+        if python3 "$securecode_workspace/tool/scripts/dojo_import.py" \
+          --reports "$securecode_workspace/tool/reports" \
+          --project "$SECURECODE_DOJO_PROJECT" --branch "$CI_COMMIT_REF_NAME" \
+          --url "$SECURECODE_DOJO_URL" --token-file "$SECURECODE_DOJO_TOKEN_FILE"; then
+          python3 "$securecode_workspace/tool/scripts/dojo_report.py" \
+            --reports "$securecode_workspace/tool/reports" --output "$securecode_workspace/central" \
+            --url "$SECURECODE_DOJO_URL" --token-file "$SECURECODE_DOJO_TOKEN_FILE" || securecode_status=2
+        else
+          securecode_status=2
+        fi
+        if [ -f "$securecode_workspace/tool/reports/dojo-import.json" ]; then
+          cp "$securecode_workspace/tool/reports/dojo-import.json" "$securecode_workspace/export/dojo-import.json"
+        fi
+        if [ -d "$securecode_workspace/central" ]; then
+          cp "$securecode_workspace/central/central-report.json" "$securecode_workspace/export/central-report.json"
+          cp "$securecode_workspace/central/central-report.html" "$securecode_workspace/export/central-report.html"
+        fi
+      fi
       mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
       chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
-      for securecode_file in review.md run.json gate.md controls-kz.md controls-kz.json; do
+      for securecode_file in review.md run.json gate.md controls-kz.md controls-kz.json dojo-import.json central-report.json central-report.html; do
         if [ -f "$securecode_workspace/export/$securecode_file" ]; then
           cp "$securecode_workspace/export/$securecode_file" "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
           chmod 600 "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
@@ -62,3 +85,6 @@
       - .securecode-reports/gate.md
       - .securecode-reports/controls-kz.md
       - .securecode-reports/controls-kz.json
+      - .securecode-reports/dojo-import.json
+      - .securecode-reports/central-report.json
+      - .securecode-reports/central-report.html
