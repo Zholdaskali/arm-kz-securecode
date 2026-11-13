@@ -43,10 +43,16 @@ def main():
     parser.add_argument('--commit', required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--preflight-only', action='store_true')
+    parser.add_argument('--context-java', action='store_true', help='Run optional JDK 21 AST context analysis')
+    parser.add_argument('--review', type=Path, help='Trusted static-review JSON for this commit, outside checkout')
     args = parser.parse_args()
     os.umask(0o077)
     try:
         source, output = preflight(args.source, args.commit, args.output)
+        if args.review:
+            args.review = args.review.resolve(strict=True)
+            if source in args.review.parents or json.loads(args.review.read_text()).get('source_commit') != args.commit:
+                raise ValueError('review must be outside source and match requested commit')
         if args.preflight_only:
             print('Checkout ready: ' + args.commit + '; no scan performed')
             return 0
@@ -60,6 +66,8 @@ def main():
             tool.mkdir()
             for name in ('scripts', 'rules', 'controls'):
                 shutil.copytree(ROOT / name, tool / name, ignore=shutil.ignore_patterns('__pycache__'))
+            if args.context_java:
+                shutil.copytree(ROOT / 'analyzers', tool / 'analyzers')
             shutil.copyfile(ROOT / 'compose.yaml', tool / 'compose.yaml')
             result = subprocess.run([sys.executable, str(tool / 'scripts/ci_scan.py'),
                 '--project-root', str(source), '--output', str(output),
@@ -71,8 +79,18 @@ def main():
                 if file.is_file() and not file.is_symlink():
                     shutil.copyfile(file, raw / file.name)
                     (raw / file.name).chmod(0o600)
+            if args.context_java:
+                context = subprocess.run([sys.executable, str(tool / 'scripts/context_java.py'),
+                    '--source', str(source), '--reports', str(output)])
+                if context.returncode:
+                    result = subprocess.CompletedProcess(result.args, 2)
             # Detect persistent source changes during the scan; the snapshot hash remains authoritative.
             preflight(source, args.commit, output.parent / ('unused-' + Path(tmp).name))
+            assessment_command = [sys.executable, str(tool / 'scripts/render_project_assessment.py'),
+                                  '--reports', str(output)]
+            if args.review:
+                assessment_command += ['--review', str(args.review)]
+            subprocess.run(assessment_command, check=True)
             record.update(status='complete' if result.returncode == 0 else 'failed',
                           exit_code=result.returncode, finished_at=datetime.now(timezone.utc).isoformat())
             (output / 'assessment.json').write_text(json.dumps(record, indent=2))
