@@ -1,4 +1,4 @@
-# Local Java review rules, version 3.1.0. Authored for SecureCode.
+# Local Java review rules, version 3.2.0. Authored for SecureCode.
 rules:
   - id: "java-insecure-md5"
     languages:
@@ -167,6 +167,8 @@ rules:
     pattern-either:
       - pattern: "$HTTP.csrf().disable()"
       - pattern: "$HTTP.csrf($CSRF -> $CSRF.disable())"
+      - pattern: '$HTTP.csrf(org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer::disable)'
+      - pattern: '$HTTP.csrf(org.springframework.security.config.annotation.web.configurers.CsrfConfigurer::disable)'
   - id: "java-spring-cors-wildcard"
     languages:
       - "java"
@@ -262,6 +264,21 @@ rules:
           - focus-metavariable: $INPUT
       - patterns:
           - pattern: '(org.springframework.jdbc.core.JdbcTemplate $JDBC).execute($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(jakarta.persistence.EntityManager $EM).createNativeQuery($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(jakarta.persistence.EntityManager $EM).createQuery($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(javax.persistence.EntityManager $EM).createNativeQuery($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(javax.persistence.EntityManager $EM).createQuery($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate $JDBC).queryForList($INPUT, ...)'
           - focus-metavariable: $INPUT
   - id: "java-command-request-input"
     languages:
@@ -360,6 +377,7 @@ rules:
       - patterns:
           - pattern: "$RET $METHOD(..., @org.springframework.web.bind.annotation.PathVariable(...) $TYPE $INPUT, ...) { ... }"
           - focus-metavariable: $INPUT
+      - pattern: '(org.springframework.web.multipart.MultipartFile $UPLOAD).getOriginalFilename()'
     pattern-sinks:
       - patterns:
           - pattern: "new java.io.File($INPUT)"
@@ -370,6 +388,12 @@ rules:
       - patterns:
           - pattern: "java.nio.file.Paths.get($INPUT, ...)"
           - focus-metavariable: "$INPUT"
+      - patterns:
+          - pattern: 'java.nio.file.Path.of($INPUT, ...)'
+          - focus-metavariable: $INPUT
+      - patterns:
+          - pattern: '(java.nio.file.Path $ROOT).resolve($INPUT)'
+          - focus-metavariable: $INPUT
   - id: "java-ssrf-request-input"
     languages:
       - "java"

@@ -44,6 +44,30 @@ public class JavaContext {
             result.put(field.getName().toString(), field.getType().toString());
         return result;
     }
+    static String fieldName(ExpressionTree expression) {
+        if (expression instanceof IdentifierTree name) return name.getName().toString();
+        if (expression instanceof MemberSelectTree member
+                && member.getExpression() instanceof IdentifierTree owner
+                && owner.getName().contentEquals("this")) return member.getIdentifier().toString();
+        return null;
+    }
+    static boolean shadowed(ExpressionTree expression, Method method, Map<Method,Set<String>> cache) {
+        if (!(expression instanceof IdentifierTree receiver)) return false;
+        // Walk each method once; declaration scanning must not repeat for every call.
+        return cache.computeIfAbsent(method, m -> {
+            var names = new HashSet<String>();
+            m.tree().getParameters().forEach(p -> names.add(p.getName().toString()));
+            // Without attribution, conservatively skip any body declaring this name.
+            new TreeScanner<Void,Void>() {
+                @Override public Void visitVariable(VariableTree variable, Void ignored) {
+                    names.add(variable.getName().toString());
+                    return super.visitVariable(variable, ignored);
+                }
+                @Override public Void visitClass(ClassTree local, Void ignored) { return null; }
+            }.scan(m.tree().getBody(), null);
+            return names;
+        }).contains(receiver.getName().toString());
+    }
     static List<Method> methods(Unit unit) {
         return unit.tree().getMembers().stream().filter(m -> m instanceof MethodTree)
             .map(m -> new Method(unit, (MethodTree)m)).toList();
@@ -113,6 +137,7 @@ public class JavaContext {
             }
             var trees = Trees.instance(task);
             var findings = new ArrayList<Object>();
+            var declarations = new HashMap<Method,Set<String>>();
             int candidates = 0, unresolved = 0, annotatedGuards = 0, recognizedGuards = 0;
             for (var caller : units) for (var method : methods(caller)) {
                 if (annotated(method.tree().getModifiers(), "PreAuthorize")) annotatedGuards++;
@@ -125,7 +150,8 @@ public class JavaContext {
                     if (!(call.getMethodSelect() instanceof MemberSelectTree select) || call.getArguments().size() != 1) continue;
                     String child = call.getArguments().getFirst().toString();
                     if (child.equals(checked) || !pathParameters.contains(child)) continue;
-                    String type = fields(caller).get(select.getExpression().toString());
+                    if (shadowed(select.getExpression(), method, declarations)) { candidates++; unresolved++; continue; }
+                    String type = fields(caller).get(fieldName(select.getExpression()));
                     if (type == null) continue;
                     candidates++;
                     var targets = resolve(type, caller, units);
@@ -140,10 +166,11 @@ public class JavaContext {
                     String parameter = callee.tree().getParameters().getFirst().getName().toString();
                     for (var lookup : calls(callee.tree().getBody())) {
                         if (!(lookup.getMethodSelect() instanceof MemberSelectTree repositoryCall)) continue;
-                        String repositoryType = fields(callee.owner()).get(repositoryCall.getExpression().toString());
-                        if (repositoryType == null || !repositoryType.endsWith("Repository")) continue;
                         if (!repositoryCall.getIdentifier().contentEquals("findById") || lookup.getArguments().size() != 1
                             || !lookup.getArguments().getFirst().toString().equals(parameter)) continue;
+                        if (shadowed(repositoryCall.getExpression(), callee, declarations)) { unresolved++; continue; }
+                        String repositoryType = fields(callee.owner()).get(fieldName(repositoryCall.getExpression()));
+                        if (repositoryType == null || !repositoryType.endsWith("Repository")) continue;
                         var finding = new LinkedHashMap<String,Object>();
                         finding.put("rule_id", "java-parent-guard-independent-child-lookup");
                         finding.put("status", "needs_validation");

@@ -51,6 +51,10 @@ Guard вида `canAccess(#parentId, authentication)` проверяет PathVar
 - Сопоставление основано на явно объявленном типе поля, пакете/import и имени/числе
   параметров метода. Это не полноценный Java symbol solver.
 - Неоднозначные overloads и отсутствующие классы отмечаются unresolved.
+- Распознаются поля `service`/`repository` и явные `this.service`/`this.repository`.
+  Если unqualified receiver совпадает с параметром/локальной декларацией, вызов
+  консервативно отмечается unresolved. Это устраняет ошибочную привязку к полю;
+  точный лексический scope без symbol attribution не восстанавливается.
 - Wildcard imports, наследование, реализации интерфейсов, aliases, произвольные SpEL,
   class-level авторизация и многошаговые цепочки требуют дальнейшего покрытия.
 - Наличие callee/class PreAuthorize выводит кандидата из текущей модели в unresolved,

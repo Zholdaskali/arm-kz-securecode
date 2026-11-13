@@ -1,4 +1,4 @@
-# Языковые профили SecureCode 3.1.0
+# Языковые профили SecureCode 3.2.0
 
 Автоматический выбор определяется по обычным файлам снимка. Языки, неподдержанные этим набором, не объявляются проверенными. Java остаётся приоритетом, Python и JS/TS — дополнительные локальные профили.
 
@@ -77,3 +77,12 @@ DAO-обёртки и другие источники требуют отдел�
 
 Источники API: [Spring JdbcTemplate](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/core/JdbcTemplate.html).
 CWE-89 является технической классификацией; находка не подтверждает нарушение НПА РК.
+
+## Расширение Java/Spring в 3.2.0
+
+Воспроизведены и закрыты 10 пропусков в `production-web.java`: JPA/JPQL обоих
+пространств имён, NamedParameterJdbcTemplate.queryForList, MultipartFile client
+filename, Path.of/Path.resolve и CSRF method references. Добавлены безопасные
+параметризованные/серверные варианты и одноимённые методы несвязанных классов.
+Java: 72 положительных и 37 отрицательных; суммарно 107/72. Число правил — 36.
+[Покрытие, исходный провал и ограничения](java-detection-coverage.md).
