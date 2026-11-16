@@ -6,8 +6,6 @@
 | [DefectDojo](defectdojo.md) | Развёртывание, регистрация, импорт, центральный отчёт и история |
 | [Выполнение ТЗ](tz-acceptance.md) | Статус FR/AC и оставшиеся критерии |
 | [Сравнение Java-анализаторов](java-analyzer-comparison.md) | Проверенный SpotBugs/FSB, 14 методов и отклонённый шумный кандидат |
-| [Metis с локальной Ollama](metis-ollama.md) | Опциональный провайдер JSON Schema, отказ на неверных доказательствах и реальные ограничения модели |
-| [Локальный пилот Metis](metis-pilot.md) | Фактические сбои локального review/triage; качество обнаружения ещё не измерено |
 | [Покрытие Java/Spring](java-detection-coverage.md) | Воспроизведённые пропуски, исправления, безопасные примеры и независимая проверка |
 | [Аудит и план развития](development-audit.md) | Проверки приложения в GitLab, качество обнаружения и Compliance CLI |
 | [Единый формат результатов](normalized-results.md) | Normalizer v1, evidence, ошибки, redaction и стабильные fingerprints |
