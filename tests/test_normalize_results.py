@@ -11,6 +11,32 @@ SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/normalize_results.py'
 
 
 class NormalizeResultsTests(unittest.TestCase):
+    def test_bytecode_findings_and_unchecked_status_are_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root, True)
+            manifest = json.loads((root / 'run.json').read_text())
+            bytecode = dict(schema_version=1, classes_analyzed=1, findings=[dict(
+                rule_id='SQL_INJECTION_JDBC', priority=1, path='com/example/App.java', line=12,
+                **{'class': 'com.example.App'}, method='query')])
+            raw = json.dumps(bytecode).encode()
+            (root / 'findsecbugs.json').write_bytes(raw)
+            manifest['scanners']['findsecbugs'] = dict(status='complete', findings=1,
+                artifacts={'class_count': 1}, report_sha256=hashlib.sha256(raw).hexdigest())
+            (root / 'run.json').write_text(json.dumps(manifest))
+            result, data = self.run_cli(root)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            rows = [row for row in data['findings'] if row['scanner'] == 'findsecbugs']
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]['severity'], 'HIGH')
+            self.assertEqual(rows[0]['location'], {'path': 'com/example/App.java', 'line': 12})
+            manifest['scanners']['findsecbugs'] = {'status': 'not_configured'}
+            (root / 'run.json').write_text(json.dumps(manifest))
+            result, data = self.run_cli(root, 'skipped.json')
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(data['scanners']['findsecbugs']['status'], 'not_checked')
+            self.assertIsNone(data['scanners']['findsecbugs']['findings_count'])
+
     def fixture(self, root, fast=False):
         manifest = dict(run_id='run-fixture', status='complete', profile='fast' if fast else 'full',
             started_at='2026-11-13T00:00:00+00:00', languages=['java'],

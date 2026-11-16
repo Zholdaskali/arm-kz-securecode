@@ -6,6 +6,7 @@ import sys
 
 from validate_reports import validate
 from language_profiles import coverage
+from java_bytecode import load_findings
 
 
 def evaluate(folder, mode):
@@ -41,7 +42,16 @@ def evaluate(folder, mode):
             if severity not in ('UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'):
                 raise ValueError('invalid Trivy severity')
             trivy_high += severity in ('HIGH', 'CRITICAL')
-    candidates = semgrep_high + trivy_high + counts['gitleaks']
+    bytecode_state = statuses.get('findsecbugs')
+    bytecode_high = 0
+    if bytecode_state is not None:
+        if bytecode_state.get('status') in ('not_configured', 'not_applicable'):
+            pass
+        else:
+            bytecode_rows = load_findings(folder, bytecode_state)
+            counts['findsecbugs'] = len(bytecode_rows)
+            bytecode_high = sum(row['priority'] == 1 for row in bytecode_rows)
+    candidates = semgrep_high + trivy_high + counts['gitleaks'] + bytecode_high
     blocked = mode == 'high' and candidates > 0 or mode == 'strict' and sum(counts.values()) > 0
     lines = ['# SecureCode — CI gate', '', f'Политика: {mode}. Профиль: {profile}.', '',
              '| Сканер | Предположений для ручной проверки |', '| --- | --- |',
@@ -49,10 +59,13 @@ def evaluate(folder, mode):
              f'Кандидатов по порогу high: {candidates}.', '',
              '**Порог политики превышен — требуется разбор находок.**' if blocked else '**Проверка политики пройдена.**', '',
              'Срабатывания не подтверждают уязвимость автоматически. '
-             'report не блокирует находки; high блокирует Semgrep ERROR, Trivy HIGH/CRITICAL и любой секрет; '
+             'report не блокирует находки; high блокирует Semgrep ERROR, Trivy HIGH/CRITICAL, '
+             'FindSecBugs priority 1 и любой секрет; '
              'strict блокирует любые находки, включая информационные.', '']
     if profile == 'fast':
         lines += ['**Trivy не запускался: зависимости не проверены. Нужен полный запуск на main/по расписанию.**', '']
+    if bytecode_state is not None and bytecode_state.get('status') in ('not_configured', 'not_applicable'):
+        lines += ['**Java-байткод не проверен:** ' + bytecode_state['status'] + '.', '']
     return int(blocked), '\n'.join(lines)
 
 

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from validate_reports import validate
 from language_profiles import coverage
+from java_bytecode import load_findings
 
 # Only local guidance is displayed; scanner-provided messages/snippets may contain secrets.
 RULE_CATALOG = json.loads((Path(__file__).resolve().parents[1] / 'rules/catalog.json').read_text())
@@ -48,6 +49,17 @@ def overview(reports, manifest, technical_failure):
         except (OSError, ValueError, KeyError, TypeError):
             failed = True
             rows.append(f'| {label} | Ошибка / не проверено | Не определено |')
+    state = manifest.get('scanners', {}).get('findsecbugs')
+    if state is not None:
+        if state.get('status') in ('not_configured', 'not_applicable'):
+            rows.append(f"| Java-байткод | Не проверено: {safe(state['status'])} | Не определено |")
+        else:
+            try:
+                counts['findsecbugs'] = len(load_findings(reports, state))
+                rows.append(f"| Java-байткод | Выполнена | {counts['findsecbugs']} |")
+            except (OSError, ValueError, KeyError, TypeError):
+                failed = True
+                rows.append('| Java-байткод | Ошибка / не проверено | Не определено |')
     lines = ['## Краткий результат', '',
              f"Профиль: {safe(manifest.get('profile', 'не указан'))}.", '',
              '| Область | Результат проверки | Сигналов для разбора |',
@@ -157,6 +169,27 @@ def render(reports, output, technical_failure=False):
                           'но может быть тестовой заглушкой. Значение скрыто. '
                           'Если секрет действующий, отзовите или замените его и проверьте историю Git. '
                           'Не копируйте значение в задачи и общедоступные отчёты.', '']
+    state = manifest.get('scanners', {}).get('findsecbugs')
+    if state is not None:
+        lines += ['## SpotBugs + FindSecBugs — Java-байткод', '']
+        if state.get('status') in ('not_configured', 'not_applicable'):
+            lines += ['**Не проверено:** артефакты Java-сборки не переданы либо Java вне выбранного профиля.', '']
+        else:
+            try:
+                bytecode_rows = load_findings(reports, state)
+                lines += [f"Классов проанализировано: {state['artifacts']['class_count']}. "
+                          f'Предположений для проверки: {len(bytecode_rows)}.', '',
+                          'Путь взят из метаданных байткода и может требовать поиска в исходниках модуля. '
+                          'Совпадения с Semgrep автоматически не объединяются.', '']
+                for row in bytecode_rows:
+                    lines += [f"### Возможная проблема: {safe(row['rule_id'])}", '',
+                        f"Место: {location(row.get('path') or row.get('class') or 'не указано', row.get('line'))}.", '',
+                        f"Метод: {safe(row.get('method') or 'не указан')}. Приоритет инструмента: {row['priority']}.", '',
+                        'Проверьте этот участок: проследите входные данные и существующие защиты. '
+                        'Сигнал анализа байткода требует ручного подтверждения.', '']
+            except (OSError, ValueError, KeyError, TypeError):
+                failed = True
+                lines += ['**Не проверено:** анализ байткода не завершён или доказательства некорректны.', '']
     lines += ['## Нормативная трассировка', '',
               'Связи технических процедур с кандидатами нормативных оснований и хеши доказательств '
               'формируются в сопутствующем [отчёте по контролям РК](controls-kz.md). '

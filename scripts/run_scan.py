@@ -15,6 +15,7 @@ from controls_report import write_report as write_controls_report
 from language_profiles import PROFILES, select_languages, semgrep_arguments, coverage
 from validate_reports import validate
 from source_snapshot import snapshot
+from java_bytecode import run_bytecode
 
 ROOT = Path(__file__).resolve().parents[1]
 SCANNERS = ('semgrep', 'trivy', 'gitleaks')
@@ -107,7 +108,7 @@ def run_one(name, env, folder, run_id, timeout):
 
 def publish(folder, reports):
     # Host-owned private copies also handle root-owned Trivy JSON on Linux.
-    for name in ('semgrep.json', 'trivy.json', 'gitleaks.json', 'run.json', 'review.md', 'controls-kz.md', 'controls-kz.json'):
+    for name in ('semgrep.json', 'trivy.json', 'gitleaks.json', 'findsecbugs.json', 'run.json', 'review.md', 'controls-kz.md', 'controls-kz.json'):
         source = folder / name
         if source.exists():
             temp = reports / ('.' + name + '.tmp')
@@ -150,7 +151,7 @@ def run():
     manifest = {}
     try:
         # Old compatibility outputs must never be mistaken for this invocation.
-        for name in ('semgrep.json', 'trivy.json', 'gitleaks.json', 'run.json', 'review.md', 'controls-kz.md', 'controls-kz.json'):
+        for name in ('semgrep.json', 'trivy.json', 'gitleaks.json', 'findsecbugs.json', 'run.json', 'review.md', 'controls-kz.md', 'controls-kz.json'):
             (reports / name).unlink(missing_ok=True)
         (reports / 'review.md').write_text('# SecureCode\n\n**НЕ ПРОВЕРЕНО: запуск ещё не завершён.**\n')
         mode = os.environ.get('SCAN_MODE', 'parallel')
@@ -202,12 +203,23 @@ def run():
             if cache.returncode:
                 raise ValueError('Не удалось подготовить права кеша Trivy')
         advance_phase('scanning')
+        bytecode_dir = os.environ.get('JAVA_BYTECODE_DIR', '')
+        if bytecode_dir:
+            selected = (*selected, 'findsecbugs')
         def task(name):
+            if name == 'findsecbugs':
+                return run_bytecode(folder, manifest['git']['commit'], Path(bytecode_dir),
+                    Path(os.environ.get('FINDSECBUGS_TOOL_ZIP',
+                        str(ROOT / 'reports/tool-cache/findsecbugs-cli-1.14.0.zip'))), timeout)
             return run_one(name, env, folder, run_id, timeout)
-        with ThreadPoolExecutor(max_workers=3 if mode == 'parallel' else 1) as pool:
+        with ThreadPoolExecutor(max_workers=len(selected) if mode == 'parallel' else 1) as pool:
             statuses = dict(zip(selected, pool.map(task, selected)))
+        # Consume artifacts only; never invoke caller Maven/Gradle scripts.
+        if not bytecode_dir:
+            statuses['findsecbugs'] = dict(status='not_configured' if 'java' in languages else 'not_applicable',
+                                         reason='no_java_build_artifacts', findings=None)
         advance_phase('snapshot_cleanup')
-        failed = any(s['status'] != 'complete' for s in statuses.values())
+        failed = any(statuses[name]['status'] != 'complete' for name in selected)
         if profile == 'fast':
             statuses['trivy'] = dict(status='skipped_profile', reason='fast profile; SCA requires full scan')
         shutil.rmtree(snapshot_path)

@@ -14,6 +14,7 @@ import stat
 from language_profiles import coverage, PROFILES
 from render_report import RULE_CATALOG
 from validate_reports import validate
+from java_bytecode import load_findings
 
 SCANNERS = ('semgrep', 'trivy', 'gitleaks')
 MAX_REPORT_BYTES = 32 * 1024 ** 2
@@ -70,13 +71,16 @@ def finding(scanner, rule_id, path, line=None, package=None, raw_severity=None):
     elif scanner == 'trivy':
         require(raw_severity in SEVERITIES)
         severity = raw_severity
+    elif scanner == 'findsecbugs':
+        require(type(raw_severity) is int and raw_severity in (1, 2, 3))
+        severity = {1: 'HIGH', 2: 'MEDIUM', 3: 'LOW'}[raw_severity]
     else:
         severity = 'UNKNOWN'  # Gitleaks не задаёт native severity.
     guidance = RULE_CATALOG['rules'].get(rule_id.split('.')[-1], {}) if scanner == 'semgrep' else {}
     identity = [scanner, rule_id, path, line, package and package['name'],
                 package and package['installed_version']]
     fingerprint = hashlib.sha256(json.dumps(identity, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
-    return dict(scanner=scanner, category={'semgrep':'sast', 'trivy':'sca', 'gitleaks':'secret'}[scanner],
+    return dict(scanner=scanner, category={'semgrep':'sast', 'trivy':'sca', 'gitleaks':'secret', 'findsecbugs':'sast'}[scanner],
         domain='security', rule_id=rule_id, severity=severity, raw_severity=raw_severity,
         location=dict(path=path, line=line), package=package, fingerprint=fingerprint,
         review_status='needs_review', title=guidance.get('title', 'Потенциальная проблема — требуется проверка'),
@@ -154,6 +158,29 @@ def normalize(folder, project_id):
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 info['reason'] = 'scanner_incomplete_or_invalid_evidence'
         scanners[scanner] = info
+    bytecode_state = scanner_states.get('findsecbugs')
+    if bytecode_state is not None:
+        info = dict(status='error', findings_count=None, image=bytecode_state.get('image'),
+                    report=None, coverage='not_established')
+        if bytecode_state.get('status') in ('not_configured', 'not_applicable'):
+            info.update(status='not_checked', reason=bytecode_state['status'])
+        else:
+            try:
+                rows = load_findings(folder, bytecode_state)
+                report = dict(path='findsecbugs.json', sha256=bytecode_state['report_sha256'])
+                bytecode_findings = []
+                for i, row in enumerate(rows):
+                    path = row.get('path') or ('bytecode/' + text_field(row['class']).replace('.', '/') + '.class')
+                    item = finding('findsecbugs', row['rule_id'], path, row.get('line'), raw_severity=row['priority'])
+                    item['evidence'] = dict(report, pointer=f'/findings/{i}')
+                    item['location_basis'] = 'bytecode_debug_metadata'
+                    bytecode_findings.append(item)
+                findings.extend(bytecode_findings)
+                info.update(status='complete', findings_count=len(rows), report=report,
+                            coverage='declared_class_files')
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                info['reason'] = 'scanner_incomplete_or_invalid_evidence'
+        scanners['findsecbugs'] = info
     healthy = manifest.get('status') == 'complete' and all(s['status'] != 'error' for s in scanners.values())
     gaps = []
     if commit is None:

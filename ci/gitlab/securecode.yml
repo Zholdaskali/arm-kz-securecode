@@ -11,6 +11,10 @@
     SECURECODE_GATE_MODE: report
     SECURECODE_SCAN_PROFILE: full
     SECURECODE_LANGUAGE_PROFILE: auto
+    # Optional trusted build artifacts from the SAME pipeline/commit, via needs:artifacts.
+    SECURECODE_JAVA_BYTECODE_DIR: ''
+    # Pre-provision the pinned upstream ZIP on the runner; see docs/java-bytecode.md.
+    SECURECODE_FINDSECBUGS_TOOL_ZIP: ''
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       interruptible: true
@@ -27,7 +31,7 @@
       if [ -L "$CI_PROJECT_DIR/.securecode-reports" ]; then exit 2; fi
       mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
       chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
-      for securecode_old in review.md run.json gate.md controls-kz.md controls-kz.json dojo-import.json central-report.json central-report.html; do
+      for securecode_old in review.md run.json gate.md controls-kz.md controls-kz.json findsecbugs.json dojo-import.json central-report.json central-report.html; do
         rm -f "$CI_PROJECT_DIR/.securecode-reports/$securecode_old"
       done
       python3 -c 'import os,re; assert re.fullmatch(r"[0-9a-f]{40}", os.environ.get("SECURECODE_REF", "")), "SECURECODE_REF must be a full commit SHA"'
@@ -68,7 +72,7 @@
       fi
       mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
       chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
-      for securecode_file in review.md run.json gate.md controls-kz.md controls-kz.json dojo-import.json central-report.json central-report.html; do
+      for securecode_file in review.md run.json gate.md controls-kz.md controls-kz.json findsecbugs.json dojo-import.json central-report.json central-report.html; do
         if [ -f "$securecode_workspace/export/$securecode_file" ]; then
           cp "$securecode_workspace/export/$securecode_file" "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
           chmod 600 "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
@@ -85,6 +89,7 @@
       - .securecode-reports/gate.md
       - .securecode-reports/controls-kz.md
       - .securecode-reports/controls-kz.json
+      - .securecode-reports/findsecbugs.json
       - .securecode-reports/dojo-import.json
       - .securecode-reports/central-report.json
       - .securecode-reports/central-report.html

@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPORTS = ('review.md', 'run.json', 'gate.md', 'controls-kz.md', 'controls-kz.json')
+EXPORTS = ('review.md', 'run.json', 'gate.md', 'controls-kz.md', 'controls-kz.json', 'findsecbugs.json')
 
 
 def target_path(project_root, source_path):
@@ -19,7 +19,8 @@ def target_path(project_root, source_path):
     return source
 
 
-def execute(project_root, source_path, output, mode, profile='full', language_profile='auto'):
+def execute(project_root, source_path, output, mode, profile='full', language_profile='auto',
+            java_bytecode_dir=None, findsecbugs_tool_zip=None):
     source = target_path(project_root, source_path)
     if profile not in ('fast', 'full'):
         raise ValueError('unknown scan profile')
@@ -35,6 +36,10 @@ def execute(project_root, source_path, output, mode, profile='full', language_pr
     for name in EXPORTS:
         (output / name).unlink(missing_ok=True)
     env = dict(os.environ, SOURCE_DIR=str(source), SCAN_PROFILE=profile, LANGUAGE_PROFILE=language_profile)
+    if java_bytecode_dir:
+        env['JAVA_BYTECODE_DIR'] = str(target_path(project_root, java_bytecode_dir))
+    if findsecbugs_tool_zip:
+        env['FINDSECBUGS_TOOL_ZIP'] = str(Path(findsecbugs_tool_zip).resolve(strict=True))
     scan = subprocess.run(['bash', str(ROOT / 'scripts/scan.sh')], cwd=ROOT, env=env)
     gate = subprocess.run([sys.executable, str(ROOT / 'scripts/ci_gate.py'), '--mode', mode], cwd=ROOT)
     for name in EXPORTS:
@@ -53,9 +58,12 @@ def main():
     parser.add_argument('--mode', choices=('report', 'high', 'strict'), default='report')
     parser.add_argument('--profile', choices=('fast', 'full'), default='full')
     parser.add_argument('--language-profile', choices=('auto', 'java', 'python', 'javascript', 'typescript'), default='auto')
+    parser.add_argument('--java-bytecode-dir', default=os.environ.get('SECURECODE_JAVA_BYTECODE_DIR') or None)
+    parser.add_argument('--findsecbugs-tool-zip', default=os.environ.get('SECURECODE_FINDSECBUGS_TOOL_ZIP') or None)
     args = parser.parse_args()
     try:
-        return execute(args.project_root, args.source_path, args.output, args.mode, args.profile, args.language_profile)
+        return execute(args.project_root, args.source_path, args.output, args.mode, args.profile, args.language_profile,
+                       args.java_bytecode_dir, args.findsecbugs_tool_zip)
     except (OSError, ValueError):
         print('CI source/output configuration invalid; scan not completed', file=sys.stderr)
         return 2

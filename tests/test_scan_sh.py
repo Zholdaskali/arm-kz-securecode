@@ -45,7 +45,7 @@ data = {
  'gitleaks': [{'RuleID': 'demo', 'File': '/src/file.txt', 'StartLine': 1, 'Secret': 'REDACTED', 'Match': 'REDACTED'}]
 }[name]
 (folder / (name + '.json')).write_text(json.dumps(data))
-sys.exit({'semgrep': 2, 'trivy': 0, 'gitleaks': 10}[name])
+sys.exit({'semgrep': int(os.environ.get('TEST_SEMGREP_EXIT', '2')), 'trivy': 0, 'gitleaks': 10}[name])
 ''')
             docker.chmod(0o700)
             result = subprocess.run(['bash', str(p / 'scripts/scan.sh')],
@@ -67,6 +67,15 @@ sys.exit({'semgrep': 2, 'trivy': 0, 'gitleaks': 10}[name])
             self.assertTrue(all(value >= 0 for value in phases.values()))
             self.assertGreaterEqual(phases['scanning'], 0.1)
             self.assertGreaterEqual(data['seconds'] + 0.01, sum(phases.values()))
+            # Optional bytecode must stay visibly unchecked without failing ordinary scans.
+            clean = subprocess.run(['bash', str(p / 'scripts/scan.sh')],
+                env=dict(os.environ, PATH=str(p / 'bin') + os.pathsep + os.environ['PATH'],
+                         TEST_SOURCE=str(p / 'source'), TEST_SEMGREP_EXIT='0', JAVA_BYTECODE_DIR=''),
+                capture_output=True, text=True, timeout=10)
+            self.assertEqual(clean.returncode, 0, clean.stdout + clean.stderr)
+            completed = json.loads((p / 'reports/run.json').read_text())
+            self.assertEqual(completed['status'], 'complete')
+            self.assertEqual(completed['scanners']['findsecbugs']['status'], 'not_configured')
             rejected = subprocess.run(['bash', str(p / 'scripts/scan.sh')],
                 env=dict(os.environ, PATH=str(p / 'bin') + os.pathsep + os.environ['PATH'],
                          TEST_SOURCE=str(p / 'source'), SNAPSHOT_MAX_BYTES='1'),

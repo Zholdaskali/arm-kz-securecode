@@ -5,6 +5,10 @@
 On-premise-инструмент проверки исходников: Semgrep CE (SAST), Trivy (уязвимости
 зависимостей) и Gitleaks (секреты) в отдельных Docker-контейнерах. Поддержаны Java,
 Python и JavaScript/TypeScript, включая смешанные репозитории.
+Для Java доступен необязательный [SpotBugs + FindSecBugs по готовым классам](docs/java-bytecode.md):
+использует артефакты существующей сборки того же commit.
+Есть [измеренное сравнение готовых Community Rules](docs/community-java-evaluation.md)
+с локальными правилами: более широкое обнаружение сопровождается ростом ложных сигналов.
 
 Основной рабочий сценарий — проверка приложения в GitLab CI/CD: runner получает
 checkout конкретного SHA и вызывает SecureCode. Приоритет — качество обнаружения,
@@ -61,9 +65,11 @@ python3 scripts/check_application.py --source /path/to/clean-checkout \
 | Настройка | Значения |
 | --- | --- |
 | LANGUAGE_PROFILE | auto (по умолчанию), java, python, javascript, typescript |
-| SCAN_PROFILE | full (по умолчанию): все сканеры; fast: Semgrep + Gitleaks |
+| SCAN_PROFILE | full (по умолчанию): Semgrep + Trivy + Gitleaks; fast: Semgrep + Gitleaks |
 | SCAN_MODE | parallel (по умолчанию), sequential |
 | SCAN_TIMEOUT_SECONDS | Таймаут одного сканера: 1–3600, по умолчанию 600 |
+| JAVA_BYTECODE_DIR | Необязательный каталог готовых классов, JAR зависимостей и manifest.json |
+| FINDSECBUGS_TOOL_ZIP | Закреплённый архив FindSecBugs; нужен при включении проверки байткода |
 
 `auto` выбирает все обнаруженные поддерживаемые языки. Профиль javascript включает
 JS/JSX/TS/TSX/MJS/CJS; typescript — его алиас. Python-профиль проверяет `.py`.

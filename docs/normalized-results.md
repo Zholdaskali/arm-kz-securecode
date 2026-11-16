@@ -31,7 +31,7 @@ python3 scripts/normalize_results.py \
 | `normalizer_catalog_version` | Версия локального каталога, из которого взяты текущие рекомендации |
 | `manifest` | Путь `run.json` и SHA-256 точных входных байтов |
 | `status` | `complete` / `incomplete`: состояние выполнения выбранного набора, не безопасность приложения |
-| `scanners` | Три записи по инструментам: status, count, image/digest, report hash/path, coverage, reason |
+| `scanners` | Три базовые записи и необязательный FindSecBugs: status, count, image/digest, report hash/path, coverage, reason |
 | `findings` | Единые записи потенциальных проблем; без текста кода и значений секретов |
 | `evidence_gaps` | Например, отсутствует commit или image; необходимы для будущей оценки достаточности evidence |
 | `quality_status` | `not_checked`: анализаторы качества ещё не подключены |
@@ -39,6 +39,12 @@ python3 scripts/normalize_results.py \
 
 `complete` допускается в fast при явно пропущенном Trivy. Состояние этого
 инструмента — `not_checked`, число находок — **null**, не 0.
+Если исходный манифест содержит `findsecbugs`, его результат также сохраняется.
+Не настроенный/неприменимый анализ байткода имеет `not_checked` и count=null;
+завершённый — отдельные SAST-находки с priority 1/2/3 → HIGH/MEDIUM/LOW.
+Место помечено `location_basis=bytecode_debug_metadata` и может требовать поиска
+в исходниках модуля. Источник — очищенный `findsecbugs.json` рядом с `run.json`;
+его SHA проверяется по манифесту. Совпадения с Semgrep не объединяются.
 Ошибка/таймаут в исходном манифесте, отсутствующий или некорректный отчёт дают
 `error` соответствующего инструмента и общий `incomplete`.
 Здоровые результаты остальных инструментов сохраняются. Неудачный run.json
