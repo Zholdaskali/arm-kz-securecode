@@ -1,0 +1,31 @@
+llm_provider:
+  name: ollama_local
+  base_url: http://host.docker.internal:11434/v1
+  model: SET_APPROVED_LOCAL_MODEL
+metis_engine:
+  max_workers: 1
+  max_token_length: 6000
+  llm_max_retries: 0
+  review_checkpoints: false
+  model_tools:
+    max_rounds: 3
+    max_contract_chars: 4000
+  capabilities:
+    navigation:
+      timeout_seconds: 5
+      max_chars: 3000
+  execution:
+    inputs:
+      review_request:
+        mode: code
+    stages:
+      review:
+        nodes:
+          simple_llm_review:
+            capabilities: [navigation]
+          finding_dedup: {}
+          result:
+            formats: [sarif]
+query:
+  max_tokens: 3500
+  temperature: 0.0

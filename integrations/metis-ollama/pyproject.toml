@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "securecode-metis-ollama"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Optional schema-constrained local Ollama provider for Metis 2.0"
+
+[project.entry-points."metis.providers"]
+"ollama_local.chat" = "securecode_metis_ollama:LocalOllamaProvider"
+
+[tool.setuptools]
+py-modules = ["securecode_metis_ollama"]

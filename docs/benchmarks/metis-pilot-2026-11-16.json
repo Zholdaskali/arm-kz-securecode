@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-16",
+  "purpose": "Local technical feasibility pilot; no production readiness or general detection score",
+  "metis": {
+    "commit": "a607518cf3baf35d5078e3eef826cc806a11fb78",
+    "version": "2.0.0",
+    "image_id": "sha256:fe077ee7c3cca513c4a1fa7b241e13d6e0aaf233326ce9923445c9137f2759d9"
+  },
+  "ollama_version": "0.40.16",
+  "hardware": {
+    "arch": "arm64",
+    "memory_bytes": 17179869184
+  },
+  "completed_trial_model": {
+    "base": "qwen2.5:3b",
+    "base_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "alias_digest": "78aaea55e7a9a5162f6514b69b4506593df92e190dde2d00157c398991ba7477",
+    "context_tokens": 16384
+  },
+  "input_sha256": {
+    "CaseA.java": "741686d6b10e8fb5b8054dcd0160a17bc59c79e9932c039e61e27be9adba3a58",
+    "CaseB.java": "e45c4cb552e1a2d72778f4b5d0a78650bad5dbd02bba0d71959167dbdb8cfbb6"
+  },
+  "ground_truth_sha256": "c6a504ca42b934af1ca7ad672369b3f9f10717645060c6c95f0ff7ee1c4c92e8",
+  "known_methods": 14,
+  "known_positive": 6,
+  "known_negative": 8,
+  "baseline": {
+    "tool": "Semgrep 1.184.0, rules 3.2.0",
+    "counts": {
+      "tp": 2,
+      "fn": 4,
+      "fp": 2,
+      "tn": 6
+    },
+    "cases": {
+      "tp": [
+        "CaseA.case03",
+        "CaseB.case03"
+      ],
+      "fn": [
+        "CaseA.case01",
+        "CaseA.case02",
+        "CaseB.case01",
+        "CaseB.case02"
+      ],
+      "fp": [
+        "CaseA.case07",
+        "CaseB.case07"
+      ],
+      "tn": [
+        "CaseA.case04",
+        "CaseA.case05",
+        "CaseA.case06",
+        "CaseB.case04",
+        "CaseB.case05",
+        "CaseB.case06"
+      ]
+    },
+    "report_sha256": "45f8393f9bfd10bf368cc957059973ec8b0d7bc589709cf1ca9af92c0903f9c5"
+  },
+  "review": {
+    "exit_code": 1,
+    "timeout": false,
+    "seconds": 273.645,
+    "files_requested": 2,
+    "files_failed": 2,
+    "files_successful": 0,
+    "valid_report": false,
+    "detection_counts": null,
+    "reason": "Expected review JSON object; both files failed after retries",
+    "usage_calls": 10,
+    "input_tokens": 40728,
+    "output_tokens": 6681,
+    "log_sha256": "020fa76f61cb67ddb1f5d550d4d19b9382298b17e442fff773328cd1c7b55da0",
+    "trace_sha256": "ea682e2ab5b0fd33a871b466b003762b1b7683068f3e5e39d51d7e733b01c251"
+  },
+  "triage": {
+    "exit_code": 1,
+    "timeout": false,
+    "seconds": 52.155,
+    "planned_findings": 10,
+    "preflight_findings": 2,
+    "valid_decisions": 0,
+    "execution_failures": 2,
+    "report_sha256": "834e1b0ac33c09676739ea2bdb0e657bc9f32fa77804d061d95d41a323c40c18",
+    "findings": [
+      {
+        "id": "CaseA.case01",
+        "status": "inconclusive",
+        "source": "execution_failure",
+        "errors": [
+          "TRIAGE_DECISION_PARSE_FAILED"
+        ]
+      },
+      {
+        "id": "CaseA.case07",
+        "status": "inconclusive",
+        "source": "execution_failure",
+        "errors": [
+          "TRIAGE_DECISION_PARSE_FAILED"
+        ]
+      }
+    ]
+  },
+  "minimal_function_call_schema_checks": {
+    "responses": {
+      "function": "record_result",
+      "schema_valid": false,
+      "actual_answer_type": "dict"
+    },
+    "chat": {
+      "function": "record_result",
+      "schema_valid": false,
+      "actual_answer_type": "dict"
+    }
+  },
+  "decision": "Do not integrate this local combination; first establish reliable structured output with a suitable model/runtime. Detection quality remains unmeasured.",
+  "raw_artifacts": "reports/metis-pilot-20261116 (ignored; local only)"
+}

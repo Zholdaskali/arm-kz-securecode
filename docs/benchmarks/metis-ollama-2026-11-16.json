@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-16",
+  "scope": "Local optional provider hardening; no production detection certification",
+  "base_metis_commit": "a607518cf3baf35d5078e3eef826cc806a11fb78",
+  "adapter_image": "securecode-metis:ollama-schema-v2",
+  "adapter_image_id": "sha256:9eed2cf5170f5224b60eb2183ba04097b701cfae832dda72a0ebfc7c739ff18d",
+  "tests": {
+    "unit": 94,
+    "offline_provider_contracts": 4,
+    "live_contracts_per_model": 2
+  },
+  "trials": {
+    "qwen25": {
+      "artifacts": "reports/metis-schema-v2-20261116",
+      "review": {
+        "exit_code": 0,
+        "timeout": false,
+        "seconds": 247.58
+      },
+      "evidence_check": {
+        "status": "needs_review",
+        "security_verified": false,
+        "findings_reported": 1,
+        "issues": [
+          {
+            "finding": 1,
+            "reasons": [
+              "anchor_region_mismatch",
+              "snippet_mismatch",
+              "unresolved_anchor"
+            ]
+          }
+        ]
+      },
+      "reported_findings": 1,
+      "review_report_sha256": "8d2a3d486581a450a09edb307f8d95cbc7136d58e92410fb468f9ecadb311bac",
+      "triage": {
+        "exit_code": 1,
+        "timeout": false,
+        "seconds": 233.751,
+        "findings": [
+          {
+            "evaluationId": "CaseA.case01",
+            "metisTriaged": false,
+            "metisTriageStatus": "inconclusive",
+            "metisTriageDecisionSource": "execution_failure",
+            "metisTriageValidationErrors": [
+              "triage execution failed"
+            ]
+          },
+          {
+            "evaluationId": "CaseA.case07",
+            "metisTriaged": true,
+            "metisTriageStatus": "inconclusive",
+            "metisTriageDecisionSource": "validation_failure",
+            "metisTriageValidationErrors": [
+              "UNOBSERVED_CITATION:file:CaseA.java:50"
+            ]
+          }
+        ]
+      }
+    },
+    "qwen35": {
+      "artifacts": "reports/metis-qwen35-20261116",
+      "review": {
+        "exit_code": 0,
+        "timeout": false,
+        "seconds": 259.948
+      },
+      "evidence_check": {
+        "status": "needs_review",
+        "security_verified": false,
+        "findings_reported": 2,
+        "issues": [
+          {
+            "finding": 1,
+            "reasons": [
+              "anchor_region_mismatch",
+              "snippet_mismatch",
+              "unresolved_anchor"
+            ]
+          },
+          {
+            "finding": 2,
+            "reasons": [
+              "anchor_region_mismatch",
+              "snippet_mismatch",
+              "unresolved_anchor"
+            ]
+          }
+        ]
+      },
+      "reported_findings": 2,
+      "review_report_sha256": "5dc90a0cb90e21fbd76c71f951105733baa21c2f4720ea12b8d2b09acc11535b",
+      "triage": {
+        "exit_code": 0,
+        "timeout": false,
+        "seconds": 87.049,
+        "findings": [
+          {
+            "evaluationId": "CaseA.case01",
+            "metisTriaged": true,
+            "metisTriageStatus": "invalid",
+            "metisTriageDecisionSource": "model",
+            "metisTriageValidationErrors": []
+          },
+          {
+            "evaluationId": "CaseA.case07",
+            "metisTriaged": true,
+            "metisTriageStatus": "invalid",
+            "metisTriageDecisionSource": "model",
+            "metisTriageValidationErrors": []
+          }
+        ],
+        "manual_ground_truth_check": {
+          "status": "failed",
+          "incorrectly_refuted_real_findings": [
+            "CaseA.case01"
+          ],
+          "correctly_refuted_false_findings": [
+            "CaseA.case07"
+          ],
+          "all10_run": false
+        }
+      },
+      "model_metadata": {
+        "family": "qwen3_5",
+        "parameter_size": "4.5B",
+        "format": "safetensors",
+        "quantization": "nvfp4",
+        "runner": "mlx",
+        "num_ctx": 16384,
+        "reasoning_effort": "none",
+        "runtime_memory_approx_gb": 4.2
+      }
+    }
+  },
+  "decision": "Provider and source-evidence guard are tested. Both local models failed the evidence/semantic acceptance check; no automatic suppression or mandatory CI integration.",
+  "source_sha256": {
+    "integrations/metis-ollama/securecode_metis_ollama.py": "9832b98349c42b9f6cae9dba2a447ed27c2acc6ddddc7e1497de931804368fb5",
+    "scripts/metis_evidence.py": "0856ce7afc6fd74ea438fbffb02cf3370296f30b940d0b8a566d56976aa33332"
+  }
+}
