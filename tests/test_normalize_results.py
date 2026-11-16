@@ -11,6 +11,35 @@ SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/normalize_results.py'
 
 
 class NormalizeResultsTests(unittest.TestCase):
+    def test_npm_evidence_does_not_claim_java_dependency_coverage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root)
+            manifest = json.loads((root / 'run.json').read_text())
+            manifest['snapshot']['language_files'] = {'java': 1, 'javascript': 1}
+            manifest['sast_scope'] = {'configured': True, 'config_sha256': 'e' * 64,
+                'files_in_scope': 1, 'excluded_files_total': 2, 'private_extra': 'DO_NOT_EXPORT_SCOPE_EXTRA'}
+            (root / 'run.json').write_text(json.dumps(manifest))
+            (root / 'trivy.json').write_text(json.dumps({'SchemaVersion': 2,
+                'ArtifactType': 'filesystem', 'ArtifactName': '/src', 'Results': [
+                    {'Target': 'ui/package-lock.json', 'Type': 'npm',
+                     'Packages': [{'Name': 'demo', 'Version': '1.0'}]}]}))
+            result, data = self.run_cli(root)
+            self.assertEqual(result.returncode, 0)
+            detail = data['scanners']['trivy'].get('dependency_coverage', {})
+            self.assertEqual(detail.get('status'), 'partial')
+            self.assertEqual(detail['ecosystems']['java']['status'], 'not_checked')
+            self.assertEqual(detail['ecosystems']['javascript']['status'], 'package_evidence_reported')
+            self.assertEqual(detail['completeness'], 'not_established')
+            self.assertEqual(data['scanners']['semgrep'].get('scope', {}).get('excluded_files_total'), 2)
+            self.assertNotIn('DO_NOT_EXPORT_SCOPE_EXTRA', json.dumps(data))
+            manifest['scanners']['semgrep']['status'] = 'technical_error'
+            (root / 'run.json').write_text(json.dumps(manifest))
+            result, data = self.run_cli(root, 'partial-scope.json')
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(data['scanners']['semgrep']['status'], 'error')
+            self.assertEqual(data['scanners']['semgrep'].get('scope', {}).get('excluded_files_total'), 2)
+
     def test_bytecode_findings_and_unchecked_status_are_preserved(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -7,6 +7,7 @@ import sys
 from validate_reports import validate
 from language_profiles import coverage
 from java_bytecode import load_findings
+from dependency_coverage import describe as describe_dependencies, markdown as dependency_markdown
 
 
 def evaluate(folder, mode):
@@ -64,6 +65,8 @@ def evaluate(folder, mode):
              'strict блокирует любые находки, включая информационные.', '']
     if profile == 'fast':
         lines += ['**Trivy не запускался: зависимости не проверены. Нужен полный запуск на main/по расписанию.**', '']
+    else:
+        lines += dependency_markdown(describe_dependencies(reports['trivy'], manifest))
     if bytecode_state is not None and bytecode_state.get('status') in ('not_configured', 'not_applicable'):
         lines += ['**Java-байткод не проверен:** ' + bytecode_state['status'] + '.', '']
     return int(blocked), '\n'.join(lines)

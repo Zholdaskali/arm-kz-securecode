@@ -70,6 +70,11 @@ python3 scripts/check_application.py --source /path/to/clean-checkout \
 | SCAN_TIMEOUT_SECONDS | Таймаут одного сканера: 1–3600, по умолчанию 600 |
 | JAVA_BYTECODE_DIR | Необязательный каталог готовых классов, JAR зависимостей и manifest.json |
 | FINDSECBUGS_TOOL_ZIP | Закреплённый архив FindSecBugs; нужен при включении проверки байткода |
+| SAST_SCOPE_FILE | Необязательный явный JSON include/exclude с причинами; только для Semgrep |
+
+[Покрытие зависимостей и область SAST](docs/coverage-and-sast-scope.md): отсутствие
+Java-целей Trivy показывается как «Не проверено», npm-цели не заменяют Java SCA.
+Исключения SAST не убирают файлы из проверок Gitleaks и Trivy.
 
 `auto` выбирает все обнаруженные поддерживаемые языки. Профиль javascript включает
 JS/JSX/TS/TSX/MJS/CJS; typescript — его алиас. Python-профиль проверяет `.py`.

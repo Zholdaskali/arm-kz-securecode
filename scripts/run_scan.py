@@ -16,6 +16,8 @@ from language_profiles import PROFILES, select_languages, semgrep_arguments, cov
 from validate_reports import validate
 from source_snapshot import snapshot
 from java_bytecode import run_bytecode
+from sast_scope import prepare_scope
+from dependency_coverage import describe as describe_dependencies
 
 ROOT = Path(__file__).resolve().parents[1]
 SCANNERS = ('semgrep', 'trivy', 'gitleaks')
@@ -89,6 +91,8 @@ def run_one(name, env, folder, run_id, timeout):
             status['manifest_targets'] = len(results)
             status['packages_reported'] = sum(len(x.get('Packages') or []) for x in results)
             status['coverage_note'] = 'Число целей/пакетов не подтверждает полноту разрешения зависимостей.'
+            status['dependency_coverage'] = describe_dependencies(data, {'snapshot': {
+                'language_files': json.loads(env.get('SOURCE_LANGUAGE_FILES', '{}'))}})
     except subprocess.TimeoutExpired:
         status['reason'] = 'timeout'
     except (OSError, ValueError, TypeError, KeyError):
@@ -148,6 +152,7 @@ def run():
         return 2
     folder = None
     snapshot_path = None
+    sast_snapshot_path = None
     manifest = {}
     try:
         # Old compatibility outputs must never be mistaken for this invocation.
@@ -182,8 +187,17 @@ def run():
         snapshot_path.parent.chmod(0o700)
         manifest['snapshot'] = snapshot(source, snapshot_path, reports)
         advance_phase('scanner_setup')
+        scope_file = os.environ.get('SAST_SCOPE_FILE', '')
+        sast_counts = manifest['snapshot']['language_files']
+        if scope_file:
+            sast_snapshot_path = reports / 'sast-snapshots' / run_id
+            manifest['sast_scope'] = prepare_scope(snapshot_path, sast_snapshot_path, Path(scope_file))
+            sast_counts = manifest['sast_scope']['language_files']
+        else:
+            manifest['sast_scope'] = dict(configured=False, files_in_scope=manifest['snapshot']['files'],
+                language_files=sast_counts, excluded_files_total=0)
         requested_language = os.environ.get('LANGUAGE_PROFILE', 'auto')
-        languages = select_languages(manifest['snapshot']['language_files'], requested_language)
+        languages = select_languages(sast_counts, requested_language)
         manifest['language_profile'] = requested_language
         manifest['rule_catalog_version'] = json.loads((ROOT / 'rules/catalog.json').read_text())['version']
         manifest['languages'] = languages
@@ -197,7 +211,8 @@ def run():
         if info.returncode:
             raise ValueError('Docker недоступен: запустите Docker Desktop и проверьте права')
         env = dict(os.environ, SOURCE_DIR=str(snapshot_path), REPORTS_DIR=str(folder),
-                   LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()), SCAN_LANGUAGES=json.dumps(languages))
+                   LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()), SCAN_LANGUAGES=json.dumps(languages),
+                   SOURCE_LANGUAGE_FILES=json.dumps(manifest['snapshot']['language_files']))
         if 'trivy' in selected:
             cache = compose('run', '--rm', '-T', '--no-deps', 'trivy-cache-init', env=env, timeout=120, capture=False)
             if cache.returncode:
@@ -211,18 +226,21 @@ def run():
                 return run_bytecode(folder, manifest['git']['commit'], Path(bytecode_dir),
                     Path(os.environ.get('FINDSECBUGS_TOOL_ZIP',
                         str(ROOT / 'reports/tool-cache/findsecbugs-cli-1.14.0.zip'))), timeout)
-            return run_one(name, env, folder, run_id, timeout)
+            scanner_env = dict(env, SOURCE_DIR=str(sast_snapshot_path)) if name == 'semgrep' and sast_snapshot_path else env
+            return run_one(name, scanner_env, folder, run_id, timeout)
         with ThreadPoolExecutor(max_workers=len(selected) if mode == 'parallel' else 1) as pool:
             statuses = dict(zip(selected, pool.map(task, selected)))
         # Consume artifacts only; never invoke caller Maven/Gradle scripts.
         if not bytecode_dir:
-            statuses['findsecbugs'] = dict(status='not_configured' if 'java' in languages else 'not_applicable',
+            statuses['findsecbugs'] = dict(status='not_configured' if manifest['snapshot']['language_files'].get('java') else 'not_applicable',
                                          reason='no_java_build_artifacts', findings=None)
         advance_phase('snapshot_cleanup')
         failed = any(statuses[name]['status'] != 'complete' for name in selected)
         if profile == 'fast':
             statuses['trivy'] = dict(status='skipped_profile', reason='fast profile; SCA requires full scan')
         shutil.rmtree(snapshot_path)
+        if sast_snapshot_path is not None:
+            shutil.rmtree(sast_snapshot_path)
         manifest['snapshot']['retained'] = False
         advance_phase('reporting')
         manifest.update(scanners=statuses, status='failed' if failed else 'complete',
@@ -262,6 +280,8 @@ def run():
         print('Проверка не выполнена: ' + reason, file=sys.stderr)
         return 2
     finally:
+        if sast_snapshot_path is not None and sast_snapshot_path.exists():
+            shutil.rmtree(sast_snapshot_path, ignore_errors=True)
         if snapshot_path is not None and snapshot_path.exists():
             shutil.rmtree(snapshot_path, ignore_errors=True)
         lock.rmdir()

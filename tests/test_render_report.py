@@ -9,6 +9,34 @@ from render_report import render
 
 
 class ReportTests(unittest.TestCase):
+    def test_sca_does_not_turn_missing_java_evidence_into_zero_risks(self):
+        for targets, expected_java, expected_js in [
+            ([], 'Не проверено', 'Не проверено'),
+            ([{'Target': 'ui/package-lock.json', 'Type': 'npm',
+               'Packages': [{'Name': 'demo', 'Version': '1.0'}]}], 'Не проверено', 'Есть данные о пакетах'),
+            ([{'Target': 'pom.xml', 'Type': 'pom', 'Packages': []}], 'Цель без данных о пакетах', 'Не проверено'),
+            ([{'Target': 'pom.xml', 'Type': 'pom', 'Packages': [{}]}], 'Цель без данных о пакетах', 'Не проверено'),
+            ([{'Target': 'pom.xml', 'Type': 'pom', 'Packages': [{'Name': 'unresolved'}]}], 'Цель без данных о пакетах', 'Не проверено'),
+            ([{'Target': 'pom.xml', 'Type': 'pom',
+               'Packages': [{'Name': 'demo', 'Version': '1.0'}]}], 'Есть данные о пакетах', 'Не проверено')]:
+            with self.subTest(targets=targets), tempfile.TemporaryDirectory() as folder:
+                p = Path(folder)
+                (p / 'run.json').write_text(json.dumps({'status': 'complete', 'profile': 'full',
+                    'snapshot': {'language_files': {'java': 1, 'javascript': 1}},
+                    'languages': ['java']}))
+                (p / 'semgrep.json').write_text(json.dumps({'results': [], 'errors': [],
+                    'paths': {'scanned': ['/src/App.java']}}))
+                (p / 'gitleaks.json').write_text('[]')
+                (p / 'trivy.json').write_text(json.dumps({'SchemaVersion': 2,
+                    'ArtifactType': 'filesystem', 'ArtifactName': '/src', 'Results': targets}))
+                self.assertEqual(render(p, p / 'review.md'), 0)
+                text = (p / 'review.md').read_text()
+                self.assertIn('| Java | ' + expected_java + ' |', text)
+                self.assertIn('| JavaScript/TypeScript | ' + expected_js + ' |', text)
+                self.assertIn('Полнота дерева зависимостей не установлена', text)
+                if not targets:
+                    self.assertIn('| Зависимости — SCA | Нет данных о пакетах | Не определено |', text)
+
     def test_findings_are_suggestions_and_secret_fields_not_copied(self):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)

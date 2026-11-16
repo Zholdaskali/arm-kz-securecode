@@ -32,6 +32,8 @@ def validate(name, data):
         count = 0
         for item in results:
             require(isinstance(item, dict) and isinstance(item.get("Target"), str))
+            packages = item.get('Packages')
+            require(packages is None or isinstance(packages, list) and all(isinstance(p, dict) for p in packages))
             vulns = item.get("Vulnerabilities")
             if vulns is None:
                 vulns = []

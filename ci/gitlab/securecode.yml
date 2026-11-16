@@ -15,6 +15,8 @@
     SECURECODE_JAVA_BYTECODE_DIR: ''
     # Pre-provision the pinned upstream ZIP on the runner; see docs/java-bytecode.md.
     SECURECODE_FINDSECBUGS_TOOL_ZIP: ''
+    # Explicit reviewed JSON scope; affects Semgrep only. Empty means no extra exclusions.
+    SECURECODE_SAST_SCOPE_FILE: ''
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       interruptible: true

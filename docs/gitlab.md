@@ -5,6 +5,9 @@ SecureCode — внешний инструмент. Этот файл описы
 для разработки адаптера: CI автоматически предоставляет checkout через CI_PROJECT_DIR.
 Поддерживаются Java, Python и JavaScript/TypeScript. auto определяет языки;
 SECURECODE_LANGUAGE_PROFILE позволяет выбрать один профиль. [Покрытие и ограничения](language-profiles.md).
+SECURECODE_SAST_SCOPE_FILE задаёт явную JSON-конфигурацию путей только для Semgrep.
+Причины и фактические исключения сохраняются в отчётах; Trivy/Gitleaks получают
+полный снимок. [Формат и пример подключения](coverage-and-sast-scope.md).
 
 ## Быстрое подключение
 

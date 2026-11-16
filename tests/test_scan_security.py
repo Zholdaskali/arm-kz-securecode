@@ -13,6 +13,13 @@ from validate_reports import validate
 
 
 class ScanSecurityTests(unittest.TestCase):
+    def test_invalid_package_inventory_cannot_be_a_successful_trivy_report(self):
+        for packages in (False, {'Name': 'demo'}, ['demo']):
+            data = {'SchemaVersion': 2, 'ArtifactType': 'filesystem', 'ArtifactName': '/src',
+                    'Results': [{'Target': 'pom.xml', 'Type': 'pom', 'Packages': packages}]}
+            with self.subTest(packages=packages), self.assertRaises(ValueError):
+                validate('trivy', data)
+
     def test_snapshot_rejects_input_larger_than_byte_budget(self):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)

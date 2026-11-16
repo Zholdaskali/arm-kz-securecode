@@ -7,6 +7,7 @@ from pathlib import Path
 from validate_reports import validate
 from language_profiles import coverage
 from java_bytecode import load_findings
+from dependency_coverage import describe as describe_dependencies, markdown as dependency_markdown
 
 # Only local guidance is displayed; scanner-provided messages/snippets may contain secrets.
 RULE_CATALOG = json.loads((Path(__file__).resolve().parents[1] / 'rules/catalog.json').read_text())
@@ -45,7 +46,14 @@ def overview(reports, manifest, technical_failure):
             if name == 'semgrep' and manifest.get('languages'):
                 coverage(data, manifest['languages'])
             counts[name] = count
-            rows.append(f'| {label} | Выполнена | {count} |')
+            if name == 'trivy':
+                info = describe_dependencies(data, manifest)
+                state = {'no_package_evidence': 'Нет данных о пакетах', 'partial': 'Частичное покрытие',
+                         'evidence_reported': 'Есть данные; полнота не установлена'}[info['status']]
+                shown = 'Не определено' if info['status'] == 'no_package_evidence' else str(count)
+                rows.append(f'| {label} | {state} | {shown} |')
+            else:
+                rows.append(f'| {label} | Выполнена | {count} |')
         except (OSError, ValueError, KeyError, TypeError):
             failed = True
             rows.append(f'| {label} | Ошибка / не проверено | Не определено |')
@@ -110,6 +118,20 @@ def render(reports, output, technical_failure=False):
         technical_failure |= manifest.get('status') != 'complete'
     summary, failed = overview(reports, manifest, technical_failure)
     lines += summary
+    scope = manifest.get('sast_scope', {})
+    if scope.get('configured'):
+        lines += ['## Область SAST', '',
+                  'Исключения относятся только к Semgrep. Trivy и Gitleaks получают полный снимок.', '',
+                  'Include: ' + safe(', '.join(scope['include_paths'])) + '.', '',
+                  f"Исключено файлов: {scope['excluded_files_total']}. SHA-256 конфигурации: {safe(scope['config_sha256'])}.", '',
+                  '| Путь вне SAST | Причина |', '| --- | --- |']
+        for row in scope['excluded_files'][:20]:
+            lines.append(f"| {safe(row['path'])} | {safe(row['reason'])} |")
+        if scope['excluded_files_total'] > 20:
+            lines += ['', 'Показаны первые 20 путей. В run.json сохранены счётчики, хеш полного списка '
+                      'и до 1000 исключённых путей.']
+        lines += ['', 'Исключённые файлы не проверены SAST. Встроенные исключения Semgrep могут дополнительно '
+                  'уменьшать покрытие; фактическое число просмотренных файлов указано отдельно.', '']
     if technical_failure:
         lines += ['**Сканирование неполное:** один или несколько инструментов завершились с технической ошибкой. '
                   'Даже корректный JSON может содержать только часть результатов.', '']
@@ -149,6 +171,7 @@ def render(reports, output, technical_failure=False):
                     lines += [f"Проверка: {safe(guidance['title'])} ({safe(guidance['cwe'])}).", '',
                               safe(guidance['review']), '']
         elif name == 'trivy':
+            lines += dependency_markdown(describe_dependencies(data, manifest))
             for result in data.get('Results', []):
                 for item in result.get('Vulnerabilities') or []:
                     lines += [f"### Возможная уязвимость зависимости: {safe(item['VulnerabilityID'])}", '',

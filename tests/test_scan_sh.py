@@ -39,8 +39,12 @@ time.sleep(0.1 if name == 'trivy' else 0.01)
 folder = Path(os.environ['REPORTS_DIR'])
 assert folder not in Path(os.environ['SOURCE_DIR']).parents
 assert folder != Path(os.environ['SOURCE_DIR'])
+if os.environ.get('TEST_SCOPE_EXPECTED'):
+    assert (Path(os.environ['SOURCE_DIR']) / 'bundled.js').exists() == (name != 'semgrep')
+scanned = ['/src/' + f.relative_to(Path(os.environ['SOURCE_DIR'])).as_posix()
+           for f in Path(os.environ['SOURCE_DIR']).rglob('*') if f.suffix in ('.java', '.js', '.py')]
 data = {
- 'semgrep': {'results': [], 'errors': [], 'paths': {'scanned': ['/src/App.java']}},
+ 'semgrep': {'results': [], 'errors': [], 'paths': {'scanned': scanned}},
  'trivy': {'SchemaVersion': 2, 'ArtifactType': 'filesystem', 'ArtifactName': '/src'},
  'gitleaks': [{'RuleID': 'demo', 'File': '/src/file.txt', 'StartLine': 1, 'Secret': 'REDACTED', 'Match': 'REDACTED'}]
 }[name]
@@ -76,6 +80,35 @@ sys.exit({'semgrep': int(os.environ.get('TEST_SEMGREP_EXIT', '2')), 'trivy': 0, 
             completed = json.loads((p / 'reports/run.json').read_text())
             self.assertEqual(completed['status'], 'complete')
             self.assertEqual(completed['scanners']['findsecbugs']['status'], 'not_configured')
+            (p / 'source/bundled.js').write_text('var thirdParty = 1;')
+            (p / 'scope.json').write_text(json.dumps({'schema_version': 1,
+                'include_paths': ['.'], 'exclude_paths': [
+                    {'path': 'bundled.js', 'reason': 'Prebuilt third-party bundle'}]}))
+            scoped = subprocess.run(['bash', str(p / 'scripts/scan.sh')],
+                env=dict(os.environ, PATH=str(p / 'bin') + os.pathsep + os.environ['PATH'],
+                    TEST_SOURCE=str(p / 'source'), TEST_SEMGREP_EXIT='0', JAVA_BYTECODE_DIR='',
+                    TEST_SCOPE_EXPECTED='1', SAST_SCOPE_FILE=str(p / 'scope.json')),
+                capture_output=True, text=True, timeout=10)
+            self.assertEqual(scoped.returncode, 0, scoped.stdout + scoped.stderr)
+            scoped_run = json.loads((p / 'reports/run.json').read_text())
+            self.assertEqual(scoped_run['languages'], ['java'])
+            self.assertEqual(scoped_run['snapshot']['language_files']['javascript'], 1)
+            self.assertEqual(scoped_run['sast_scope']['excluded_language_files']['javascript'], 1)
+            self.assertEqual(scoped_run['sast_scope']['excluded_files'][0]['path'], 'bundled.js')
+            self.assertIn('Prebuilt third-party bundle', (p / 'reports/review.md').read_text())
+            self.assertFalse(list((p / 'reports/sast-snapshots').iterdir()))
+            (p / 'source/own.js').write_text('var firstParty = 1;')
+            (p / 'scope.json').write_text(json.dumps({'schema_version': 1, 'include_paths': ['own.js']}))
+            js_only = subprocess.run(['bash', str(p / 'scripts/scan.sh')],
+                env=dict(os.environ, PATH=str(p / 'bin') + os.pathsep + os.environ['PATH'],
+                    TEST_SOURCE=str(p / 'source'), TEST_SEMGREP_EXIT='0', JAVA_BYTECODE_DIR='',
+                    TEST_SCOPE_EXPECTED='1', SAST_SCOPE_FILE=str(p / 'scope.json')),
+                capture_output=True, text=True, timeout=10)
+            self.assertEqual(js_only.returncode, 0, js_only.stdout + js_only.stderr)
+            js_run = json.loads((p / 'reports/run.json').read_text())
+            self.assertEqual(js_run['languages'], ['javascript'])
+            self.assertEqual(js_run['scanners']['findsecbugs']['status'], 'not_configured')
+            self.assertEqual(js_run['scanners']['trivy']['dependency_coverage']['ecosystems']['java']['status'], 'not_checked')
             rejected = subprocess.run(['bash', str(p / 'scripts/scan.sh')],
                 env=dict(os.environ, PATH=str(p / 'bin') + os.pathsep + os.environ['PATH'],
                          TEST_SOURCE=str(p / 'source'), SNAPSHOT_MAX_BYTES='1'),

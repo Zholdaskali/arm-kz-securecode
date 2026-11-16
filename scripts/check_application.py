@@ -44,6 +44,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--preflight-only', action='store_true')
     parser.add_argument('--context-java', action='store_true', help='Run optional JDK 21 AST context analysis')
+    parser.add_argument('--sast-scope-file', type=Path, help='Explicit reviewed SAST path configuration')
     parser.add_argument('--review', type=Path, help='Trusted static-review JSON for this commit, outside checkout')
     args = parser.parse_args()
     os.umask(0o077)
@@ -69,9 +70,12 @@ def main():
             if args.context_java:
                 shutil.copytree(ROOT / 'analyzers', tool / 'analyzers')
             shutil.copyfile(ROOT / 'compose.yaml', tool / 'compose.yaml')
-            result = subprocess.run([sys.executable, str(tool / 'scripts/ci_scan.py'),
+            scan_command = [sys.executable, str(tool / 'scripts/ci_scan.py'),
                 '--project-root', str(source), '--output', str(output),
-                '--profile', 'full', '--mode', 'report'], check=False)
+                '--profile', 'full', '--mode', 'report']
+            if args.sast_scope_file:
+                scan_command += ['--sast-scope-file', str(args.sast_scope_file.resolve(strict=True))]
+            result = subprocess.run(scan_command, check=False)
             raw = output / 'raw'
             raw.mkdir(mode=0o700)
             for name in ('semgrep', 'trivy', 'gitleaks'):

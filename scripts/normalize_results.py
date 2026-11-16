@@ -15,6 +15,7 @@ from language_profiles import coverage, PROFILES
 from render_report import RULE_CATALOG
 from validate_reports import validate
 from java_bytecode import load_findings
+from dependency_coverage import describe as describe_dependencies
 
 SCANNERS = ('semgrep', 'trivy', 'gitleaks')
 MAX_REPORT_BYTES = 32 * 1024 ** 2
@@ -144,6 +145,18 @@ def normalize(folder, project_id):
             info.update(status='not_checked', reason='skipped_fast_profile')
         else:
             try:
+                if scanner == 'semgrep':
+                    scope = manifest.get('sast_scope')
+                    if scope is not None:
+                        require(isinstance(scope, dict) and type(scope.get('configured')) is bool)
+                        for key in ('files_in_scope', 'excluded_files_total'):
+                            require(type(scope.get(key)) is int and scope[key] >= 0)
+                        config_hash = scope.get('config_sha256')
+                        require(config_hash is None or isinstance(config_hash, str) and re.fullmatch('[0-9a-f]{64}', config_hash))
+                        require(not scope['configured'] or config_hash is not None)
+                        info['scope'] = dict(configured=scope['configured'], config_sha256=config_hash,
+                            files_in_scope=scope['files_in_scope'], excluded_files_total=scope['excluded_files_total'],
+                            manifest_pointer='/sast_scope')
                 require(state.get('status') == 'complete')
                 path = source_report(folder, scanner)
                 raw, digest = read_json(path)
@@ -155,6 +168,8 @@ def normalize(folder, project_id):
                 require(len(rows) == count)
                 findings.extend(rows)
                 info.update(status='complete', findings_count=count, report=report)
+                if scanner == 'trivy':
+                    info['dependency_coverage'] = describe_dependencies(raw, manifest)
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 info['reason'] = 'scanner_incomplete_or_invalid_evidence'
         scanners[scanner] = info

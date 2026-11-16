@@ -9,6 +9,7 @@
 | [Java-байткод в CI](java-bytecode.md) | Необязательный анализ готовых классов: артефакты, отчёт, CI-порог и ошибки |
 | [Готовые Java-правила Semgrep](community-java-evaluation.md) | Сравнение Community Rules с локальными правилами на независимом наборе |
 | [Прогоны на крупных проектах](large-project-evaluation-2026-11-16.md) | Apache Fineract и OFBiz: скорость, сигналы, ручная выборка и реальные пробелы покрытия |
+| [Покрытие SCA и область SAST](coverage-and-sast-scope.md) | Данные по экосистемам, явные исключения только Semgrep и повторные прогоны |
 | [Покрытие Java/Spring](java-detection-coverage.md) | Воспроизведённые пропуски, исправления, безопасные примеры и независимая проверка |
 | [Аудит и план развития](development-audit.md) | Проверки приложения в GitLab, качество обнаружения и Compliance CLI |
 | [Единый формат результатов](normalized-results.md) | Normalizer v1, evidence, ошибки, redaction и стабильные fingerprints |

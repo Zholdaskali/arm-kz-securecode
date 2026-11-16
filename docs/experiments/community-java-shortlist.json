@@ -1,0 +1,103 @@
+{
+  "status": "evaluation_only_not_enabled",
+  "upstream_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "license": "Semgrep Rules License v1.0; internal use only; rules not redistributed",
+  "rules": [
+    {
+      "id": "des-is-deprecated",
+      "path": "java/lang/security/audit/crypto/des-is-deprecated.yaml",
+      "sha256": "90c12737cdbd1308d37474b3456839a7572f86ae41f8d050716d7d76643aa072",
+      "benchmark": {
+        "tp": 130,
+        "fn": 1160,
+        "fp": 0,
+        "tn": 1230
+      }
+    },
+    {
+      "id": "use-of-sha1",
+      "path": "java/lang/security/audit/crypto/use-of-sha1.yaml",
+      "sha256": "323fd958ae24a61e901b8ed96a45de4d4fb0eedbe5e1b16f9b587bf8018177b6",
+      "benchmark": {
+        "tp": 61,
+        "fn": 1229,
+        "fp": 0,
+        "tn": 1230
+      }
+    }
+  ],
+  "scope": "8 comparable OWASP categories; per-file CWE mapping, not official scorecard",
+  "selected_benchmark": {
+    "tp": 191,
+    "fn": 1099,
+    "fp": 0,
+    "tn": 1230
+  },
+  "union_with_stable": {
+    "tp": 610,
+    "fn": 680,
+    "fp": 94,
+    "tn": 1136
+  },
+  "caveats": [
+    "Selected on this benchmark: selection bias; independent safe cases still required",
+    "No general production precision or recall claim",
+    "Crypto API usage requires purpose and compatibility review",
+    "Kept out of default rules and mandatory gate"
+  ],
+  "fresh_runs": {
+    "benchmark": {
+      "exit_code": 0,
+      "seconds": 8.851,
+      "signals": 256,
+      "errors": 0,
+      "report_sha256": "1d51668902a91cbe9e03299e75d36b3734ed71afef1ffa1a38652c9cfe32e813"
+    },
+    "fineract": {
+      "exit_code": 0,
+      "seconds": 8.893,
+      "signals": 0,
+      "errors": 0,
+      "report_sha256": "97cf728e42f4ccd5455d6bec5ebac38998d66c2b04975879f1d579ab1f96af4d"
+    },
+    "ofbiz": {
+      "exit_code": 3,
+      "seconds": 9.437,
+      "signals": 2,
+      "errors": 1,
+      "report_sha256": "8f7286785878ff9804910ced2aad2a56ed99042b786a7984949aa23577afb5f9"
+    }
+  },
+  "deferred_noisy_rules": [
+    {
+      "id": "community.lang.security.audit.sqli.jdbc-sqli",
+      "benchmark_true_cases": 97,
+      "benchmark_false_cases": 81
+    },
+    {
+      "id": "community.lang.security.httpservlet-path-traversal",
+      "benchmark_true_cases": 120,
+      "benchmark_false_cases": 106
+    },
+    {
+      "id": "community.lang.security.audit.xss.no-direct-response-writer",
+      "benchmark_true_cases": 202,
+      "benchmark_false_cases": 108
+    },
+    {
+      "id": "community.lang.security.audit.tainted-cmd-from-http-request",
+      "benchmark_true_cases": 112,
+      "benchmark_false_cases": 96
+    },
+    {
+      "id": "community.lang.security.audit.command-injection-process-builder",
+      "benchmark_true_cases": 33,
+      "benchmark_false_cases": 30
+    },
+    {
+      "id": "community.lang.security.audit.sqli.tainted-sql-from-http-request",
+      "benchmark_true_cases": 234,
+      "benchmark_false_cases": 143
+    }
+  ]
+}

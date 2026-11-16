@@ -20,7 +20,7 @@ def target_path(project_root, source_path):
 
 
 def execute(project_root, source_path, output, mode, profile='full', language_profile='auto',
-            java_bytecode_dir=None, findsecbugs_tool_zip=None):
+            java_bytecode_dir=None, findsecbugs_tool_zip=None, sast_scope_file=None):
     source = target_path(project_root, source_path)
     if profile not in ('fast', 'full'):
         raise ValueError('unknown scan profile')
@@ -40,6 +40,8 @@ def execute(project_root, source_path, output, mode, profile='full', language_pr
         env['JAVA_BYTECODE_DIR'] = str(target_path(project_root, java_bytecode_dir))
     if findsecbugs_tool_zip:
         env['FINDSECBUGS_TOOL_ZIP'] = str(Path(findsecbugs_tool_zip).resolve(strict=True))
+    if sast_scope_file:
+        env['SAST_SCOPE_FILE'] = str(project_root.resolve() / sast_scope_file)
     scan = subprocess.run(['bash', str(ROOT / 'scripts/scan.sh')], cwd=ROOT, env=env)
     gate = subprocess.run([sys.executable, str(ROOT / 'scripts/ci_gate.py'), '--mode', mode], cwd=ROOT)
     for name in EXPORTS:
@@ -60,10 +62,11 @@ def main():
     parser.add_argument('--language-profile', choices=('auto', 'java', 'python', 'javascript', 'typescript'), default='auto')
     parser.add_argument('--java-bytecode-dir', default=os.environ.get('SECURECODE_JAVA_BYTECODE_DIR') or None)
     parser.add_argument('--findsecbugs-tool-zip', default=os.environ.get('SECURECODE_FINDSECBUGS_TOOL_ZIP') or None)
+    parser.add_argument('--sast-scope-file', default=os.environ.get('SECURECODE_SAST_SCOPE_FILE') or None)
     args = parser.parse_args()
     try:
         return execute(args.project_root, args.source_path, args.output, args.mode, args.profile, args.language_profile,
-                       args.java_bytecode_dir, args.findsecbugs_tool_zip)
+                       args.java_bytecode_dir, args.findsecbugs_tool_zip, args.sast_scope_file)
     except (OSError, ValueError):
         print('CI source/output configuration invalid; scan not completed', file=sys.stderr)
         return 2

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "include_paths": ["."],
+  "exclude_paths": [
+    {
+      "path": "fineract-provider/src/main/resources/static/legacy-docs/jquery-1.7.min.js",
+      "reason": "Готовый сторонний jQuery-бандл; его уязвимости требуют отдельного учёта зависимостей"
+    }
+  ]
+}
