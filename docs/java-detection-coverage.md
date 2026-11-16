@@ -165,3 +165,12 @@ for category in sorted(set(mapping.values())):
     print(category, 'TP', len(positive & hits), 'FN', len(positive - hits),
           'FP', len(negative & hits), 'TN', len(negative - hits))
 ```
+
+## Продолжение 16.11.2026
+
+[Сравнены SpotBugs и Find Security Bugs](java-analyzer-comparison.md) на локальных
+парных случаях. На этом наборе они не устранили ложные сигналы на безопасной
+ветви и серверной cookie. Кандидат Semgrep с коллекциями HTTP-источников дал
++71 TP и +59 FP на том же независимом OWASP-корпусе и отклонён для включения
+по умолчанию. Стабильные правила остаются 3.2.0. Протоколы и рабочий opt-in тест
+сохранены; новые анализаторы в основной pipeline автоматически не добавлены.

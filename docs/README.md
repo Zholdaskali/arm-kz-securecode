@@ -5,6 +5,7 @@
 | [Лицензии OSS](oss-licenses.md) | Реестр лицензий основных закреплённых компонентов и границы проверки |
 | [DefectDojo](defectdojo.md) | Развёртывание, регистрация, импорт, центральный отчёт и история |
 | [Выполнение ТЗ](tz-acceptance.md) | Статус FR/AC и оставшиеся критерии |
+| [Сравнение Java-анализаторов](java-analyzer-comparison.md) | Проверенный SpotBugs/FSB, 14 методов и отклонённый шумный кандидат |
 | [Покрытие Java/Spring](java-detection-coverage.md) | Воспроизведённые пропуски, исправления, безопасные примеры и независимая проверка |
 | [Аудит и план развития](development-audit.md) | Проверки приложения в GitLab, качество обнаружения и Compliance CLI |
 | [Единый формат результатов](normalized-results.md) | Normalizer v1, evidence, ошибки, redaction и стабильные fingerprints |

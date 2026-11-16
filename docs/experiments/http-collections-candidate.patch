@@ -1,0 +1,137 @@
+diff --git a/rules/catalog.json b/rules/catalog.json
+index 8558daa..0689c93 100644
+--- a/rules/catalog.json
++++ b/rules/catalog.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "3.2.0",
++  "version": "3.3.0",
+   "rules": {
+     "java-insecure-md5": {
+       "title": "MD5 для хеширования",
+@@ -102,35 +102,35 @@
+     "java-sql-request-input": {
+       "title": "Данные HTTP-запроса в SQL",
+       "cwe": "CWE-89",
+-      "review": "Проверьте, попадают ли HTTP-данные в текст SQL/JPQL. Для поддержанных JDBC, JdbcTemplate, NamedParameterJdbcTemplate.queryForList и EntityManager.createQuery/createNativeQuery используйте параметры запроса; проверьте динамические имена полей и межметодные потоки отдельно.",
++      "review": "Проверьте, попадают ли HTTP-данные в текст SQL/JPQL. Для поддержанных JDBC, JdbcTemplate, NamedParameterJdbcTemplate.queryForList и EntityManager.createQuery/createNativeQuery используйте параметры запроса; проверьте динамические имена полей и межметодные потоки отдельно. Источником могут быть коллекции HTTP-заголовков или входящих cookies; серверные cookies сами по себе не считаются пользовательским вводом.",
+       "scope": "taint-intraprocedural",
+       "language": "java"
+     },
+     "java-command-request-input": {
+       "title": "Данные HTTP-запроса в запуске процесса",
+       "cwe": "CWE-78",
+-      "review": "Проверьте, может ли пользователь выбирать программу или её аргументы. Избегайте shell и произвольных команд; задавайте разрешённые операции явно. Сам факт передачи данных ещё не доказывает эксплуатацию.",
++      "review": "Проверьте, может ли пользователь выбирать программу или её аргументы. Избегайте shell и произвольных команд; задавайте разрешённые операции явно. Сам факт передачи данных ещё не доказывает эксплуатацию. Источником могут быть коллекции HTTP-заголовков или входящих cookies; серверные cookies сами по себе не считаются пользовательским вводом.",
+       "scope": "taint-intraprocedural",
+       "language": "java"
+     },
+     "java-path-request-input": {
+       "title": "Данные HTTP-запроса в файловом пути",
+       "cwe": "CWE-22",
+-      "review": "Проверьте происхождение имени и фактический доступ к файлу. HTTP-параметр или MultipartFile.getOriginalFilename может влиять на File, Paths.get, Path.of или Path.resolve. Предпочитайте серверное имя; проверьте канонический корень, принадлежность пути, symlink и права. Создание пути само по себе не доказывает обход каталога; normalize() не считается достаточным подтверждением защиты.",
++      "review": "Проверьте происхождение имени и фактический доступ к файлу. HTTP-параметр или MultipartFile.getOriginalFilename может влиять на File, Paths.get, Path.of или Path.resolve. Предпочитайте серверное имя; проверьте канонический корень, принадлежность пути, symlink и права. Создание пути само по себе не доказывает обход каталога; normalize() не считается достаточным подтверждением защиты. Источником могут быть коллекции HTTP-заголовков или входящих cookies; серверные cookies сами по себе не считаются пользовательским вводом.",
+       "scope": "taint-intraprocedural",
+       "language": "java"
+     },
+     "java-ssrf-request-input": {
+       "title": "Данные HTTP-запроса в URL",
+       "cwe": "CWE-918",
+-      "review": "Проверьте, выполняется ли серверный запрос по этому URL. Создание URL/URI само по себе не означает SSRF. Если запрос выполняется, проверьте разрешённые схемы/узлы, DNS, внутренние адреса и перенаправления.",
++      "review": "Проверьте, выполняется ли серверный запрос по этому URL. Создание URL/URI само по себе не означает SSRF. Если запрос выполняется, проверьте разрешённые схемы/узлы, DNS, внутренние адреса и перенаправления. Источником могут быть коллекции HTTP-заголовков или входящих cookies; серверные cookies сами по себе не считаются пользовательским вводом.",
+       "scope": "taint-intraprocedural",
+       "language": "java"
+     },
+     "java-xss-request-input": {
+       "title": "Данные HTTP-запроса в ответе без явного экранирования",
+       "cwe": "CWE-79",
+-      "review": "Проверьте Content-Type и контекст вывода. Для HTML требуется контекстное экранирование. Текстовый ответ или уже проверенные данные могут не создавать XSS; правило не моделирует все библиотеки экранирования.",
++      "review": "Проверьте Content-Type и контекст вывода. Для HTML требуется контекстное экранирование. Текстовый ответ или уже проверенные данные могут не создавать XSS; правило не моделирует все библиотеки экранирования. Источником могут быть коллекции HTTP-заголовков или входящих cookies; серверные cookies сами по себе не считаются пользовательским вводом.",
+       "scope": "taint-intraprocedural",
+       "language": "java"
+     },
+diff --git a/rules/java-security.yaml b/rules/java-security.yaml
+index a3c74b7..ad59901 100644
+--- a/rules/java-security.yaml
++++ b/rules/java-security.yaml
+@@ -1,4 +1,4 @@
+-# Local Java review rules, version 3.2.0. Authored for SecureCode.
++# Local Java review rules, version 3.3.0. Authored for SecureCode.
+ rules:
+   - id: "java-insecure-md5"
+     languages:
+@@ -195,6 +195,14 @@ rules:
+       scope: "taint-intraprocedural"
+     mode: "taint"
+     pattern-sources:
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
+       - pattern: "$REQUEST.getParameter(...)"
+       - pattern: "$REQUEST.getHeader(...)"
+       - pattern: "$REQUEST.getQueryString()"
+@@ -292,6 +300,14 @@ rules:
+       scope: "taint-intraprocedural"
+     mode: "taint"
+     pattern-sources:
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
+       - pattern: "$REQUEST.getParameter(...)"
+       - pattern: "$REQUEST.getHeader(...)"
+       - pattern: "$REQUEST.getQueryString()"
+@@ -350,6 +366,14 @@ rules:
+       scope: "taint-intraprocedural"
+     mode: "taint"
+     pattern-sources:
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
+       - pattern: "$REQUEST.getParameter(...)"
+       - pattern: "$REQUEST.getHeader(...)"
+       - pattern: "$REQUEST.getQueryString()"
+@@ -406,6 +430,14 @@ rules:
+       scope: "taint-intraprocedural"
+     mode: "taint"
+     pattern-sources:
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
+       - pattern: "$REQUEST.getParameter(...)"
+       - pattern: "$REQUEST.getHeader(...)"
+       - pattern: "$REQUEST.getQueryString()"
+@@ -452,6 +484,14 @@ rules:
+       scope: "taint-intraprocedural"
+     mode: "taint"
+     pattern-sources:
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getHeaders(...)'
++        exact: true
++      - pattern: '(javax.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
++      - pattern: '(jakarta.servlet.http.HttpServletRequest $REQUEST).getCookies()'
++        exact: true
+       - pattern: "$REQUEST.getParameter(...)"
+       - pattern: "$REQUEST.getHeader(...)"
+       - pattern: "$REQUEST.getQueryString()"
