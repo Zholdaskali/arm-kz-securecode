@@ -32,7 +32,11 @@ services:
     environment:
       DD_UWSGI_NUM_OF_PROCESSES: '1'
       DD_UWSGI_NUM_OF_THREADS: '2'
-    volumes: [media:/app/media]
+      DD_SECURECODE_SIMPLE_UI: '${SECURECODE_SIMPLE_UI:-true}'
+    volumes:
+      - media:/app/media
+      - ./ui:/app/securecode-ui:ro
+      - ./ui/local_settings.py:/app/dojo/settings/local_settings.py:ro
     mem_limit: 1200m
   celeryworker:
     <<: *app

@@ -1,0 +1,15 @@
+{% extends "dojo/findings_list_snippet.html" %}
+
+{% block datatables_columns %}
+{{ block.super }}
+// securecode-simple-columns: named keys survive optional/reordered columns.
+// Native Column visibility remains available to show these fields when needed.
+var securecodeExtraColumns = new Set([
+    'epss_score', 'epss_percentile', 'known_exploited', 'used_ransomware', 'kev_date'
+]);
+datatables_columns.forEach(function (column) {
+    if (securecodeExtraColumns.has(column.data)) {
+        column.visible = false;
+    }
+});
+{% endblock datatables_columns %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block sidebar-items %}
+<a href="{% url 'dashboard' %}" class="flex items-center gap-3 px-4 py-2 transition-colors">
+    <i class="fa-solid fa-gauge w-5 text-center" aria-hidden="true"></i>
+    <span>Обзор</span>
+</a>
+<a href="{% url 'product' %}" class="flex items-center gap-3 px-4 py-2 transition-colors">
+    <i class="fa-solid fa-list-ul w-5 text-center" aria-hidden="true"></i>
+    <span>Проекты</span>
+</a>
+<a href="{% url 'all_engagements' %}" class="flex items-center gap-3 px-4 py-2 transition-colors">
+    <i class="fa-solid fa-inbox w-5 text-center" aria-hidden="true"></i>
+    <span>Проверки</span>
+</a>
+<a href="{% url 'open_findings' %}" class="flex items-center gap-3 px-4 py-2 transition-colors">
+    <i class="fa-solid fa-bug w-5 text-center" aria-hidden="true"></i>
+    <span>Находки</span>
+</a>
+<a href="{% url 'report_builder' %}" class="flex items-center gap-3 px-4 py-2 transition-colors">
+    <i class="fa-solid fa-file-lines w-5 text-center" aria-hidden="true"></i>
+    <span>Отчёты</span>
+</a>
+{% if request.user.is_superuser %}
+<details class="mt-4 border-t border-border pt-3">
+    <summary class="cursor-pointer px-4 py-2">Администрирование / полное меню</summary>
+    {{ block.super }}
+</details>
+{% endif %}
+{% endblock sidebar-items %}
+
+{% block support-tab %}{% endblock %}
