@@ -45,7 +45,7 @@ def evaluate(folder, mode, project=None, branch=None, policy=None):
             row = dict(rule_id=item['check_id'].split('.')[-1], path=item['path'],
                        line=item['start']['line'], fingerprint=None)
         gate_rows.append(dict(row, severity=severity))
-    gate_rows = apply_decisions(gate_rows, policy or {'schema_version': 1, 'decisions': []})
+    gate_rows = apply_decisions(gate_rows, policy if policy is not None else {'schema_version': 1, 'decisions': []})
     semgrep_high = sum(row['severity'] == 'ERROR' and not row['nonblocking'] for row in gate_rows)
     semgrep_blocking = sum(not row['nonblocking'] for row in gate_rows)
     trivy_high = 0

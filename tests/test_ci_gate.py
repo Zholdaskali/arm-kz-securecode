@@ -92,6 +92,12 @@ class CIGateTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     evaluate(p, mode)
 
+    def test_empty_invalid_policy_is_not_silently_treated_as_no_decisions(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder); self.fixture(p)
+            with self.assertRaises(ValueError):
+                evaluate(p, 'high', policy={})
+
     def test_fast_requires_explicit_skip_and_never_claims_sca_passed(self):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)
