@@ -70,6 +70,8 @@ http://127.0.0.1:8929/root/django-security-lab
 | `run.json` | Фактические статусы инструментов, профиль и сведения о запуске |
 | `gate.md` | Решение выбранного режима проверки |
 | `controls-kz.md` | Технические свидетельства по черновой матрице требований КЗ |
+| `dojo-import.json` | Квитанция отправки в DefectDojo, ID продукта и Tests; только при включённой публикации |
+| `central-report.html` / `.json` | Центральный отчёт по импортированным результатам и текущим статусам DefectDojo |
 
 В лаборатории включён `report` mode: найденные проблемы сами по себе не делают
 pipeline красным. Зелёный статус означает успешное выполнение job и проверки
@@ -137,3 +139,36 @@ python3 lab/local-gitlab/manage.py sync
 
 Эти команды обслуживают локальную демонстрацию. Для реального корпоративного
 GitLab используется шаблон `ci/gitlab/securecode.yml`, а не shell runner ноутбука.
+
+## Подключение DefectDojo к лаборатории
+
+В проекте `django-security-lab` → Settings → CI/CD → Variables добавьте:
+
+| Переменная | Значение | Настройки |
+| --- | --- | --- |
+| `SECURECODE_DOJO_PROJECT` | `django-lab` | Protected |
+| `SECURECODE_DOJO_URL` | `http://127.0.0.1:8088` | Protected; localhost доступен host shell runner |
+| `SECURECODE_DOJO_TOKEN_FILE` | Содержимое `infra/defectdojo/.state/ci-token` | Type: File, Protected, Masked; Expand variable reference выключено |
+
+Значение токена вводится в защищённое поле GitLab, не в `.gitlab-ci.yml` и не
+в терминальную команду. Для нового сервера сначала требуется отдельное
+развёртывание и настройка DefectDojo по [инструкции](defectdojo.md).
+После ротации токена обновите File variable.
+
+Генератор `prepare_app.py` теперь включает вызов `scripts/ci_publish.py` после
+сканирования. Уже созданный checkout автоматически не переписывается: изменение
+его `.gitlab-ci.yml` нужно провести через MR. Публикация выполняется только из
+защищённой основной ветки, MR никогда не вызывает импорт. Переменные должны быть
+недоступны MR; не включайте доступ к protected variables из MR pipeline.
+
+Далее запустите `demo`. Откройте DefectDojo → Products / Активы →
+`[django-lab] Django security lab` → Engagement `CI / main` → Tests.
+Там будут отдельные Semgrep, Trivy и Gitleaks Tests с SHA проверенного приложения.
+Повторный прогон использует штатный reimport; дата находки может остаться прежней,
+поэтому свежесть смотрите по истории импортов Test и `dojo-import.json`.
+
+Ошибка API или регистрации делает job красным. При частичной проверке импортёр
+сохраняет здоровые результаты, но не закрывает прежние находки. Raw-отчёты и
+значения найденных секретов в артефакты публикации не копируются.
+
+Параметры File / Protected описаны в [GitLab Variables API](https://docs.gitlab.com/api/project_level_variables/).
