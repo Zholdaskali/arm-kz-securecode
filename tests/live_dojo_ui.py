@@ -4,6 +4,18 @@ from pathlib import Path
 from django.contrib.auth import get_user_model
 from django.test import Client
 from django.urls import reverse
+from dojo.models import Test
+
+
+class ScanVersions(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.versions = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'td' and 'data-scan-test' in attrs:
+            self.versions.append((int(attrs['data-scan-test']), attrs.get('data-scan-commit', '')))
 
 
 class Navigation(HTMLParser):
@@ -45,6 +57,12 @@ def run():
         assert nav.primary == expected, 'Primary menu still contains extra links: ' + str(nav.primary)
         assert reverse('system_settings') in nav.admin, 'Administrator lost native configuration access'
         assert 'securecode-simple-columns' in html, 'Column defaults override not rendered'
+        versions = ScanVersions(); versions.feed(html)
+        assert versions.versions, 'Findings table does not show scan version/commit'
+        for test_id, commit in versions.versions:
+            test = Test.objects.get(pk=test_id)
+            assert commit == (test.commit_hash or ''), 'Displayed commit differs from native Test'
+        assert 'Коммит последней проверки' in html
         # Evaluate this rendered, data-free initialization fragment with Node on
         # the host to verify the actual column options consumed by DataTables.
         start = html.index('var percentSort =')
@@ -58,6 +76,11 @@ for (const name of hidden) {
 for (const name of ['severity', 'finding', 'cwe', 'cve']) {
     assert.notEqual(datatables_columns.find(c => c.data === name).visible, false, name);
 }
+assert.equal(datatables_columns.filter(c => c.data === 'source_version').length, 1);
+const nameColumn = datatables_columns.find(c => c.data === 'finding');
+assert.equal(nameColumn.render('Potential problem', 'display', {source_version: '<code>abc12345</code>'}),
+             'Potential problem<code>abc12345</code>');
+assert.equal(nameColumn.render('Potential problem', 'sort', {source_version: 'other metadata'}), 'Potential problem');
 console.log('Rendered DataTables defaults: five extra columns hidden; core columns visible.');
 '''
         Path('/tmp/securecode-ui-columns.js').write_text(js)
