@@ -21,6 +21,12 @@ GitLab CE и выделенный shell runner на Mac ARM64. Веб-порт �
 
 ## Работа со стендом
 
+Для ежедневной работы используйте [шпаргалку команд](../../docs/demo-commands.md):
+`python3 lab/local-gitlab/manage.py` покажет справку. Последовательность:
+`setup` один раз, затем `start` → `demo` или `mr` → `results` → `stop`.
+Команды `demo` / `mr` обновляют доверенный снимок SecureCode из последнего
+коммита; обычный `setup.py` существующий снимок не обновляет.
+
 Из корня SecureCode:
 
 ```sh
