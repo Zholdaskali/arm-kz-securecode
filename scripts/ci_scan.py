@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPORTS = ('review.md', 'run.json', 'gate.md', 'controls-kz.md', 'controls-kz.json', 'findsecbugs.json')
+EXPORTS = ('review.md', 'run.json', 'gate.md', 'gate-findings.json', 'controls-kz.md', 'controls-kz.json', 'findsecbugs.json')
 
 
 def target_path(project_root, source_path):

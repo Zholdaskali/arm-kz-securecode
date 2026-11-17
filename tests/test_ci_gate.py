@@ -37,6 +37,42 @@ class CIGateTests(unittest.TestCase):
             self.assertNotIn('NEVER_SHOW_RAW_MESSAGE', text)
             self.assertIn('Кандидатов по порогу high: 3', text)
 
+    def test_reviewed_exception_unblocks_only_exact_finding_without_deleting_evidence(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d); self.fixture(p, 'ERROR')
+            manifest = json.loads((p / 'run.json').read_text())
+            manifest.update(git={'commit': 'a'*40}, rules_sha256='b'*64,
+                            finding_file_sha256={'App.java': 'c'*64})
+            (p / 'run.json').write_text(json.dumps(manifest))
+            original = (p / 'semgrep.json').read_bytes()
+            self.assertEqual(evaluate(p, 'high', project='org/app', branch='feature')[0], 1)
+            evidence = json.loads((p / 'gate-findings.json').read_text())
+            fingerprint = evidence['findings'][0]['fingerprint']
+            policy = {'schema_version': 1, 'decisions': [{'fingerprint': fingerprint,
+                'decision_id': 'SEC-123', 'approved_by': 'team-lead', 'reason': 'Reviewed compensating control',
+                'expires_at': '2099-01-01T00:00:00Z'}]}
+            self.assertEqual(evaluate(p, 'high', project='org/app', branch='feature', policy=policy)[0], 0)
+            evidence = json.loads((p / 'gate-findings.json').read_text())
+            self.assertTrue(evidence['findings'][0]['nonblocking'])
+            self.assertEqual(evaluate(p, 'strict', project='org/app', branch='feature', policy=policy)[0], 0)
+            self.assertEqual((p / 'semgrep.json').read_bytes(), original)
+            (p / 'gitleaks.json').write_text(json.dumps([{'RuleID': 'test', 'File': '/src/config',
+                'StartLine': 1, 'Secret': 'REDACTED', 'Match': 'REDACTED'}]))
+            self.assertEqual(evaluate(p, 'high', project='org/app', branch='feature', policy=policy)[0], 1)
+            (p / 'gitleaks.json').write_text('[]')
+            # A new commit with this same file keeps the decision.
+            manifest['git']['commit'] = 'd'*40
+            (p / 'run.json').write_text(json.dumps(manifest))
+            self.assertEqual(evaluate(p, 'high', project='org/app', branch='feature', policy=policy)[0], 0)
+            # A changed file is a new finding identity; blocking returns.
+            manifest['finding_file_sha256']['App.java'] = 'e'*64
+            (p / 'run.json').write_text(json.dumps(manifest))
+            self.assertEqual(evaluate(p, 'high', project='org/app', branch='feature', policy=policy)[0], 1)
+            # Exceptions never convert a technical failure into a pass.
+            manifest['status'] = 'failed'; (p / 'run.json').write_text(json.dumps(manifest))
+            with self.assertRaises(ValueError):
+                evaluate(p, 'high', project='org/app', branch='feature', policy=policy)
+
     def test_high_thresholds_and_strict(self):
         for severity, cve, secret, blocked in [
             ('WARNING', 'MEDIUM', False, False), ('ERROR', None, False, True),

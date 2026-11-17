@@ -59,6 +59,7 @@ jobs:
           path: |
             reports/self-test/summary.md
             reports/*-rules/coverage.md
+            reports/java-priority/coverage.md
             reports/rules-coverage.md
           if-no-files-found: warn
           retention-days: 7

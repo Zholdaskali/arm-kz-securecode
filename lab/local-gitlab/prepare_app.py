@@ -85,7 +85,7 @@ securecode:
       python3 "$SECURECODE_TOOL/scripts/ci_scan.py" --project-root "$CI_PROJECT_DIR" --output "$output" --profile "$PROFILE" --mode report || status=$?
       python3 "$SECURECODE_TOOL/scripts/ci_publish.py" --reports "$SECURECODE_TOOL/reports" --output "$output" || status=2
       mkdir -p .securecode-reports
-      for name in review.md run.json gate.md controls-kz.md controls-kz.json dojo-import.json central-report.json central-report.html; do
+      for name in review.md run.json gate.md gate-findings.json controls-kz.md controls-kz.json dojo-import.json central-report.json central-report.html; do
         if [ -f "$output/$name" ]; then cp "$output/$name" .securecode-reports/; fi
       done
       python3 "$SECURECODE_TOOL/lab/local-gitlab/check_traps.py" --reports "$SECURECODE_TOOL/reports" --expected "$CI_PROJECT_DIR/securecode_lab_cases/expected.json" --output .securecode-reports/traps.md --profile "$PROFILE" || status=$?

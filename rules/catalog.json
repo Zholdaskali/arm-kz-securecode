@@ -1,6 +1,22 @@
 {
-  "version": "3.2.0",
+  "version": "3.3.0",
   "rules": {
+    "java-priority-sql-input": {
+      "title": "HTTP-ввод в SQL: приоритетная проверка",
+      "cwe": "CWE-89",
+      "review": "Проверьте цепочку ввода до SQL. Используйте параметры запроса; если срабатывание допустимо, оформите отдельное решение без удаления находки.",
+      "scope": "taint-intraprocedural",
+      "language": "java",
+      "profile": "priority"
+    },
+    "java-priority-shell-input": {
+      "title": "HTTP-ввод в shell -c: приоритетная проверка",
+      "cwe": "CWE-78",
+      "review": "Проверьте возможность выполнения команд через shell. По возможности исключите оболочку и передавайте проверенные аргументы отдельным списком.",
+      "scope": "taint-intraprocedural",
+      "language": "java",
+      "profile": "priority"
+    },
     "java-insecure-md5": {
       "title": "MD5 для хеширования",
       "cwe": "CWE-327",

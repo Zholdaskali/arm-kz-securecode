@@ -32,12 +32,24 @@ def select_languages(counts, requested):
     return result
 
 
-def semgrep_arguments(languages):
+def rule_files(languages, java_profile='standard'):
+    if java_profile not in ('standard', 'priority'):
+        raise ValueError('JAVA_SECURITY_PROFILE: standard or priority')
+    if not languages or any(name not in PROFILES for name in languages):
+        raise ValueError('Unknown language profile')
+    return ['java-priority.yaml' if name == 'java' and java_profile == 'priority'
+            else PROFILES[name]['rules'] for name in languages]
+
+
+def semgrep_arguments(languages, java_profile='standard'):
     if not languages or any(name not in PROFILES for name in languages):
         raise ValueError('Unknown language profile')
     args = ['scan', '--jobs', '2']
-    for name in languages:
-        args += ['--config', '/rules/' + PROFILES[name]['rules']]
+    for file in rule_files(languages, java_profile):
+        args += ['--config', '/rules/' + file]
+    if java_profile == 'priority' and 'java' in languages:
+        # Pinned CE 1.184.0 contract; covered by real ignore/nosem fixtures.
+        args += ['--disable-nosem', '--no-git-ignore', '--x-ignore-semgrepignore-files']
     return args + ['--metrics=off', '--disable-version-check', '--strict', '--json',
                    '--output', '/reports/semgrep.json', '/src']
 

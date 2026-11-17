@@ -45,10 +45,17 @@ class LanguageProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             semgrep_arguments(['https://example.invalid/rules'])
 
+    def test_priority_java_selects_only_priority_pack(self):
+        args = semgrep_arguments(['java'], java_profile='priority')
+        self.assertIn('/rules/java-priority.yaml', args)
+        self.assertNotIn('/rules/java-security.yaml', args)
+        with self.assertRaises(ValueError):
+            semgrep_arguments(['java'], java_profile='../untrusted')
+
     def test_every_rule_in_each_pack_has_positive_and_negative_examples(self):
         catalog = json.loads((ROOT / 'rules/catalog.json').read_text())['rules']
         for language, config in PROFILES.items():
-            ids = {id for id, item in catalog.items() if item['language'] == language}
+            ids = {id for id, item in catalog.items() if item['language'] == language and item.get('profile', 'standard') == 'standard'}
             positive, negative = expectations(ROOT / 'tests' / (language + '-rules'), ids, config['extensions'])
             self.assertGreaterEqual(len(ids), 8)
             self.assertTrue(positive and negative)

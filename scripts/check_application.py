@@ -65,7 +65,7 @@ def main():
         with tempfile.TemporaryDirectory(prefix='securecode-assessment-', dir=output.parent) as tmp:
             tool = Path(tmp) / 'tool'
             tool.mkdir()
-            for name in ('scripts', 'rules', 'controls'):
+            for name in ('scripts', 'rules', 'controls', 'config'):
                 shutil.copytree(ROOT / name, tool / name, ignore=shutil.ignore_patterns('__pycache__'))
             if args.context_java:
                 shutil.copytree(ROOT / 'analyzers', tool / 'analyzers')

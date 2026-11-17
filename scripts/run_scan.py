@@ -12,7 +12,8 @@ import uuid
 
 from render_report import render
 from controls_report import write_report as write_controls_report
-from language_profiles import PROFILES, select_languages, semgrep_arguments, coverage
+from language_profiles import PROFILES, select_languages, semgrep_arguments, coverage, rule_files
+from gate_exceptions import capture_file_hashes
 from validate_reports import validate
 from source_snapshot import snapshot
 from java_bytecode import run_bytecode
@@ -72,7 +73,7 @@ def run_one(name, env, folder, run_id, timeout):
         command = ['run', '--rm', '-T', '--no-deps', '--name', container, name]
         if name == 'semgrep':
             languages = json.loads(env.get('SCAN_LANGUAGES', '["java"]'))
-            command += semgrep_arguments(languages)
+            command += semgrep_arguments(languages, env.get('JAVA_SECURITY_PROFILE', 'standard'))
         result = compose(*command, env=env, timeout=timeout, capture=False)
         status['exit_code'] = result.returncode
         if result.returncode not in ((0, 10) if name == 'gitleaks' else (0,)):
@@ -201,8 +202,10 @@ def run():
         manifest['language_profile'] = requested_language
         manifest['rule_catalog_version'] = json.loads((ROOT / 'rules/catalog.json').read_text())['version']
         manifest['languages'] = languages
-        manifest['rule_files_sha256'] = {PROFILES[name]['rules']: hashlib.sha256(
-            (ROOT / 'rules' / PROFILES[name]['rules']).read_bytes()).hexdigest() for name in languages}
+        java_profile = os.environ.get('JAVA_SECURITY_PROFILE', 'standard')
+        manifest['java_security_profile'] = java_profile
+        manifest['rule_files_sha256'] = {file: hashlib.sha256(
+            (ROOT / 'rules' / file).read_bytes()).hexdigest() for file in rule_files(languages, java_profile)}
         manifest['rules_sha256'] = hashlib.sha256(json.dumps(manifest['rule_files_sha256'], sort_keys=True).encode()).hexdigest()
         manifest['status'] = 'scanning'
         atomic_json(folder / 'run.json', manifest)
@@ -238,6 +241,9 @@ def run():
         failed = any(statuses[name]['status'] != 'complete' for name in selected)
         if profile == 'fast':
             statuses['trivy'] = dict(status='skipped_profile', reason='fast profile; SCA requires full scan')
+        if statuses['semgrep']['status'] == 'complete':
+            manifest['finding_file_sha256'] = capture_file_hashes(snapshot_path,
+                json.loads((folder / 'semgrep.json').read_text()))
         shutil.rmtree(snapshot_path)
         if sast_snapshot_path is not None:
             shutil.rmtree(sast_snapshot_path)

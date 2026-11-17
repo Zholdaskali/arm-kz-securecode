@@ -1,0 +1,22 @@
+# Maintainer-owned entry point, pinned to a reviewed SecureCode revision.
+# Configure SECURECODE_REF and the runner tag in the trusted CI configuration.
+include:
+  - local: /ci/gitlab/securecode.yml
+
+stages: [test]
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+securecode:
+  extends: .securecode
+  variables:
+    SECURECODE_GATE_MODE: high
+    SECURECODE_LANGUAGE_PROFILE: java
+    JAVA_SECURITY_PROFILE: priority
+    SECURECODE_SCAN_PROFILE: full
+  # Override the base fast-MR rule: dependency checks must also finish before merge.
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

@@ -1,6 +1,7 @@
 """CI policy over validated scanner results. Never displays finding contents."""
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -8,9 +9,11 @@ from validate_reports import validate
 from language_profiles import coverage
 from java_bytecode import load_findings
 from dependency_coverage import describe as describe_dependencies, markdown as dependency_markdown
+from gate_exceptions import identify, apply_decisions
+from render_report import safe
 
 
-def evaluate(folder, mode):
+def evaluate(folder, mode, project=None, branch=None, policy=None):
     if mode not in ('report', 'high', 'strict'):
         raise ValueError('unknown policy')
     manifest = json.loads((folder / 'run.json').read_text())
@@ -31,11 +34,20 @@ def evaluate(folder, mode):
     if manifest.get('languages'):
         coverage(reports['semgrep'], manifest['languages'])
     semgrep_high = 0
+    gate_rows = []
     for item in reports['semgrep']['results']:
         severity = item.get('extra', {}).get('severity')
         if severity not in ('INFO', 'WARNING', 'ERROR'):
             raise ValueError('invalid Semgrep severity')
-        semgrep_high += severity == 'ERROR'
+        try:
+            row = identify(item, manifest, project, branch)
+        except ValueError:
+            row = dict(rule_id=item['check_id'].split('.')[-1], path=item['path'],
+                       line=item['start']['line'], fingerprint=None)
+        gate_rows.append(dict(row, severity=severity))
+    gate_rows = apply_decisions(gate_rows, policy or {'schema_version': 1, 'decisions': []})
+    semgrep_high = sum(row['severity'] == 'ERROR' and not row['nonblocking'] for row in gate_rows)
+    semgrep_blocking = sum(not row['nonblocking'] for row in gate_rows)
     trivy_high = 0
     for result in reports.get('trivy', {}).get('Results', []):
         for item in result.get('Vulnerabilities') or []:
@@ -53,7 +65,14 @@ def evaluate(folder, mode):
             counts['findsecbugs'] = len(bytecode_rows)
             bytecode_high = sum(row['priority'] == 1 for row in bytecode_rows)
     candidates = semgrep_high + trivy_high + counts['gitleaks'] + bytecode_high
-    blocked = mode == 'high' and candidates > 0 or mode == 'strict' and sum(counts.values()) > 0
+    strict_count = sum(counts.values()) - counts['semgrep'] + semgrep_blocking
+    blocked = mode == 'high' and candidates > 0 or mode == 'strict' and strict_count > 0
+    evidence = dict(schema_version=1, project=project, branch=branch,
+                    source_commit=manifest.get('git', {}).get('commit'),
+                    mode=mode, blocked=bool(blocked), findings=gate_rows)
+    evidence_path = folder / 'gate-findings.json'
+    evidence_path.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n')
+    evidence_path.chmod(0o600)
     lines = ['# SecureCode — CI gate', '', f'Политика: {mode}. Профиль: {profile}.', '',
              '| Сканер | Предположений для ручной проверки |', '| --- | --- |',
              *[f'| {name} | {count} |' for name, count in counts.items()], '',
@@ -63,6 +82,15 @@ def evaluate(folder, mode):
              'report не блокирует находки; high блокирует Semgrep ERROR, Trivy HIGH/CRITICAL, '
              'FindSecBugs priority 1 и любой секрет; '
              'strict блокирует любые находки, включая информационные.', '']
+    approved = [row for row in gate_rows if row['nonblocking']]
+    lines += [f'Находок Semgrep с действующим исключением из блокировки: {len(approved)}.',
+              'Они остаются в исходных результатах и DefectDojo. Severity не понижается. '
+              'Fingerprint и решения доступны в gate-findings.json.', '']
+    for row in approved:
+        decision = row['decision']
+        lines += [f'- {safe(row["rule_id"])}: {safe(row["path"])}:{row["line"]}; '
+                  f'решение {safe(decision["decision_id"])}; согласовал {safe(decision["approved_by"])}; '
+                  f'до {safe(decision["expires_at"])}. {safe(decision["reason"])}']
     if profile == 'fast':
         lines += ['**Trivy не запускался: зависимости не проверены. Нужен полный запуск на main/по расписанию.**', '']
     else:
@@ -76,11 +104,19 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--reports', type=Path, default=Path('reports'))
     parser.add_argument('--mode', choices=('report', 'high', 'strict'), default='report')
+    parser.add_argument('--project', default=os.environ.get('CI_PROJECT_PATH'))
+    parser.add_argument('--branch', default=os.environ.get('CI_MERGE_REQUEST_SOURCE_BRANCH_NAME') or os.environ.get('CI_COMMIT_REF_NAME'))
+    parser.add_argument('--exceptions-file', type=Path,
+                        default=Path(__file__).resolve().parents[1] / 'config/security-exceptions.json')
     args = parser.parse_args()
     try:
-        code, text = evaluate(args.reports, args.mode)
+        if args.exceptions_file.is_symlink() or args.exceptions_file.stat().st_size > 1024 * 1024:
+            raise ValueError('invalid exceptions file')
+        policy = json.loads(args.exceptions_file.read_text())
+        code, text = evaluate(args.reports, args.mode, args.project, args.branch, policy)
     except (OSError, ValueError, TypeError, KeyError):
         code, text = 2, '# SecureCode — CI gate\n\n**НЕ ПРОВЕРЕНО: отсутствующие, неполные или некорректные результаты.**\n'
+        (args.reports / 'gate-findings.json').unlink(missing_ok=True)
     args.reports.mkdir(parents=True, exist_ok=True)
     target = args.reports / 'gate.md'
     target.write_text(text)

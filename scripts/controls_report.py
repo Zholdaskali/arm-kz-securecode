@@ -132,6 +132,11 @@ def evaluate(folder, matrix_path):
             selectors = set(control['rule_ids'])
             selected = [(rule, pointer) for rule, pointer in refs if '*' in selectors or rule in selectors]
             complete = evidence['status'] == 'complete'
+            if control['scanner'] == 'semgrep' and manifest.get('java_security_profile') == 'priority':
+                if any(catalog['rules'][id].get('language', 'java') == 'java'
+                       and catalog['rules'][id].get('profile', 'standard') != 'priority' for id in selectors):
+                    complete = False
+                    evidence = dict(evidence, status='not_checked', reason='control_rules_not_enabled')
             status = ('findings_to_review' if selected else 'completed_no_findings') if complete else 'not_checked'
             result.update(technical_status=status, findings_count=len(selected) if complete else None,
                           evidence=dict(evidence, pointers=[p for _, p in selected[:50]],

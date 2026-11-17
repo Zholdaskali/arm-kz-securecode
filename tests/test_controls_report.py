@@ -47,6 +47,17 @@ class ControlMatrixTests(unittest.TestCase):
             self.assertEqual(sca['technical_status'], 'not_checked')
             self.assertIsNone(sca['findings_count'])
 
+    def test_priority_pack_does_not_claim_disabled_standard_controls_were_checked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder); self.fixture(p)
+            manifest = json.loads((p / 'run.json').read_text())
+            manifest['java_security_profile'] = 'priority'
+            (p / 'run.json').write_text(json.dumps(manifest))
+            _, data = evaluate(p, ROOT / 'controls/controls_kz.json')
+            controls = [c for c in data['controls'] if c['scanner'] == 'semgrep']
+            self.assertTrue(controls)
+            self.assertTrue(all(c['technical_status'] == 'not_checked' for c in controls))
+
     def test_evidence_pointer_and_hash_are_bound_to_raw_report(self):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)

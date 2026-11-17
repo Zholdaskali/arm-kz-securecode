@@ -42,10 +42,10 @@ def compare(data, positive, negative):
     return missed, false_positives, unexpected
 
 
-def run(language='java'):
+def run(language='java', java_profile='standard'):
     os.chdir(ROOT)
     os.umask(0o077)
-    folder = ROOT / 'reports' / (language + '-rules')
+    folder = ROOT / 'reports' / (language + ('-priority' if java_profile == 'priority' else '-rules'))
     folder.mkdir(parents=True, exist_ok=True)
     folder.chmod(0o700)
     lock = folder / '.lock'
@@ -55,12 +55,12 @@ def run(language='java'):
         print('Проверка правил уже запущена: reports/java-rules/.lock', file=sys.stderr)
         return 2
     try:
-        return run_locked(folder, language)
+        return run_locked(folder, language, java_profile)
     finally:
         lock.rmdir()
 
 
-def run_locked(folder, language='java'):
+def run_locked(folder, language='java', java_profile='standard'):
     started = monotonic()
     output = folder / 'coverage.md'
     output.unlink(missing_ok=True)
@@ -68,16 +68,20 @@ def run_locked(folder, language='java'):
     target.unlink(missing_ok=True)
     try:
         catalog = json.loads((ROOT / 'rules/catalog.json').read_text())
-        rule_ids = {id for id, item in catalog['rules'].items() if item.get('language', 'java') == language}
-        configured = set(re.findall(r'^\s*- id: "([\w-]+)"', (ROOT / 'rules' / PROFILES[language]['rules']).read_text(), re.M))
+        if java_profile not in ('standard', 'priority') or java_profile == 'priority' and language != 'java':
+            raise ValueError('invalid priority language')
+        rule_ids = {id for id, item in catalog['rules'].items() if item.get('language', 'java') == language
+                    and item.get('profile', 'standard') == java_profile}
+        config_file = 'java-priority.yaml' if java_profile == 'priority' else PROFILES[language]['rules']
+        configured = set(re.findall(r'^\s*- id: "([\w-]+)"', (ROOT / 'rules' / config_file).read_text(), re.M))
         if configured != rule_ids:
             raise ValueError('Catalog differs from configured rules')
-        source = ROOT / 'tests' / (language + '-rules')
+        source = ROOT / 'tests' / (language + ('-priority' if java_profile == 'priority' else '-rules'))
         positive, negative = expectations(source, rule_ids, PROFILES[language]['extensions'])
         env = dict(os.environ, SOURCE_DIR=str(source), REPORTS_DIR=str(folder),
                    LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
         print(f'Проверка {len(rule_ids)} {language}-правил: {len(positive)} ловушек и {len(negative)} отрицательных примеров…', flush=True)
-        result = subprocess.run(['docker', 'compose', 'run', '--rm', '-T', '--no-deps', 'semgrep', *semgrep_arguments([language])],
+        result = subprocess.run(['docker', 'compose', 'run', '--rm', '-T', '--no-deps', 'semgrep', *semgrep_arguments([language], java_profile)],
                                 env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
         if result.returncode:
             raise RuntimeError('Scanner failed')
@@ -109,7 +113,7 @@ def run_locked(folder, language='java'):
     output.chmod(0o600)
     if target.exists():
         target.chmod(0o600)
-    print(f'Отчёт: reports/{language}-rules/coverage.md')
+    print(f'Отчёт: {output.relative_to(ROOT) if output.is_relative_to(ROOT) else output}')
     print('Тесты пройдены' if code == 0 else 'Есть пропуски/ложные срабатывания' if code == 1 else 'Технический сбой')
     return code
 
