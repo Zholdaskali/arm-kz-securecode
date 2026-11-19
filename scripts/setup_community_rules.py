@@ -46,7 +46,7 @@ def install(source):
         # Metadata is parsed by the already pinned Semgrep image, never target code.
         parser = (ROOT / 'scripts/community_metadata.py').read_text()
         image = lock['parser_image']
-        result = subprocess.run(['docker', 'run', '--rm', '-i', '--network', 'none',
+        result = subprocess.run(['docker', 'run', '--rm', '-i', '--user', f'{os.getuid()}:{os.getgid()}', '--network', 'none',
             '--read-only', '--cpus', '2', '--memory', '2g', '--pids-limit', '256', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
             '-v', str(staging.resolve()) + ':/community:ro', '--entrypoint', 'python', image,
             '-c', parser], check=True, capture_output=True, timeout=120)

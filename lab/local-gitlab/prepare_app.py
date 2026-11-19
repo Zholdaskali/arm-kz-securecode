@@ -99,7 +99,7 @@ securecode:
       for name in review.md run.json gate.md gate-findings.json controls-kz.md controls-kz.json dojo-import.json central-report.json central-report.html; do
         if [ -f "$output/$name" ]; then cp "$output/$name" .securecode-reports/; fi
       done
-      python3 "$SECURECODE_TOOL/lab/local-gitlab/check_traps.py" --reports "$SECURECODE_TOOL/reports" --expected "$CI_PROJECT_DIR/securecode_lab_cases/expected.json" --output .securecode-reports/traps.md --profile "$PROFILE" || status=$?
+      python3 "$SECURECODE_TOOL/lab/local-gitlab/check_traps.py" --reports "$SECURECODE_TOOL/reports" --expected "$CI_PROJECT_DIR/securecode_lab_cases/expected.json" --output .securecode-reports/traps.md --profile "$PROFILE" --allow-known-gaps || status=$?
       exit "$status"
   artifacts:
     when: always

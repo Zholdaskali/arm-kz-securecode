@@ -44,3 +44,30 @@ class LabTrapsTests(unittest.TestCase):
             (p / 'gitleaks.json').write_text('[]')
             checks = {'semgrep_checks': [{'name': 'tempfile trap', 'rule_ids': []}]}
             self.assertIn(('tempfile trap', 'MISSED'), lab.assess(p, checks, 'fast'))
+
+class LabTrapCLIReportingTests(unittest.TestCase):
+    def run_case(self, rule_ids, flags, false_positive=False, corrupt=False):
+        import subprocess,sys
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)
+            raw={'results':[{'check_id':'anything','path':'/src/securecode_lab_cases/negative.py'}] if false_positive else []}
+            (p/'semgrep.json').write_text('invalid' if corrupt else json.dumps(raw))
+            (p/'gitleaks.json').write_text(json.dumps([{'RuleID':'github-pat','File':'/src/securecode_lab_cases/application.properties'}]))
+            (p/'expected.json').write_text(json.dumps({'semgrep_checks':[{'name':'tempfile gap','rule_ids':rule_ids}]}))
+            script=Path(__file__).resolve().parents[1]/'lab/local-gitlab/check_traps.py'
+            result=subprocess.run([sys.executable,str(script),'--reports',str(p),'--expected',str(p/'expected.json'),'--output',str(p/'traps.md'),'--profile','fast',*flags],capture_output=True,text=True)
+            return result,(p/'traps.md').read_text() if (p/'traps.md').exists() else ''
+
+    def test_explicit_known_gap_is_visible_and_only_opt_in_is_nonblocking(self):
+        strict,text=self.run_case([],[])
+        self.assertEqual(strict.returncode,1)
+        result,text=self.run_case([],['--allow-known-gaps'])
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertIn('MISSED',text)
+        self.assertIn('Известный пробел',text)
+
+    def test_opt_in_cannot_waive_unexpected_miss_false_positive_or_technical_error(self):
+        for rules,fp,corrupt,expected in [(['expected-rule'],False,False,1),([],True,False,1),([],False,True,2)]:
+            with self.subTest(rules=rules,fp=fp,corrupt=corrupt):
+                result,_=self.run_case(rules,['--allow-known-gaps'],fp,corrupt)
+                self.assertEqual(result.returncode,expected,result.stderr)

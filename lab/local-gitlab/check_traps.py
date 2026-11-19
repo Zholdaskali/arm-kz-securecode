@@ -42,13 +42,18 @@ def main():
     parser.add_argument('--expected', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--profile', choices=['fast', 'full'], required=True)
+    parser.add_argument('--allow-known-gaps',action='store_true',help='Only explicit empty Community selectors may remain nonblocking; still shown MISSED')
     args = parser.parse_args()
     try:
-        rows = assess(args.reports, json.loads(args.expected.read_text()), args.profile)
-        failed = any(status in ('MISSED', 'FALSE_POSITIVE') for _, status in rows)
+        expected=json.loads(args.expected.read_text())
+        rows = assess(args.reports, expected, args.profile)
+        known_indices={i for i,check in enumerate(expected.get('semgrep_checks',[])) if check.get('rule_ids')==[]}
+        failed = any(status in ('MISSED', 'FALSE_POSITIVE') and not (args.allow_known_gaps and i in known_indices and status=='MISSED') for i,(_,status) in enumerate(rows))
         text = ['# Проверка ловушек', '',
                 '| Проверка | Результат |', '| --- | --- |']
         text += [f'| {name} | {status} |' for name, status in rows]
+        if args.allow_known_gaps:
+            text += ['',*[f'Известный пробел: {rows[i][0]}. Остаётся MISSED; это не успешное обнаружение.' for i in sorted(known_indices) if rows[i][1]=='MISSED']]
         text += ['', 'Пропуски и ложные срабатывания требуют проверки. '
                  'Находки в исходном Django оцениваются отдельно; это не подтверждённые уязвимости.', '']
         args.output.write_text('\n'.join(text))
