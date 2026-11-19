@@ -1,0 +1,100 @@
+# Include this file at a full commit SHA. Requires a dedicated shell runner
+# with Python 3.9+, Git, Docker Engine and Compose v2; no privileged DinD.
+.securecode:
+  stage: test
+  interruptible: false
+  resource_group: securecode-$CI_COMMIT_REF_SLUG
+  timeout: 25 minutes
+  allow_failure: false
+  variables:
+    SECURECODE_SOURCE_PATH: '.'
+    SECURECODE_GATE_MODE: report
+    SECURECODE_SCAN_PROFILE: full
+    SECURECODE_LANGUAGE_PROFILE: auto
+    # Optional trusted build artifacts from the SAME pipeline/commit, via needs:artifacts.
+    SECURECODE_JAVA_BYTECODE_DIR: ''
+    # Pre-provision the pinned upstream ZIP on the runner; see docs/java-bytecode.md.
+    SECURECODE_FINDSECBUGS_TOOL_ZIP: ''
+    # Explicit reviewed JSON scope; affects OpenGrep only. Empty means no extra exclusions.
+    SECURECODE_SAST_SCOPE_FILE: ''
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      interruptible: true
+      variables:
+        SECURECODE_SCAN_PROFILE: fast
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+  script:
+    - |
+      set -eu
+      umask 077
+      if [ -L "$CI_PROJECT_DIR/.securecode-reports" ]; then exit 2; fi
+      mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
+      chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
+      for securecode_old in review.md run.json gate.md gate-findings.json controls-kz.md controls-kz.json findsecbugs.json dojo-import.json central-report.json central-report.html; do
+        rm -f "$CI_PROJECT_DIR/.securecode-reports/$securecode_old"
+      done
+      python3 -c 'import os,re; assert re.fullmatch(r"[0-9a-f]{40}", os.environ.get("SECURECODE_REF", "")), "SECURECODE_REF must be a full commit SHA"'
+      securecode_workspace=$(mktemp -d)
+      trap 'rm -rf "$securecode_workspace"' EXIT
+      git init -q "$securecode_workspace/tool"
+      git -C "$securecode_workspace/tool" remote add origin https://github.com/Zholdaskali/arm-kz-securecode.git
+      git -C "$securecode_workspace/tool" fetch -q --depth=1 origin "$SECURECODE_REF"
+      git -C "$securecode_workspace/tool" checkout -q --detach FETCH_HEAD
+      python3 "$securecode_workspace/tool/scripts/setup_opengrep.py"
+      python3 "$securecode_workspace/tool/scripts/setup_community_rules.py"
+      securecode_status=0
+      python3 "$securecode_workspace/tool/scripts/ci_scan.py" \
+        --project-root "$CI_PROJECT_DIR" \
+        --source-path "$SECURECODE_SOURCE_PATH" \
+        --output "$securecode_workspace/export" \
+        --profile "$SECURECODE_SCAN_PROFILE" \
+        --language-profile "$SECURECODE_LANGUAGE_PROFILE" \
+        --mode "$SECURECODE_GATE_MODE" || securecode_status=$?
+      # Publication credentials must be protected File/Masked variables, available
+      # only to trusted protected refs. MR scans never invoke the publisher.
+      if [ -n "${SECURECODE_DOJO_PROJECT:-}" ] && [ "${CI_COMMIT_REF_PROTECTED:-false}" = true ] && [ "$CI_PIPELINE_SOURCE" != merge_request_event ]; then
+        if python3 "$securecode_workspace/tool/scripts/dojo_import.py" \
+          --reports "$securecode_workspace/tool/reports" \
+          --project "$SECURECODE_DOJO_PROJECT" --branch "$CI_COMMIT_REF_NAME" \
+          --url "$SECURECODE_DOJO_URL" --token-file "$SECURECODE_DOJO_TOKEN_FILE"; then
+          python3 "$securecode_workspace/tool/scripts/dojo_report.py" \
+            --reports "$securecode_workspace/tool/reports" --output "$securecode_workspace/central" \
+            --url "$SECURECODE_DOJO_URL" --token-file "$SECURECODE_DOJO_TOKEN_FILE" || securecode_status=2
+        else
+          securecode_status=2
+        fi
+        if [ -f "$securecode_workspace/tool/reports/dojo-import.json" ]; then
+          cp "$securecode_workspace/tool/reports/dojo-import.json" "$securecode_workspace/export/dojo-import.json"
+        fi
+        if [ -d "$securecode_workspace/central" ]; then
+          cp "$securecode_workspace/central/central-report.json" "$securecode_workspace/export/central-report.json"
+          cp "$securecode_workspace/central/central-report.html" "$securecode_workspace/export/central-report.html"
+        fi
+      fi
+      mkdir -p "$CI_PROJECT_DIR/.securecode-reports"
+      chmod 700 "$CI_PROJECT_DIR/.securecode-reports"
+      for securecode_file in review.md run.json gate.md gate-findings.json controls-kz.md controls-kz.json findsecbugs.json dojo-import.json central-report.json central-report.html; do
+        if [ -f "$securecode_workspace/export/$securecode_file" ]; then
+          cp "$securecode_workspace/export/$securecode_file" "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
+          chmod 600 "$CI_PROJECT_DIR/.securecode-reports/$securecode_file"
+        fi
+      done
+      exit "$securecode_status"
+  artifacts:
+    when: always
+    expire_in: 7 days
+    access: developer
+    paths:
+      - .securecode-reports/review.md
+      - .securecode-reports/run.json
+      - .securecode-reports/gate.md
+      - .securecode-reports/gate-findings.json
+      - .securecode-reports/controls-kz.md
+      - .securecode-reports/controls-kz.json
+      - .securecode-reports/findsecbugs.json
+      - .securecode-reports/dojo-import.json
+      - .securecode-reports/central-report.json
+      - .securecode-reports/central-report.html

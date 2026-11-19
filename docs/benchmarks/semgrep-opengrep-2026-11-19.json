@@ -1,0 +1,868 @@
+{
+  "date": "2026-11-19",
+  "baseline": "Semgrep CE 1.184.0",
+  "candidate": "OpenGrep 2.0.0",
+  "production_engine_changed": false,
+  "rules_upstream_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "rules_count": 118,
+  "rule_config_files": 119,
+  "rules_aggregate_sha256": "f44df37b8fcf1191c32b647d4ab1fd721794c3d65562abd923a635945eedb946",
+  "lock_sha256": "eb76040fca0ae68b0c4ff7f9e9df1dbde58c61ad0963efd0b1ac1d757af5362c",
+  "opengrep_binary_sha256": "6257b65423a744b704af2ff9beeb8f222c2f6925236af386b56b031d4c06d6d8",
+  "method": "Per benchmark file and expected CWE category, all 11 categories; NOT official OWASP scorecard",
+  "limits": {
+    "cpus": 2,
+    "container_memory_gib": 2,
+    "jobs": 2,
+    "engine_max_memory_mib": 1024,
+    "rule_file_timeout_seconds": 5,
+    "wall_timeout_seconds": 600,
+    "max_target_bytes": 1000000
+  },
+  "runs": {
+    "benchmark-open": {
+      "engine": "opengrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 28.504,
+      "findings": 2376,
+      "scanned_files": 2766,
+      "report_sha256": "e1b781ba37e2f7876ed259d866021f378f34134eb40969e7c9fa6c0528d2524f",
+      "java_files_listed": 2766,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "44489d0e4e3d9cc69a5c9024e8d9a39eb6e548d929a28da1318e0e7a5b5db164",
+      "confusion": {
+        "tp": 1275,
+        "fn": 140,
+        "fp": 511,
+        "tn": 814
+      },
+      "categories": {
+        "cmdi": {
+          "tp": 121,
+          "fn": 5,
+          "fp": 95,
+          "tn": 30
+        },
+        "crypto": {
+          "tp": 130,
+          "fn": 0,
+          "fp": 0,
+          "tn": 116
+        },
+        "hash": {
+          "tp": 89,
+          "fn": 40,
+          "fp": 0,
+          "tn": 107
+        },
+        "ldapi": {
+          "tp": 27,
+          "fn": 0,
+          "fp": 27,
+          "tn": 5
+        },
+        "pathtraver": {
+          "tp": 125,
+          "fn": 8,
+          "fp": 100,
+          "tn": 35
+        },
+        "securecookie": {
+          "tp": 36,
+          "fn": 0,
+          "fp": 0,
+          "tn": 31
+        },
+        "sqli": {
+          "tp": 258,
+          "fn": 14,
+          "fp": 163,
+          "tn": 69
+        },
+        "trustbound": {
+          "tp": 45,
+          "fn": 38,
+          "fp": 16,
+          "tn": 27
+        },
+        "weakrand": {
+          "tp": 218,
+          "fn": 0,
+          "fp": 0,
+          "tn": 275
+        },
+        "xpathi": {
+          "tp": 14,
+          "fn": 1,
+          "fp": 10,
+          "tn": 10
+        },
+        "xss": {
+          "tp": 212,
+          "fn": 34,
+          "fp": 100,
+          "tn": 109
+        }
+      }
+    },
+    "benchmark-open-inter": {
+      "engine": "opengrep",
+      "mode": "inter",
+      "exit_code": 2,
+      "elapsed_seconds": 51.958,
+      "findings": 1860,
+      "scanned_files": 2766,
+      "report_sha256": "2aa68589ca22bddcccbff1f7eb54661b980de79d6110089d3a6b7c59ae1e8982",
+      "java_files_listed": 2766,
+      "error_count": 5,
+      "skipped_rules_count": 0,
+      "error_types": {
+        "Out of memory": 5
+      },
+      "status": "incomplete",
+      "run_manifest_sha256": "aa93351561df76b5186fa7eeefa514cf7e9e12bd03c39826192f42191ed132dc"
+    },
+    "benchmark-open-intra": {
+      "engine": "opengrep",
+      "mode": "intra",
+      "exit_code": 0,
+      "elapsed_seconds": 33.667,
+      "findings": 2167,
+      "scanned_files": 2766,
+      "report_sha256": "8b5628dc3de04b673a6bce07e6c7f0cbeac36706ab8b77681fba520fa1d8b13b",
+      "java_files_listed": 2766,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "04206881f9004b511c7647eac0819a8201f16010f35ee98b344a032db49fdd76",
+      "confusion": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "categories": {
+        "cmdi": {
+          "tp": 126,
+          "fn": 0,
+          "fp": 68,
+          "tn": 57
+        },
+        "crypto": {
+          "tp": 130,
+          "fn": 0,
+          "fp": 0,
+          "tn": 116
+        },
+        "hash": {
+          "tp": 89,
+          "fn": 40,
+          "fp": 0,
+          "tn": 107
+        },
+        "ldapi": {
+          "tp": 27,
+          "fn": 0,
+          "fp": 14,
+          "tn": 18
+        },
+        "pathtraver": {
+          "tp": 128,
+          "fn": 5,
+          "fp": 58,
+          "tn": 77
+        },
+        "securecookie": {
+          "tp": 36,
+          "fn": 0,
+          "fp": 0,
+          "tn": 31
+        },
+        "sqli": {
+          "tp": 263,
+          "fn": 9,
+          "fp": 120,
+          "tn": 112
+        },
+        "trustbound": {
+          "tp": 45,
+          "fn": 38,
+          "fp": 14,
+          "tn": 29
+        },
+        "weakrand": {
+          "tp": 218,
+          "fn": 0,
+          "fp": 0,
+          "tn": 275
+        },
+        "xpathi": {
+          "tp": 14,
+          "fn": 1,
+          "fp": 3,
+          "tn": 17
+        },
+        "xss": {
+          "tp": 220,
+          "fn": 26,
+          "fp": 30,
+          "tn": 179
+        }
+      }
+    },
+    "benchmark-semgrep": {
+      "engine": "semgrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 112.49,
+      "findings": 2401,
+      "scanned_files": 2766,
+      "report_sha256": "de86fa9c3c4fd6db5721d416157457468720e1d84a1537ab0746564cef583be8",
+      "java_files_listed": 2766,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "8684f6cad5ddb719bef4aeef0779e00c63d0a8199e75bc74df76e25cc0cbaaad",
+      "confusion": {
+        "tp": 1248,
+        "fn": 167,
+        "fp": 549,
+        "tn": 776
+      },
+      "categories": {
+        "cmdi": {
+          "tp": 117,
+          "fn": 9,
+          "fp": 109,
+          "tn": 16
+        },
+        "crypto": {
+          "tp": 130,
+          "fn": 0,
+          "fp": 0,
+          "tn": 116
+        },
+        "hash": {
+          "tp": 89,
+          "fn": 40,
+          "fp": 0,
+          "tn": 107
+        },
+        "ldapi": {
+          "tp": 26,
+          "fn": 1,
+          "fp": 28,
+          "tn": 4
+        },
+        "pathtraver": {
+          "tp": 120,
+          "fn": 13,
+          "fp": 106,
+          "tn": 29
+        },
+        "securecookie": {
+          "tp": 36,
+          "fn": 0,
+          "fp": 0,
+          "tn": 31
+        },
+        "sqli": {
+          "tp": 253,
+          "fn": 19,
+          "fp": 167,
+          "tn": 65
+        },
+        "trustbound": {
+          "tp": 43,
+          "fn": 40,
+          "fp": 18,
+          "tn": 25
+        },
+        "weakrand": {
+          "tp": 218,
+          "fn": 0,
+          "fp": 0,
+          "tn": 275
+        },
+        "xpathi": {
+          "tp": 14,
+          "fn": 1,
+          "fp": 13,
+          "tn": 7
+        },
+        "xss": {
+          "tp": 202,
+          "fn": 44,
+          "fp": 108,
+          "tn": 101
+        }
+      }
+    },
+    "fineract-open": {
+      "engine": "opengrep",
+      "mode": "default",
+      "exit_code": 3,
+      "elapsed_seconds": 95.245,
+      "findings": 153,
+      "scanned_files": 8809,
+      "report_sha256": "ddc04892a366a21598903aaf4c4fa8df74b44f63e5940b56ba39f4d572c2aa18",
+      "java_files_listed": 7253,
+      "error_count": 4,
+      "skipped_rules_count": 0,
+      "error_types": {
+        "PartialParsing": 4
+      },
+      "status": "incomplete",
+      "run_manifest_sha256": "538996fd1b49f09b13f014ad1621a4a7132fa99d94d87fabf9c43ca664bbf9ba"
+    },
+    "fineract-open-intra": {
+      "engine": "opengrep",
+      "mode": "intra",
+      "exit_code": 3,
+      "elapsed_seconds": 95.94,
+      "findings": 164,
+      "scanned_files": 8809,
+      "report_sha256": "159c6a2178c8bee48b21c56a9310d55e5f9cfe8fe6adcfedde54fa14654a0ad6",
+      "java_files_listed": 7253,
+      "error_count": 4,
+      "skipped_rules_count": 0,
+      "error_types": {
+        "PartialParsing": 4
+      },
+      "status": "incomplete",
+      "run_manifest_sha256": "87755f04199757ceb8d32290d1531c0c2e658ec6d0d02e0007557d2c758c6e11"
+    },
+    "fineract-semgrep": {
+      "engine": "semgrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 243.162,
+      "findings": 153,
+      "scanned_files": 8739,
+      "report_sha256": "5698f35654798ff4d8aa37e517b78c529dbc7e3961bfdfb18848f1d95573b5f6",
+      "java_files_listed": 7253,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "ca74d56ca76630d249d6ad85624e157e0b43abf4ac72d17d0707ff059a941c6e"
+    },
+    "flow-open-disabled": {
+      "engine": "opengrep",
+      "mode": "disabled",
+      "exit_code": 0,
+      "elapsed_seconds": 0.545,
+      "findings": 3,
+      "scanned_files": 9,
+      "report_sha256": "31eb489331028ffae0188c6808f691f1df553428fb5fc429131893fbb29d30f6",
+      "java_files_listed": 9,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "a5d127ea13a4c87b981a60f96ec2992ef4d0747837d162ce057a48bfcf3f2f7c",
+      "confusion": {
+        "tp": 2,
+        "fn": 1,
+        "fp": 1,
+        "tn": 3
+      },
+      "hit_files": [
+        "DirectBad.java",
+        "IntraBad.java",
+        "IntraSafe.java"
+      ]
+    },
+    "flow-open-inter": {
+      "engine": "opengrep",
+      "mode": "inter",
+      "exit_code": 0,
+      "elapsed_seconds": 0.638,
+      "findings": 3,
+      "scanned_files": 9,
+      "report_sha256": "3200513cd1ff1257adc0715dbcf21bcbf12a61346c7cd1a8a3210bc59aa721ae",
+      "java_files_listed": 9,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "707684d11a8e5e7b59227445ecb65db0fe1ad3d126471e4c19e2b5b1d3a4c105",
+      "confusion": {
+        "tp": 3,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4
+      },
+      "hit_files": [
+        "BadService.java",
+        "DirectBad.java",
+        "IntraBad.java"
+      ]
+    },
+    "flow-open-intra": {
+      "engine": "opengrep",
+      "mode": "intra",
+      "exit_code": 0,
+      "elapsed_seconds": 0.44,
+      "findings": 2,
+      "scanned_files": 9,
+      "report_sha256": "f507fb46b0495700ecfc6ecaa81eeda5f52f4e870008050ef8f27883112c568a",
+      "java_files_listed": 9,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "b5aecf78b8c7ed04f6efe8f02da210efb671212c2ddfd339a07b9923dcd31ef6",
+      "confusion": {
+        "tp": 2,
+        "fn": 1,
+        "fp": 0,
+        "tn": 4
+      },
+      "hit_files": [
+        "DirectBad.java",
+        "IntraBad.java"
+      ]
+    },
+    "flow-semgrep": {
+      "engine": "semgrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 1.502,
+      "findings": 3,
+      "scanned_files": 9,
+      "report_sha256": "9e518819d7d8b79fc06f2e3bc58922660dd2e1f0f470e33b179371acc69f5c60",
+      "java_files_listed": 9,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "d6a643dc542c906d78a26822118ad031ddc28765ea3bff6c575cc4be8a6ba642",
+      "confusion": {
+        "tp": 2,
+        "fn": 1,
+        "fp": 1,
+        "tn": 3
+      },
+      "hit_files": [
+        "DirectBad.java",
+        "IntraBad.java",
+        "IntraSafe.java"
+      ]
+    },
+    "regressions-open": {
+      "engine": "opengrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 0.859,
+      "findings": 33,
+      "scanned_files": 55,
+      "report_sha256": "b836217386d15d815c2de4675635bed845c3205f66d7d9c40c60a6d806036fae",
+      "java_files_listed": 52,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "72a4f9c197e0dc5542e89712e46787325057a6208b7d60351b96617966129633",
+      "target_rule_scoring": {
+        "sql-constant-ternary": {
+          "tp": 11,
+          "fn": 2,
+          "fp": 0,
+          "tn": 5
+        },
+        "sql-constant-ternary-holdout": {
+          "tp": 8,
+          "fn": 2,
+          "fp": 0,
+          "tn": 6
+        },
+        "jwt-overwrite": {
+          "tp": 9,
+          "fn": 0,
+          "fp": 0,
+          "tn": 9
+        }
+      },
+      "regression_confusion": {
+        "tp": 28,
+        "fn": 4,
+        "fp": 0,
+        "tn": 20
+      },
+      "regression_acceptance": "failed"
+    },
+    "regressions-open-intra": {
+      "engine": "opengrep",
+      "mode": "intra",
+      "exit_code": 0,
+      "elapsed_seconds": 1.026,
+      "findings": 33,
+      "scanned_files": 55,
+      "report_sha256": "b836217386d15d815c2de4675635bed845c3205f66d7d9c40c60a6d806036fae",
+      "java_files_listed": 52,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "fa67135644ffe1990c2f98e7b6e856cedb47bb7a3f3f44bd4e6cf57f97e694c6",
+      "target_rule_scoring": {
+        "sql-constant-ternary": {
+          "tp": 11,
+          "fn": 2,
+          "fp": 0,
+          "tn": 5
+        },
+        "sql-constant-ternary-holdout": {
+          "tp": 8,
+          "fn": 2,
+          "fp": 0,
+          "tn": 6
+        },
+        "jwt-overwrite": {
+          "tp": 9,
+          "fn": 0,
+          "fp": 0,
+          "tn": 9
+        }
+      },
+      "regression_confusion": {
+        "tp": 28,
+        "fn": 4,
+        "fp": 0,
+        "tn": 20
+      },
+      "regression_acceptance": "failed"
+    },
+    "regressions-open-upstream": {
+      "engine": "opengrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 0.805,
+      "findings": 19,
+      "scanned_files": 52,
+      "report_sha256": "329844fbed7c5436ae92f2772a07a00f1f778eaad19e420f81e00316ce827818",
+      "java_files_listed": 52,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "188e1a9dc5d5cd43fb23b0d60c017f6b0e74c7ea97a6158ce493266252d5e092",
+      "target_rule_scoring": {
+        "counts": {
+          "tp": 19,
+          "fn": 4,
+          "fp": 0,
+          "tn": 11
+        },
+        "missed_cases": [
+          "UnsafeOverflow.java",
+          "UnsafeProductOverflow.java",
+          "UnsafeShadowedField.java",
+          "UnsafeArraySideEffect.java"
+        ]
+      },
+      "regression_confusion": {
+        "tp": 19,
+        "fn": 4,
+        "fp": 0,
+        "tn": 11
+      },
+      "regression_acceptance": "failed"
+    },
+    "regressions-open-upstream-intra": {
+      "engine": "opengrep",
+      "mode": "intra",
+      "exit_code": 0,
+      "elapsed_seconds": 0.811,
+      "findings": 19,
+      "scanned_files": 52,
+      "report_sha256": "329844fbed7c5436ae92f2772a07a00f1f778eaad19e420f81e00316ce827818",
+      "java_files_listed": 52,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "d9ba04ab3952c9a7727c1ca6acedb592c12a2f57869982a277317aca5eadcf1f",
+      "target_rule_scoring": {
+        "counts": {
+          "tp": 19,
+          "fn": 4,
+          "fp": 0,
+          "tn": 11
+        },
+        "missed_cases": [
+          "UnsafeOverflow.java",
+          "UnsafeProductOverflow.java",
+          "UnsafeShadowedField.java",
+          "UnsafeArraySideEffect.java"
+        ]
+      },
+      "regression_confusion": {
+        "tp": 19,
+        "fn": 4,
+        "fp": 0,
+        "tn": 11
+      },
+      "regression_acceptance": "failed"
+    },
+    "regressions-semgrep": {
+      "engine": "semgrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 12.092,
+      "findings": 37,
+      "scanned_files": 55,
+      "report_sha256": "32db808dcf8de01646724347c2a92aa538cd0b554ee597864ec3855031798460",
+      "java_files_listed": 52,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "b2b70aac7f73338f88a6dbe58116eb6d06d9ee5e12731c5d92b6ea34880cc140",
+      "target_rule_scoring": {
+        "sql-constant-ternary": {
+          "tp": 13,
+          "fn": 0,
+          "fp": 0,
+          "tn": 5
+        },
+        "sql-constant-ternary-holdout": {
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 6
+        },
+        "jwt-overwrite": {
+          "tp": 9,
+          "fn": 0,
+          "fp": 0,
+          "tn": 9
+        }
+      },
+      "regression_confusion": {
+        "tp": 32,
+        "fn": 0,
+        "fp": 0,
+        "tn": 20
+      },
+      "regression_acceptance": "passed"
+    },
+    "smoke-open": {
+      "engine": "opengrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 0.641,
+      "findings": 1,
+      "scanned_files": 1,
+      "report_sha256": "87c74293f42385eee4edb96fe0717165e70b177e4420d1b8fc118ba5a55feb1c",
+      "java_files_listed": 1,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "a97c071f9f9c84541b44e64d7d50d2c7667bbcc731c7f0b511e6eacd41eb8d72"
+    },
+    "teeth-open": {
+      "engine": "opengrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 3.37,
+      "findings": 4,
+      "scanned_files": 1259,
+      "report_sha256": "a40cabd48d2ce96582a95c3e448e72f1f7b9765f177a8cf64ce41eb4b4e562e3",
+      "java_files_listed": 562,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "d618e79142afe6186bbb2267cc13e15d5dffe19d189b5e28769a5c5853678a64"
+    },
+    "teeth-open-intra": {
+      "engine": "opengrep",
+      "mode": "intra",
+      "exit_code": 0,
+      "elapsed_seconds": 3.382,
+      "findings": 4,
+      "scanned_files": 1259,
+      "report_sha256": "a40cabd48d2ce96582a95c3e448e72f1f7b9765f177a8cf64ce41eb4b4e562e3",
+      "java_files_listed": 562,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "5a63cfc27d0bace0ff36ae9fcd80fb8ea3a6c30023859304178785ce4a237be8"
+    },
+    "teeth-semgrep": {
+      "engine": "semgrep",
+      "mode": "default",
+      "exit_code": 0,
+      "elapsed_seconds": 18.753,
+      "findings": 4,
+      "scanned_files": 676,
+      "report_sha256": "7f057271cb8b501fab9607c295d1f26c352fddfeb428d440ba8081ab22f48318",
+      "java_files_listed": 562,
+      "error_count": 0,
+      "skipped_rules_count": 0,
+      "error_types": {},
+      "status": "complete",
+      "run_manifest_sha256": "cd2489dcc91e5719ca1e4120747134f852986117a86fc81f3b557980c5fab470"
+    }
+  },
+  "snapshots": {
+    "benchmark": {
+      "path": "source/owasp-benchmark-java-a452b3a",
+      "commit": "a452b3aafd232245d0753e54eb243d6651f8ef96",
+      "java_count": 2766,
+      "java_aggregate_sha256": "cdd49ecbf725d946e5f68af4b5045064b78783fd8e79677549da35dcd4e34728"
+    },
+    "teeth": {
+      "path": "source/teeth-tech-crm-api",
+      "commit": "97db5026e43eed222e1f112b8c616c38fd5401cd",
+      "java_count": 562,
+      "java_aggregate_sha256": "645797da551f7ca27958bcbba1e7e1c4d92d880f9d90055ab85b1842ae2c8ae8"
+    },
+    "fineract": {
+      "path": "source/apache-fineract-eval",
+      "commit": "15c65a8959bc67e2871da9cac259598b2186cc2c",
+      "java_count": 7253,
+      "java_aggregate_sha256": "8da13bf1bca2f0a881955bfe5378a30230bfa8060f70ba2f6863e2fbac3eb18e"
+    },
+    "regressions": {
+      "path": "tests/community-regressions",
+      "commit": "30e2a5c50c647df3f22751932cace2211644fc3e",
+      "java_count": 52,
+      "java_aggregate_sha256": "87684fcb6124a97f886eb2cd78eb807629977e9db7fde2c50b784848227c57f9"
+    }
+  },
+  "limitations": [
+    "One timing observation per profile, not statistical performance evidence",
+    "Benchmark category mapping is approximate",
+    "Production projects have no labeled ground truth",
+    "Regression suite was developed for Semgrep tuning, not a representative production sample",
+    "OpenGrep interfile requires both flag and rule option; only seven current Community rules request it",
+    "Raw JSON candidate paths do not prove complete parsing; errors must be checked"
+  ],
+  "run_status_semantics": "Technical completion only; does not mean absence of vulnerabilities or successful regression acceptance",
+  "release_url": "https://github.com/opengrep/opengrep/releases/tag/v2.0.0",
+  "binary_url": "https://github.com/opengrep/opengrep/releases/download/v2.0.0/opengrep_linux_aarch64",
+  "release_metadata_sha256": "955f5b7a1e9e4e764879286c4c33d49dd39a45faf90b14897f9db31fb492a006",
+  "fineract_intra_diff": {
+    "shared": 150,
+    "semgrep_only": [
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/service/LoanArrearsAgingServiceImpl.java",
+        136,
+        40
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/commands/service/AuditReadPlatformServiceImpl.java",
+        487,
+        66
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/commands/service/AuditReadPlatformServiceImpl.java",
+        494,
+        66
+      ]
+    ],
+    "opengrep_only": [
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/commands/service/AuditReadPlatformServiceImpl.java",
+        297,
+        40
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/commands/service/AuditReadPlatformServiceImpl.java",
+        311,
+        75
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableUtil.java",
+        123,
+        63
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+        474,
+        46
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+        975,
+        38
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+        1040,
+        35
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+        1045,
+        35
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+        1111,
+        30
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+        1304,
+        51
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+        1358,
+        54
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+        1426,
+        58
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+        1433,
+        58
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/ReadReportingServiceImpl.java",
+        307,
+        63
+      ],
+      [
+        "rules.java.spring.security.audit.spring-sqli",
+        "/src/fineract-provider/src/main/java/org/apache/fineract/organisation/teller/service/TellerManagementReadPlatformServiceImpl.java",
+        247,
+        101
+      ]
+    ]
+  },
+  "recommendation": "Keep Semgrep baseline and reviewed gate; OpenGrep is an experimental review-only candidate pending SQL regression and modern Java parsing fixes. Do not interpret interfile OOM run as clean.",
+  "artifacts_directory": "reports/opengrep-comparison-20261119/",
+  "experiment_harness_sha256": "582e313c3ee0a1b60bb1a025d4437281f5d7e7b089a31bf513ba69965a51f8d9"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "include_paths": ["."],
+  "exclude_paths": [
+    {"path": "plugins/rest-api/webapp/docs/redoc.standalone.js", "reason": "Готовый сторонний Redoc-бандл; требуется отдельный учёт зависимости"},
+    {"path": "plugins/rest-api/webapp/docs/swagger-ui-es-bundle-core.js", "reason": "Готовый сторонний Swagger UI-бандл; требуется отдельный учёт зависимости"},
+    {"path": "plugins/rest-api/webapp/docs/swagger-ui-standalone-preset.js", "reason": "Готовый сторонний Swagger UI-бандл; требуется отдельный учёт зависимости"},
+    {"path": "plugins/rest-api/webapp/docs/swagger-ui.js", "reason": "Готовый сторонний Swagger UI-бандл; требуется отдельный учёт зависимости"},
+    {"path": "themes/common-theme/webapp/common-theme/js/plugins/OpenLayers-5.3.0.js", "reason": "Готовая сторонняя библиотека OpenLayers; требуется отдельный учёт зависимости"},
+    {"path": "plugins/ecommerce/webapp/ecommerce/js/bootstrap/js/bootstrap.bundle-4.3.1.js", "reason": "Готовый сторонний Bootstrap-бандл; требуется отдельный учёт зависимости"}
+  ]
+}

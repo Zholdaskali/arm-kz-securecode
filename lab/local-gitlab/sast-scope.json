@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "include_paths": ["."],
+  "exclude_paths": [
+    {
+      "path": "django/contrib/admin/static/admin/js/vendor",
+      "reason": "Сторонние поставляемые библиотеки jQuery, XRegExp и Select2; собственный код Django остаётся в SAST. Trivy и Gitleaks проверяют полный снимок."
+    },
+    {
+      "path": "django/views/templates/i18n_catalog.js",
+      "reason": "Серверный Django-шаблон с template tags, а не готовый JavaScript; его рендеринг этим SAST не проверяется."
+    },
+    {
+      "path": "tests/i18n/commands/javascript.js",
+      "reason": "Тестовая фикстура извлечения переводов со специальным синтаксисом gettext, не production JavaScript."
+    }
+  ]
+}

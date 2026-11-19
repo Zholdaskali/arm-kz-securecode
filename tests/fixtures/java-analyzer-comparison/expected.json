@@ -1,0 +1,19 @@
+{
+  "scope": "SQL injection only; method-level known local cases",
+  "methods": {
+    "com.securecode.evaluation.JavaxHttpCases.badHeader": true,
+    "com.securecode.evaluation.JavaxHttpCases.badCookie": true,
+    "com.securecode.evaluation.JavaxHttpCases.badBranch": true,
+    "com.securecode.evaluation.JavaxHttpCases.safeHeaderParameter": false,
+    "com.securecode.evaluation.JavaxHttpCases.safeCookieParameter": false,
+    "com.securecode.evaluation.JavaxHttpCases.safeServerCookie": false,
+    "com.securecode.evaluation.JavaxHttpCases.safeBranch": false,
+    "com.securecode.evaluation.JakartaHttpCases.badHeader": true,
+    "com.securecode.evaluation.JakartaHttpCases.badCookie": true,
+    "com.securecode.evaluation.JakartaHttpCases.badBranch": true,
+    "com.securecode.evaluation.JakartaHttpCases.safeHeaderParameter": false,
+    "com.securecode.evaluation.JakartaHttpCases.safeCookieParameter": false,
+    "com.securecode.evaluation.JakartaHttpCases.safeServerCookie": false,
+    "com.securecode.evaluation.JakartaHttpCases.safeBranch": false
+  }
+}

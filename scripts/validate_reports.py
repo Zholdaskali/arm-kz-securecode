@@ -1,7 +1,9 @@
 """Validate scanner contracts without displaying findings or secret values."""
+import argparse
 import json
 import sys
 from pathlib import Path
+from language_profiles import coverage
 
 
 def require(condition):
@@ -31,6 +33,8 @@ def validate(name, data):
         count = 0
         for item in results:
             require(isinstance(item, dict) and isinstance(item.get("Target"), str))
+            packages = item.get('Packages')
+            require(packages is None or isinstance(packages, list) and all(isinstance(p, dict) for p in packages))
             vulns = item.get("Vulnerabilities")
             if vulns is None:
                 vulns = []
@@ -45,19 +49,34 @@ def validate(name, data):
     for item in data:
         require(isinstance(item, dict) and isinstance(item.get("RuleID"), str)
                 and isinstance(item.get("File"), str) and type(item.get("StartLine")) is int and item["StartLine"] > 0)
-        require(item.get("Secret") == "REDACTED" and item.get("Match") == "REDACTED")
+        # Gitleaks replaces the secret substring, retaining non-secret context.
+        # Some rules match the whole token; generic-api-key also matches its key.
+        match = item.get("Match")
+        require(item.get("Secret") == "REDACTED" and isinstance(match, str)
+                and "REDACTED" in match)
     return len(data)
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--reports',type=Path,default=Path(__file__).resolve().parents[1]/'reports')
+    args=parser.parse_args()
     failed = False
+    manifest_path = args.reports/'run.json'
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     for name in ("semgrep", "trivy", "gitleaks"):
+        label="OpenGrep" if name=="semgrep" and manifest.get("sast_engine",{}).get("name")=="opengrep" else name
+        if name == 'trivy' and manifest.get('profile') == 'fast' and manifest.get('scanners', {}).get(name, {}).get('status') == 'skipped_profile':
+            print('trivy: не запускался в fast-профиле; SCA не проверен')
+            continue
         try:
-            data = json.loads((Path("/reports") / (name + ".json")).read_text())
+            data = json.loads((args.reports / (name + ".json")).read_text())
             count = validate(name, data)
-            print(f"{name}: JSON корректен, находок: {count}")
+            if name == 'semgrep' and manifest.get('languages'):
+                coverage(data, manifest['languages'])
+            print(f"{label}: JSON корректен, находок: {count}")
         except (OSError, ValueError, TypeError, KeyError):
-            print(f"{name}: отсутствующий, некорректный или ошибочный отчёт", file=sys.stderr)
+            print(f"{label}: отсутствующий, некорректный или ошибочный отчёт", file=sys.stderr)
             failed = True
     return int(failed)
 

@@ -1,0 +1,44 @@
+{
+  "patch": "jwt-local-hmac256-overwrite-v1",
+  "benchmark": {
+    "tp": 1248,
+    "fn": 167,
+    "fp": 552,
+    "tn": 773
+  },
+  "benchmark_exact_finding_set_unchanged": true,
+  "benchmark_errors": 0,
+  "upstream_checks": 118,
+  "upstream_passed": 118,
+  "baseline_regression": {
+    "tp": 9,
+    "fn": 0,
+    "fp": 2,
+    "tn": 7
+  },
+  "patched_regression": {
+    "tp": 9,
+    "fn": 0,
+    "fp": 0,
+    "tn": 9
+  },
+  "unit_tests": 142,
+  "rule": {
+    "id": "jwt-local-hmac256-overwrite-v1",
+    "path": "java/java-jwt/security/jwt-none-alg.yaml",
+    "upstream_sha256": "de052a5f6fa74739b2ad2dc71527a771f7576588d8f7eb113c7526b01d4f8012"
+  },
+  "sha256": {
+    "baseline/semgrep.json": "87e5e8615002938c791a8e780ec053631a3417204618449e3764230aa2eb2d66",
+    "candidate/semgrep.json": "fedce471018d1410168aff24f2da734ac39353542d460662adf976428d9fa93f",
+    "benchmark/semgrep.json": "a9d93311726daf6e9ff81f64a385171843e3fa805d1229be38368339709b904f",
+    "upstream/tests.json": "f7273a153cc4483f6aec43717bfe2e4f7d70292461a1ffb54c1fab26c4d199cd"
+  },
+  "lifecycle": {
+    "run_id": "56dce5e934574cba9cb0374f2733b759",
+    "status": "complete",
+    "jwt_detected_cases": 9,
+    "jwt_raw_signals": 13,
+    "catalog_version": "community-a5ad1714f00c+jwt-local-hmac256-overwrite-v1"
+  }
+}

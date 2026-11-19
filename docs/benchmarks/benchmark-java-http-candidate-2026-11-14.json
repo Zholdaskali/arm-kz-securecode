@@ -1,0 +1,414 @@
+{
+  "method": "custom per-file category mapping; not official OWASP scorecard",
+  "run_date": "2026-11-14",
+  "upstream_commit": "a452b3aafd232245d0753e54eb243d6651f8ef96",
+  "expected_sha256": "1809f6a690c6cf7dd6685df6ebe2eef8fe3ca93d19a7ca0ce45987ca4f5d78e1",
+  "expected_cases": 2740,
+  "semgrep_image": "semgrep/semgrep:1.184.0@sha256:cc1b68266f267878b39739373ea9985b9a78e5d64497dd875c8de100b22695ed",
+  "runs": {
+    "baseline": {
+      "catalog_version": "3.2.0",
+      "rules_sha256": "66425e235f16df70f4161b232cea4345c8f5d33a199d5536209a748e05339506",
+      "semgrep_report_sha256": "eca1f2f05f55e89e62f8488378a4ba108a45abb0485c3ee1a3eb835d399ac705",
+      "seconds": 25.6,
+      "scanned_files": 2766,
+      "categories": {
+        "pathtraver": {
+          "supported": true,
+          "positive": 133,
+          "negative": 135,
+          "tp": 28,
+          "fn": 105,
+          "fp": 18,
+          "tn": 117
+        },
+        "hash": {
+          "supported": true,
+          "positive": 129,
+          "negative": 107,
+          "tp": 28,
+          "fn": 101,
+          "fp": 0,
+          "tn": 107
+        },
+        "trustbound": {
+          "supported": false,
+          "positive": 83,
+          "negative": 43,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0
+        },
+        "crypto": {
+          "supported": true,
+          "positive": 130,
+          "negative": 116,
+          "tp": 41,
+          "fn": 89,
+          "fp": 0,
+          "tn": 116
+        },
+        "cmdi": {
+          "supported": true,
+          "positive": 126,
+          "negative": 125,
+          "tp": 23,
+          "fn": 103,
+          "fp": 16,
+          "tn": 109
+        },
+        "sqli": {
+          "supported": true,
+          "positive": 272,
+          "negative": 232,
+          "tp": 58,
+          "fn": 214,
+          "fp": 39,
+          "tn": 193
+        },
+        "weakrand": {
+          "supported": true,
+          "positive": 218,
+          "negative": 275,
+          "tp": 193,
+          "fn": 25,
+          "fp": 0,
+          "tn": 275
+        },
+        "ldapi": {
+          "supported": false,
+          "positive": 27,
+          "negative": 32,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0
+        },
+        "xss": {
+          "supported": true,
+          "positive": 246,
+          "negative": 209,
+          "tp": 53,
+          "fn": 193,
+          "fp": 21,
+          "tn": 188
+        },
+        "securecookie": {
+          "supported": true,
+          "positive": 36,
+          "negative": 31,
+          "tp": 36,
+          "fn": 0,
+          "fp": 0,
+          "tn": 31
+        },
+        "xpathi": {
+          "supported": false,
+          "positive": 15,
+          "negative": 20,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0
+        }
+      }
+    },
+    "candidate": {
+      "catalog_version": "3.3.0",
+      "rules_sha256": "d1a5602f1274a00291b50190e1d31dec20e2c794a3f18cdede6a1d974eb1611b",
+      "semgrep_report_sha256": "800f02b631b8d42071ab9916b18a706f2c154d7e6a4a1b67448315032e1e128a",
+      "seconds": 34.364,
+      "scanned_files": 2766,
+      "categories": {
+        "pathtraver": {
+          "supported": true,
+          "positive": 133,
+          "negative": 135,
+          "tp": 44,
+          "fn": 89,
+          "fp": 34,
+          "tn": 101
+        },
+        "hash": {
+          "supported": true,
+          "positive": 129,
+          "negative": 107,
+          "tp": 28,
+          "fn": 101,
+          "fp": 0,
+          "tn": 107
+        },
+        "trustbound": {
+          "supported": false,
+          "positive": 83,
+          "negative": 43,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0
+        },
+        "crypto": {
+          "supported": true,
+          "positive": 130,
+          "negative": 116,
+          "tp": 41,
+          "fn": 89,
+          "fp": 0,
+          "tn": 116
+        },
+        "cmdi": {
+          "supported": true,
+          "positive": 126,
+          "negative": 125,
+          "tp": 33,
+          "fn": 93,
+          "fp": 25,
+          "tn": 100
+        },
+        "sqli": {
+          "supported": true,
+          "positive": 272,
+          "negative": 232,
+          "tp": 89,
+          "fn": 183,
+          "fp": 66,
+          "tn": 166
+        },
+        "weakrand": {
+          "supported": true,
+          "positive": 218,
+          "negative": 275,
+          "tp": 193,
+          "fn": 25,
+          "fp": 0,
+          "tn": 275
+        },
+        "ldapi": {
+          "supported": false,
+          "positive": 27,
+          "negative": 32,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0
+        },
+        "xss": {
+          "supported": true,
+          "positive": 246,
+          "negative": 209,
+          "tp": 67,
+          "fn": 179,
+          "fp": 28,
+          "tn": 181
+        },
+        "securecookie": {
+          "supported": true,
+          "positive": 36,
+          "negative": 31,
+          "tp": 36,
+          "fn": 0,
+          "fp": 0,
+          "tn": 31
+        },
+        "xpathi": {
+          "supported": false,
+          "positive": 15,
+          "negative": 20,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0
+        }
+      }
+    }
+  },
+  "changes": {
+    "cmdi": {
+      "new_tp": [
+        "BenchmarkTest00017",
+        "BenchmarkTest00295",
+        "BenchmarkTest00302",
+        "BenchmarkTest00303",
+        "BenchmarkTest00979",
+        "BenchmarkTest00981",
+        "BenchmarkTest01194",
+        "BenchmarkTest01852",
+        "BenchmarkTest01864",
+        "BenchmarkTest02059"
+      ],
+      "lost_tp": [],
+      "new_fp": [
+        "BenchmarkTest00090",
+        "BenchmarkTest00308",
+        "BenchmarkTest00310",
+        "BenchmarkTest00978",
+        "BenchmarkTest01189",
+        "BenchmarkTest01193",
+        "BenchmarkTest01865",
+        "BenchmarkTest02067",
+        "BenchmarkTest02069"
+      ],
+      "removed_fp": []
+    },
+    "crypto": {
+      "new_tp": [],
+      "lost_tp": [],
+      "new_fp": [],
+      "removed_fp": []
+    },
+    "hash": {
+      "new_tp": [],
+      "lost_tp": [],
+      "new_fp": [],
+      "removed_fp": []
+    },
+    "pathtraver": {
+      "new_tp": [
+        "BenchmarkTest00001",
+        "BenchmarkTest00060",
+        "BenchmarkTest00065",
+        "BenchmarkTest00262",
+        "BenchmarkTest00264",
+        "BenchmarkTest00949",
+        "BenchmarkTest00952",
+        "BenchmarkTest01155",
+        "BenchmarkTest01156",
+        "BenchmarkTest01157",
+        "BenchmarkTest01833",
+        "BenchmarkTest01835",
+        "BenchmarkTest01836",
+        "BenchmarkTest01839",
+        "BenchmarkTest01840",
+        "BenchmarkTest02027"
+      ],
+      "lost_tp": [],
+      "new_fp": [
+        "BenchmarkTest00063",
+        "BenchmarkTest00263",
+        "BenchmarkTest00951",
+        "BenchmarkTest00957",
+        "BenchmarkTest00958",
+        "BenchmarkTest01160",
+        "BenchmarkTest01834",
+        "BenchmarkTest01837",
+        "BenchmarkTest01838",
+        "BenchmarkTest02026",
+        "BenchmarkTest02028",
+        "BenchmarkTest02029",
+        "BenchmarkTest02030",
+        "BenchmarkTest02031",
+        "BenchmarkTest02033",
+        "BenchmarkTest02035"
+      ],
+      "removed_fp": []
+    },
+    "securecookie": {
+      "new_tp": [],
+      "lost_tp": [],
+      "new_fp": [],
+      "removed_fp": []
+    },
+    "sqli": {
+      "new_tp": [
+        "BenchmarkTest00018",
+        "BenchmarkTest00108",
+        "BenchmarkTest00109",
+        "BenchmarkTest00112",
+        "BenchmarkTest00328",
+        "BenchmarkTest00335",
+        "BenchmarkTest00996",
+        "BenchmarkTest00997",
+        "BenchmarkTest00998",
+        "BenchmarkTest01000",
+        "BenchmarkTest01002",
+        "BenchmarkTest01003",
+        "BenchmarkTest01004",
+        "BenchmarkTest01011",
+        "BenchmarkTest01208",
+        "BenchmarkTest01209",
+        "BenchmarkTest01210",
+        "BenchmarkTest01211",
+        "BenchmarkTest01221",
+        "BenchmarkTest01222",
+        "BenchmarkTest01887",
+        "BenchmarkTest01888",
+        "BenchmarkTest01889",
+        "BenchmarkTest01890",
+        "BenchmarkTest01891",
+        "BenchmarkTest02087",
+        "BenchmarkTest02088",
+        "BenchmarkTest02092",
+        "BenchmarkTest02094",
+        "BenchmarkTest02096",
+        "BenchmarkTest02099"
+      ],
+      "lost_tp": [],
+      "new_fp": [
+        "BenchmarkTest00105",
+        "BenchmarkTest00114",
+        "BenchmarkTest00329",
+        "BenchmarkTest00333",
+        "BenchmarkTest00343",
+        "BenchmarkTest00344",
+        "BenchmarkTest00999",
+        "BenchmarkTest01001",
+        "BenchmarkTest01012",
+        "BenchmarkTest01212",
+        "BenchmarkTest01213",
+        "BenchmarkTest01216",
+        "BenchmarkTest01217",
+        "BenchmarkTest01218",
+        "BenchmarkTest01219",
+        "BenchmarkTest01220",
+        "BenchmarkTest01877",
+        "BenchmarkTest01878",
+        "BenchmarkTest01879",
+        "BenchmarkTest01880",
+        "BenchmarkTest01885",
+        "BenchmarkTest01886",
+        "BenchmarkTest02089",
+        "BenchmarkTest02093",
+        "BenchmarkTest02095",
+        "BenchmarkTest02097",
+        "BenchmarkTest02098"
+      ],
+      "removed_fp": []
+    },
+    "weakrand": {
+      "new_tp": [],
+      "lost_tp": [],
+      "new_fp": [],
+      "removed_fp": []
+    },
+    "xss": {
+      "new_tp": [
+        "BenchmarkTest00276",
+        "BenchmarkTest00280",
+        "BenchmarkTest00284",
+        "BenchmarkTest00290",
+        "BenchmarkTest00291",
+        "BenchmarkTest01173",
+        "BenchmarkTest01174",
+        "BenchmarkTest01178",
+        "BenchmarkTest01179",
+        "BenchmarkTest01181",
+        "BenchmarkTest02046",
+        "BenchmarkTest02047",
+        "BenchmarkTest02055",
+        "BenchmarkTest02056"
+      ],
+      "lost_tp": [],
+      "new_fp": [
+        "BenchmarkTest00278",
+        "BenchmarkTest00283",
+        "BenchmarkTest00285",
+        "BenchmarkTest00286",
+        "BenchmarkTest00289",
+        "BenchmarkTest01180",
+        "BenchmarkTest01188"
+      ],
+      "removed_fp": []
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "generated_at": "2026-11-17T12:25:06.277953+00:00",
+  "upstream_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "cases": 35,
+  "rules": {
+    "rules.community.java.java-jwt.security.java-jwt-none-alg": {
+      "tp": 3,
+      "fn": 0,
+      "fp": 1,
+      "tn": 6
+    },
+    "rules.community.java.lang.security.audit.crypto.ssl.insecure-hostname-verifier": {
+      "tp": 1,
+      "fn": 0,
+      "fp": 1,
+      "tn": 1
+    },
+    "rules.community.java.lang.security.audit.crypto.ssl.insecure-trust-manager": {
+      "tp": 1,
+      "fn": 0,
+      "fp": 1,
+      "tn": 0
+    },
+    "rules.community.java.jjwt.security.jjwt-none-alg": {
+      "tp": 1,
+      "fn": 0,
+      "fp": 1,
+      "tn": 0
+    },
+    "rules.community.java.lang.security.audit.crypto.des-is-deprecated": {
+      "tp": 3,
+      "fn": 0,
+      "fp": 0,
+      "tn": 7
+    },
+    "rules.community.java.lang.security.audit.crypto.use-of-rc4": {
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 7
+    }
+  },
+  "approved": [
+    "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+    "rules.community.java.lang.security.audit.crypto.use-of-rc4"
+  ],
+  "fixture_sha256": {
+    "DefaultHost.java": "403f7bf17a0b8fe0f5d7f8ec2e8f59a53f5ba6bbfa8f8f3eba12fd4224f48f41",
+    "DelegatedTrustManager.java": "ff7a212f9132a89da127830eb814581860d2bb695573b9c885eb47cc6a94b26c",
+    "DesSafe0.java": "232d4c09a12088fc799550a330b928604e53d7241b3b04c8a771a5a6890117a5",
+    "DesSafe1.java": "17335ad513e189010c2582af704ce2eb0feb93c8093c637cf9b89cc5776035ed",
+    "DesSafe2.java": "79788811ad5883de2d3d8a39ced98db0d29784e068713be44ed31e73c094e9d9",
+    "DesSafe3.java": "e112c3298072d32d9ec65256d8139594a2783863e982f567fb93acc8c9e83e09",
+    "DesSafe4.java": "fcbcb4fb93a118ab6ceb651338502c5583c36b23b099c5e154127117f290ce11",
+    "DesSafeVariable.java": "61bb901d6d1ad6fe569100634174ee29541259f3987ccba5ed000ceff2a543eb",
+    "DesTextOnly.java": "d00c6daf37bfe7eb6a070b33090799d3ecdb1dac5dd756496969b6729a556d05",
+    "DesUnsafe0.java": "22630244d3e202b488d3bdd56e0c90e22f462f7653d84013f3eeddda6b96e595",
+    "DesUnsafe1.java": "dd854decabf643ee0e4a252e4d712bd4e04e28372fdb15cc23e5782b919a89a6",
+    "DesUnsafe2.java": "e6124c20b3b1e6042752ea7380a5da01ec5cbbb6ee786923608881ade6d3712d",
+    "EmptyTrustManager.java": "6e47979c0a1476d51b5187ec3f302c72c7d43c7587f2abe5d066ecae6863a1f3",
+    "JjwtHelper.java": "f5f54c9e9df08a1e9ba69a4d86067452d792f698b5ea17b4256f145a2664a6e9",
+    "JjwtUnsigned.java": "5e428623869415f1ec265dd709f18e195981935a54e82faff47ea86dc2ad1ba5",
+    "JwtDecode.java": "2eee64d2f427fdb4d44586ff4249707c133473f3b5653da6f6312434a447fd17",
+    "Rc4Safe0.java": "6b7c32d029e219843f49addb50de61bf2b39f788bb3e257cfc42f5f67b0b5497",
+    "Rc4Safe1.java": "3a90efc412bd041b0baf8e042f292f7cfd876163c963166bf2337bd6ce09d2a1",
+    "Rc4Safe2.java": "7e8f61c7b53653bc814750addf86631418b8143ef11f8f1c7d80af8d26c305d7",
+    "Rc4Safe3.java": "6ed0c8dec1663398e3186b91370b5fcfb33004cafc1c1d2f6e3793654433e809",
+    "Rc4Safe4.java": "60169c06c31b63ee4ff7b4bf81a35064a5dfc22e32ea79689ac1b489781d706e",
+    "Rc4SafeVariable.java": "bd7af13d3248da80058a078188d8c33e5a3da9a8922bf95289d7fd3f94760d40",
+    "Rc4TextOnly.java": "8ca412115b39a204f086aa4e3624c7ab232eb1e9889af2c1e22e316f19d6ad41",
+    "Rc4Unsafe0.java": "3d2451c93c6762aa90aeee1c8db3ebf08a4566483e6d2619c4988f40e04f7f7a",
+    "SignedAfterOverwrite.java": "11afb4e51cda25999deac5b310a7d49017a63531f3f2c068df303e446700301e",
+    "SignedHmac.java": "589f85db3797be646e2507e8f1f130e4926acacbb60ff4b33d0276d81ccf6013",
+    "SignedRsa.java": "7e188087dcb5ad736a567af8057c1fb8784de96e35dd8d83e4ce06c50c412a31",
+    "SignedVariable.java": "0b2c92eacf45ae0880b65e9c910f506cb480f17cc8c5f0c2c6a4f5ad124ce905",
+    "TrustAnyHost.java": "2c1dd966890da55ece4a07f41caaeebc1a930911cff28fa34f41dff121bf9a27",
+    "UnrelatedNone.java": "765e7ba37a136a452e019ddbdfde23e2bd000e6c79be9e7fa5ef864aaeba4356",
+    "UnsignedDirect.java": "6f0f39f8b716db5b4522fcc241fae121027ac3df7d09c7068b127c89dc9f6d1e",
+    "UnsignedField.java": "7b8209f3b29b70a788134deb44af243ba796e0640bd8f7cc278e2eb1c34cc40a",
+    "UnsignedVariable.java": "b04fd63af3ede2b7d568b0ba560a072e3f26c06058c115ab72cb7bd06e9e1b93",
+    "UnusedNone.java": "fdfeda8652dec3f82c6a0cbd63390d4c6547d4acdd1f1463da923b95c0e3459d",
+    "UnusedNoopImport.java": "06e404aa158959f73f84a98f464af3f0331530515b31171a4b6d756750088bfe",
+    "expected.json": "3b5c5226e2eee185bd328a2bb813bc522dd0248cffe5460d4e4e41bd537b2e33"
+  },
+  "report_sha256": "fc1f5a3cb60fd9b9f75912b8d1919044a23dd6d5e6b6603df1fa5c6a231320f9",
+  "limitation": "Finite synthetic cases; not a claim of zero production false positives. DES/RC4 are forbidden API policies, not confirmed exploits.",
+  "live_gate": {
+    "run_id": "792a8c24777943e2b7c33ebaeb31de05",
+    "status": "passed",
+    "blocking_findings": 4,
+    "exceptions_test": "passed_and_not_saved",
+    "native_evidence_unchanged": true
+  },
+  "live_safe_gate": {
+    "status": "passed",
+    "unapproved_errors_retained": 2,
+    "run_id": "db263a7c8edb467fa3aae7f0b43df5c1"
+  },
+  "unit_tests": 139
+}

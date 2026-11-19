@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "image": "afm-kz-securecode-opengrep:2.0.0",
+  "release": "https://github.com/opengrep/opengrep/releases/tag/v2.0.0",
+  "assets": {
+    "arm64": {"name": "opengrep_linux_aarch64", "sha256": "6257b65423a744b704af2ff9beeb8f222c2f6925236af386b56b031d4c06d6d8"},
+    "amd64": {"name": "opengrep_linux_x86", "sha256": "37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0"}
+  }
+}

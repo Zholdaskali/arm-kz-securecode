@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "file": "UnsignedDirect.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": true,
+      "reason": "Unsigned JWT signing"
+    },
+    {
+      "file": "UnsignedVariable.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": true,
+      "reason": "Unsigned JWT via local variable"
+    },
+    {
+      "file": "UnsignedField.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": true,
+      "reason": "Unsigned JWT via instance field"
+    },
+    {
+      "file": "SignedHmac.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": false,
+      "reason": "Signed HMAC token; key supplied externally"
+    },
+    {
+      "file": "SignedRsa.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": false,
+      "reason": "Signed RSA token"
+    },
+    {
+      "file": "JwtDecode.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": false,
+      "reason": "Decode alone does not demonstrate unsigned JWT signing"
+    },
+    {
+      "file": "UnrelatedNone.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": false,
+      "reason": "Unrelated API with same simple name"
+    },
+    {
+      "file": "SignedVariable.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": false,
+      "reason": "Signed token via local variable"
+    },
+    {
+      "file": "SignedAfterOverwrite.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": false,
+      "reason": "Unsafe value overwritten before signing"
+    },
+    {
+      "file": "UnusedNone.java",
+      "rule": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+      "unsafe": false,
+      "reason": "Unused none value; actual signing uses HMAC"
+    },
+    {
+      "file": "TrustAnyHost.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.ssl.insecure-hostname-verifier",
+      "unsafe": true,
+      "reason": "All hostnames accepted"
+    },
+    {
+      "file": "DefaultHost.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.ssl.insecure-hostname-verifier",
+      "unsafe": false,
+      "reason": "JDK default verifier"
+    },
+    {
+      "file": "UnusedNoopImport.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.ssl.insecure-hostname-verifier",
+      "unsafe": false,
+      "reason": "Unused import does not disable runtime hostname verification"
+    },
+    {
+      "file": "EmptyTrustManager.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.ssl.insecure-trust-manager",
+      "unsafe": true,
+      "reason": "Empty trust checks"
+    },
+    {
+      "file": "DelegatedTrustManager.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.ssl.insecure-trust-manager",
+      "unsafe": false,
+      "reason": "Trust validation delegates correctly; null issuer list alone is not a trust-all proof"
+    },
+    {
+      "file": "JjwtUnsigned.java",
+      "rule": "rules.community.java.jjwt.security.jjwt-none-alg",
+      "unsafe": true,
+      "reason": "JWT builder without signing"
+    },
+    {
+      "file": "JjwtHelper.java",
+      "rule": "rules.community.java.jjwt.security.jjwt-none-alg",
+      "unsafe": false,
+      "reason": "Helper returns builder; signing happens in caller (syntax-only fixture)"
+    },
+    {
+      "file": "DesUnsafe0.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": true,
+      "reason": "Forbidden legacy cipher instantiated"
+    },
+    {
+      "file": "DesUnsafe1.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": true,
+      "reason": "Forbidden legacy cipher instantiated"
+    },
+    {
+      "file": "DesUnsafe2.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": true,
+      "reason": "Forbidden legacy cipher instantiated"
+    },
+    {
+      "file": "DesSafe0.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "DesSafe1.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "DesSafe2.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "DesSafe3.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "DesSafe4.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "DesTextOnly.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": false,
+      "reason": "Algorithm name in text alone is not cipher instantiation"
+    },
+    {
+      "file": "DesSafeVariable.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "unsafe": false,
+      "reason": "Safe constant through variable"
+    },
+    {
+      "file": "Rc4Unsafe0.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.use-of-rc4",
+      "unsafe": true,
+      "reason": "Forbidden legacy cipher instantiated"
+    },
+    {
+      "file": "Rc4Safe0.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.use-of-rc4",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "Rc4Safe1.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.use-of-rc4",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "Rc4Safe2.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.use-of-rc4",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "Rc4Safe3.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.use-of-rc4",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "Rc4Safe4.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.use-of-rc4",
+      "unsafe": false,
+      "reason": "Different algorithm; not a blanket security approval"
+    },
+    {
+      "file": "Rc4TextOnly.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.use-of-rc4",
+      "unsafe": false,
+      "reason": "Algorithm name in text alone is not cipher instantiation"
+    },
+    {
+      "file": "Rc4SafeVariable.java",
+      "rule": "rules.community.java.lang.security.audit.crypto.use-of-rc4",
+      "unsafe": false,
+      "reason": "Safe constant through variable"
+    }
+  ]
+}

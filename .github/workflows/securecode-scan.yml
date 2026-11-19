@@ -1,0 +1,139 @@
+name: SecureCode reusable scan
+
+on:
+  workflow_call:
+    inputs:
+      source-path:
+        description: Supported source directory relative to the caller repository
+        type: string
+        default: '.'
+      language-profile:
+        description: auto, java, python, javascript or typescript
+        type: string
+        default: auto
+      scan-profile:
+        description: fast (OpenGrep/Gitleaks) or full (all scanners)
+        type: string
+        default: full
+      gate-mode:
+        description: report, high, strict, or reviewed (Java/full); technical failures always fail
+        type: string
+        default: report
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: SecureCode scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout target project
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: target
+          persist-credentials: false
+      # Read the documented new job identity without relying on actionlint's
+      # older static property list. Missing identity fails closed on GHES.
+      - name: Resolve trusted workflow identity
+        id: workflow-source
+        env:
+          WORKFLOW_CONTEXT: ${{ toJSON(job) }}
+        shell: bash
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, re
+          context = json.loads(os.environ['WORKFLOW_CONTEXT'])
+          repository = context.get('workflow_repository', '')
+          revision = context.get('workflow_sha', '')
+          if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository):
+              raise ValueError('trusted reusable workflow repository unavailable')
+          if not re.fullmatch(r'[0-9a-f]{40}', revision):
+              raise ValueError('trusted reusable workflow SHA unavailable')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('repository=' + repository + '\nsha=' + revision + '\n')
+          PYCODE
+      - name: Checkout scanner at the exact workflow commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ steps.workflow-source.outputs.repository }}
+          ref: ${{ steps.workflow-source.outputs.sha }}
+          path: securecode
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Resolve target path
+        env:
+          SOURCE_PATH: ${{ inputs.source-path }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          root = (Path(os.environ['GITHUB_WORKSPACE']) / 'target').resolve()
+          path = (root / os.environ['SOURCE_PATH']).resolve(strict=True)
+          path.relative_to(root)
+          if not path.is_dir() or any(c in str(path) for c in '\r\n'):
+              raise ValueError('source-path must be a directory inside the target checkout')
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write('SOURCE_DIR=' + str(path) + '\n')
+          PY
+      - name: Prepare Trivy vulnerability database
+        if: inputs.scan-profile == 'full'
+        working-directory: securecode
+        run: LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --rm -T trivy image --download-db-only --cache-dir /cache
+      - name: Install pinned OpenGrep and Community rules
+        working-directory: securecode
+        run: |
+          python3 scripts/setup_opengrep.py
+          python3 scripts/setup_community_rules.py
+      - name: Run scanners
+        id: scan
+        continue-on-error: true
+        working-directory: securecode
+        env:
+          SCAN_PROFILE: ${{ inputs.scan-profile }}
+          LANGUAGE_PROFILE: ${{ inputs.language-profile }}
+        run: bash scripts/scan.sh
+      - name: Evaluate findings policy
+        id: gate
+        continue-on-error: true
+        working-directory: securecode
+        env:
+          GATE_MODE: ${{ inputs.gate-mode }}
+        run: python3 scripts/ci_gate.py --mode "$GATE_MODE"
+      - name: Publish safe counts in job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f securecode/reports/gate.md ]; then
+            cat securecode/reports/gate.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Allocate unique artifact name
+        id: artifact-id
+        if: always()
+        shell: bash
+        run: python3 -c 'import os,uuid; open(os.environ["GITHUB_OUTPUT"], "a").write("id=" + uuid.uuid4().hex + "\n")'
+      - name: Retain review artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: securecode-review-${{ inputs.scan-profile }}-${{ steps.artifact-id.outputs.id }}
+          path: |
+            securecode/reports/review.md
+            securecode/reports/run.json
+            securecode/reports/gate.md
+            securecode/reports/controls-kz.md
+            securecode/reports/controls-kz.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Enforce scan and gate results
+        if: always()
+        env:
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+          GATE_OUTCOME: ${{ steps.gate.outcome }}
+        shell: bash
+        run: |
+          test "$SCAN_OUTCOME" = success && test "$GATE_OUTCOME" = success

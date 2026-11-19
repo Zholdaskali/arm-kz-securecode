@@ -1,0 +1,77 @@
+{
+  "rule_id": "rules.community.java.java-jwt.security.java-jwt-none-alg",
+  "cases": [
+    {
+      "file": "UnsignedDirect.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsignedVariable.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsignedField.java",
+      "unsafe": true
+    },
+    {
+      "file": "SignedHmac.java",
+      "unsafe": false
+    },
+    {
+      "file": "SignedRsa.java",
+      "unsafe": false
+    },
+    {
+      "file": "JwtDecode.java",
+      "unsafe": false
+    },
+    {
+      "file": "UnrelatedNone.java",
+      "unsafe": false
+    },
+    {
+      "file": "SignedVariable.java",
+      "unsafe": false
+    },
+    {
+      "file": "SignedAfterOverwrite.java",
+      "unsafe": false
+    },
+    {
+      "file": "UnusedNone.java",
+      "unsafe": false
+    },
+    {
+      "file": "ConditionalOverwrite.java",
+      "unsafe": true
+    },
+    {
+      "file": "BackToNone.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeHmacArgument.java",
+      "unsafe": true
+    },
+    {
+      "file": "WrongVariableOverwrite.java",
+      "unsafe": true
+    },
+    {
+      "file": "FieldNotLocal.java",
+      "unsafe": true
+    },
+    {
+      "file": "NestedUnsafe.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnconditionalDirect.java",
+      "unsafe": false
+    },
+    {
+      "file": "AlreadyHmac.java",
+      "unsafe": false
+    }
+  ]
+}

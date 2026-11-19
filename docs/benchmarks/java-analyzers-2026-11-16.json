@@ -1,0 +1,250 @@
+{
+  "scope": "14 method-level local SQL cases; compile only; no general readiness verdict",
+  "generated_at": "2026-11-16T04:50:31.953260+00:00",
+  "jdk_image": "eclipse-temurin:21-jdk@sha256:0a3f329821dcadf54b2a3033a15e2e9f007069a9db43d7f51897e6b80e726b07",
+  "dependencies": {
+    "findsecbugs-cli-1.14.0.zip": "ff546e16e596ade5b6534a6da87881e569429bf46dfd8faed63ca63cdd69b4f8",
+    "javax.servlet-api-4.0.1.jar": "83a03dd877d3674576f0da7b90755c8524af099ccf0607fc61aa971535ad7c60",
+    "jakarta.servlet-api-6.0.0.jar": "c034eb1afb158987dbb53a5fea0cadf611c8dae8daadd59c44d9d5ab70129cef"
+  },
+  "spotbugs_version": "4.9.3",
+  "findsecbugs_version": "1.14.0",
+  "compilation_seconds": 0.551,
+  "rules_sha256": "66425e235f16df70f4161b232cea4345c8f5d33a199d5536209a748e05339506",
+  "fixture_sha256": {
+    "expected.json": "f60e49c8dc8992a13c1bd90a1d15979cdc2bce9de86b2b85fffadb42acaa37ac",
+    "src/com/securecode/evaluation/JakartaHttpCases.java": "4d802da290d02ae495d8cb5bbb5514feb39c677361690ec0339063d5dbb23a1f",
+    "src/com/securecode/evaluation/JavaxHttpCases.java": "675d37ffd61222c1f18b654c4a2280e4c156fd7338fc60ae54b3d47b656b4807"
+  },
+  "results": {
+    "spotbugs": {
+      "tp": [
+        "com.securecode.evaluation.JakartaHttpCases.badBranch",
+        "com.securecode.evaluation.JakartaHttpCases.badCookie",
+        "com.securecode.evaluation.JakartaHttpCases.badHeader",
+        "com.securecode.evaluation.JavaxHttpCases.badBranch",
+        "com.securecode.evaluation.JavaxHttpCases.badCookie",
+        "com.securecode.evaluation.JavaxHttpCases.badHeader"
+      ],
+      "fn": [],
+      "fp": [
+        "com.securecode.evaluation.JakartaHttpCases.safeBranch",
+        "com.securecode.evaluation.JakartaHttpCases.safeServerCookie",
+        "com.securecode.evaluation.JavaxHttpCases.safeBranch",
+        "com.securecode.evaluation.JavaxHttpCases.safeServerCookie"
+      ],
+      "tn": [
+        "com.securecode.evaluation.JakartaHttpCases.safeCookieParameter",
+        "com.securecode.evaluation.JakartaHttpCases.safeHeaderParameter",
+        "com.securecode.evaluation.JavaxHttpCases.safeCookieParameter",
+        "com.securecode.evaluation.JavaxHttpCases.safeHeaderParameter"
+      ],
+      "warnings": [
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.badBranch",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.badCookie",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.safeBranch",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.safeServerCookie",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.badHeader",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.badBranch",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.badCookie",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.safeBranch",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.safeServerCookie",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.badHeader",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        }
+      ],
+      "seconds": 1.452,
+      "report_sha256": "cc41d592d59d6108fe43293c56bcf430a05a0ffe9f4f62ea6ef16d09484f0da1"
+    },
+    "findsecbugs": {
+      "tp": [
+        "com.securecode.evaluation.JakartaHttpCases.badBranch",
+        "com.securecode.evaluation.JakartaHttpCases.badCookie",
+        "com.securecode.evaluation.JakartaHttpCases.badHeader",
+        "com.securecode.evaluation.JavaxHttpCases.badBranch",
+        "com.securecode.evaluation.JavaxHttpCases.badCookie",
+        "com.securecode.evaluation.JavaxHttpCases.badHeader"
+      ],
+      "fn": [],
+      "fp": [
+        "com.securecode.evaluation.JakartaHttpCases.safeBranch",
+        "com.securecode.evaluation.JakartaHttpCases.safeServerCookie",
+        "com.securecode.evaluation.JavaxHttpCases.safeBranch",
+        "com.securecode.evaluation.JavaxHttpCases.safeServerCookie"
+      ],
+      "tn": [
+        "com.securecode.evaluation.JakartaHttpCases.safeCookieParameter",
+        "com.securecode.evaluation.JakartaHttpCases.safeHeaderParameter",
+        "com.securecode.evaluation.JavaxHttpCases.safeCookieParameter",
+        "com.securecode.evaluation.JavaxHttpCases.safeHeaderParameter"
+      ],
+      "warnings": [
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.badBranch",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.badCookie",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.badHeader",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.safeBranch",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.safeServerCookie",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.badBranch",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.badCookie",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.safeBranch",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.safeServerCookie",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JakartaHttpCases.badHeader",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.badBranch",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.badCookie",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.badHeader",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.safeBranch",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.safeServerCookie",
+          "type": "SQL_INJECTION_JDBC"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.badBranch",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.badCookie",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.safeBranch",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.safeServerCookie",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        },
+        {
+          "method": "com.securecode.evaluation.JavaxHttpCases.badHeader",
+          "type": "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"
+        }
+      ],
+      "seconds": 1.438,
+      "report_sha256": "f78deeb67529f37e65fbd57f5700dc1195c38f1fc67c533bf41cb9d54087fec2"
+    },
+    "semgrep_current": {
+      "tp": [
+        "com.securecode.evaluation.JakartaHttpCases.badBranch",
+        "com.securecode.evaluation.JavaxHttpCases.badBranch"
+      ],
+      "fn": [
+        "com.securecode.evaluation.JakartaHttpCases.badCookie",
+        "com.securecode.evaluation.JakartaHttpCases.badHeader",
+        "com.securecode.evaluation.JavaxHttpCases.badCookie",
+        "com.securecode.evaluation.JavaxHttpCases.badHeader"
+      ],
+      "fp": [
+        "com.securecode.evaluation.JakartaHttpCases.safeBranch",
+        "com.securecode.evaluation.JavaxHttpCases.safeBranch"
+      ],
+      "tn": [
+        "com.securecode.evaluation.JakartaHttpCases.safeCookieParameter",
+        "com.securecode.evaluation.JakartaHttpCases.safeHeaderParameter",
+        "com.securecode.evaluation.JakartaHttpCases.safeServerCookie",
+        "com.securecode.evaluation.JavaxHttpCases.safeCookieParameter",
+        "com.securecode.evaluation.JavaxHttpCases.safeHeaderParameter",
+        "com.securecode.evaluation.JavaxHttpCases.safeServerCookie"
+      ],
+      "seconds": 1.538,
+      "report_sha256": "a29e63b2ffc8f22904438663822678fec2e2c3eeee858149dbf9403c11116ecc"
+    }
+  },
+  "candidate_semgrep_experiment": {
+    "seconds": 1.325,
+    "tp": [
+      "com.securecode.evaluation.JakartaHttpCases.badBranch",
+      "com.securecode.evaluation.JakartaHttpCases.badCookie",
+      "com.securecode.evaluation.JakartaHttpCases.badHeader",
+      "com.securecode.evaluation.JavaxHttpCases.badBranch",
+      "com.securecode.evaluation.JavaxHttpCases.badCookie",
+      "com.securecode.evaluation.JavaxHttpCases.badHeader"
+    ],
+    "fn": [],
+    "fp": [
+      "com.securecode.evaluation.JakartaHttpCases.safeBranch",
+      "com.securecode.evaluation.JavaxHttpCases.safeBranch"
+    ],
+    "tn": [
+      "com.securecode.evaluation.JakartaHttpCases.safeCookieParameter",
+      "com.securecode.evaluation.JakartaHttpCases.safeHeaderParameter",
+      "com.securecode.evaluation.JakartaHttpCases.safeServerCookie",
+      "com.securecode.evaluation.JavaxHttpCases.safeCookieParameter",
+      "com.securecode.evaluation.JavaxHttpCases.safeHeaderParameter",
+      "com.securecode.evaluation.JavaxHttpCases.safeServerCookie"
+    ],
+    "report_sha256": "ebf3b84fb08a4203e97c57c4bdf2c103339b12e70cd835a5f8dceb0a91f60bc8",
+    "rules_sha256": "d1a5602f1274a00291b50190e1d31dec20e2c794a3f18cdede6a1d974eb1611b",
+    "status": "rejected_for_default_configuration"
+  },
+  "candidate_patch_sha256": "862336659966bca009cb0077d993d9790db7be1641050913a3cdc881a3d513bf",
+  "timing_conditions": "Single local verification run; not a comparative performance benchmark"
+}

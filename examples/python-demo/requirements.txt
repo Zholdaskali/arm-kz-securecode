@@ -1,0 +1,1 @@
+# No third-party dependencies. Trivy should report zero dependency CVEs.

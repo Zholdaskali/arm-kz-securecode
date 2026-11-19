@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-19",
+  "production_engine_changed": true,
+  "scope": "Working checkout and CI templates; existing pinned GitLab snapshot not deployed",
+  "sast_engine": {
+    "name": "opengrep",
+    "version": "2.0.0",
+    "mode": "intrafile",
+    "binary_sha256": {
+      "arm64": "6257b65423a744b704af2ff9beeb8f222c2f6925236af386b56b031d4c06d6d8",
+      "amd64": "37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0"
+    },
+    "jobs": 2,
+    "max_memory_mib": 1024,
+    "timeout_seconds": 5,
+    "interfile": false
+  },
+  "image_id": "sha256:da7ffa79a47160afed437e4e88f1d5919c48efc39474b481d9db08eaff8d4392",
+  "unit_tests": 163,
+  "unit_status": "passed",
+  "lifecycle": {
+    "demo-full": {
+      "exit_code": 0,
+      "status": "complete",
+      "sast_status": "complete",
+      "error_types": null,
+      "gate_exit_code": 0,
+      "seconds": 3.524771
+    },
+    "partial-switch": {
+      "exit_code": 1,
+      "status": "failed",
+      "sast_status": "technical_error",
+      "error_types": {
+        "PartialParsing": 1
+      },
+      "gate_exit_code": 2,
+      "seconds": 1.594879
+    }
+  },
+  "regression_status": "known_limitations",
+  "known_sql_misses": 4,
+  "approved_java_gate": "passed",
+  "dojo_import": "offline native import plan verified; no API publication",
+  "limitations": [
+    "Four known SQL false negatives remain counted",
+    "Modern typed Java switch may be partially parsed; fails gate",
+    "Interfile disabled; benchmark resource failures retained"
+  ],
+  "private_evidence_dir": "reports/opengrep-migration",
+  "evidence_sha256": {
+    "reports/opengrep-migration/unit-final.log": "219b482a98405c10a0a17afc0324f67eab7a1f1a523018c4f7cbe632089433f3",
+    "reports/opengrep-migration/lifecycle.json": "5f258f70f6070a89893d0462cf3f991a38d19198d8571d8293e3d30703a1ec66",
+    "reports/community-regressions/acceptance.json": "24880f879c6475bddf10a969a46c2cbfd58dc9302253c4db021d217c3f491fed",
+    "reports/java-gate-evaluation/acceptance.json": "e3515ab5f28107b983cf56d5fe36f7d0f3e3e67bce6514bd206086ed305799e6"
+  }
+}

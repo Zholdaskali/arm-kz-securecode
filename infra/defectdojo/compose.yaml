@@ -1,0 +1,67 @@
+name: securecode-dojo
+x-app: &app
+  image: defectdojo/defectdojo-django:3.5.102@sha256:19d2510e0b9698f7214462630c795fb5efe2f4258a1606e928ecb5531dd2047b
+  env_file: [.state/dojo.env]
+  restart: 'no'
+  security_opt: [no-new-privileges:true]
+services:
+  postgres:
+    image: postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873
+    env_file: [.state/postgres.env]
+    volumes: [database:/var/lib/postgresql/data]
+    mem_limit: 512m
+    restart: 'no'
+  valkey:
+    image: valkey/valkey:9.1.2-alpine@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11
+    command: [valkey-server, --maxmemory, 192mb, --maxmemory-policy, noeviction, --appendonly, 'yes']
+    volumes: [queue:/data]
+    mem_limit: 256m
+    restart: 'no'
+  initializer:
+    <<: *app
+    env_file: [.state/dojo.env, .state/admin.env]
+    depends_on: [postgres]
+    entrypoint: [/wait-for-it.sh, 'postgres:5432', --, /entrypoint-initializer.sh]
+    mem_limit: 1500m
+  uwsgi:
+    <<: *app
+    depends_on:
+      initializer: {condition: service_completed_successfully}
+      valkey: {condition: service_started}
+    entrypoint: [/wait-for-it.sh, 'postgres:5432', -t, '30', --, /entrypoint-uwsgi.sh]
+    environment:
+      DD_UWSGI_NUM_OF_PROCESSES: '1'
+      DD_UWSGI_NUM_OF_THREADS: '2'
+      DD_SECURECODE_SIMPLE_UI: '${SECURECODE_SIMPLE_UI:-true}'
+    volumes:
+      - media:/app/media
+      - ./ui:/app/securecode-ui:ro
+      - ./ui/local_settings.py:/app/dojo/settings/local_settings.py:ro
+    mem_limit: 1200m
+  celeryworker:
+    <<: *app
+    depends_on:
+      initializer: {condition: service_completed_successfully}
+      valkey: {condition: service_started}
+    entrypoint: [/wait-for-it.sh, 'postgres:5432', -t, '30', --, /entrypoint-celery-worker.sh]
+    environment:
+      DD_CELERY_WORKER_CONCURRENCY: '1'
+      DD_CELERY_WORKER_AUTOSCALE_MIN: '1'
+      DD_CELERY_WORKER_AUTOSCALE_MAX: '1'
+    volumes: [media:/app/media]
+    mem_limit: 1200m
+  nginx:
+    image: defectdojo/defectdojo-nginx:3.5.102@sha256:bd86ed19ac6dc610b514a32edf085f64a5149242d3756c0fc8807b9580fd1694
+    depends_on: [uwsgi]
+    environment:
+      DD_UWSGI_HOST: uwsgi
+      DD_UWSGI_PORT: '3031'
+      NGINX_METRICS_ENABLED: 'false'
+    ports: ['127.0.0.1:8088:8080']
+    volumes: [media:/usr/share/nginx/html/media]
+    mem_limit: 128m
+    restart: 'no'
+volumes:
+  database:
+  media:
+  queue:

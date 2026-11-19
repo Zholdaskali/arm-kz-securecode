@@ -1,0 +1,113 @@
+{
+  "method": "custom per-file category mapping; not official OWASP scorecard",
+  "upstream_commit": "a452b3aafd232245d0753e54eb243d6651f8ef96",
+  "expected_sha256": "1809f6a690c6cf7dd6685df6ebe2eef8fe3ca93d19a7ca0ce45987ca4f5d78e1",
+  "semgrep_report_sha256": "38a5bcfd175a99c957c3ce8b43bce4665db22dbb3378376761ddd8df50e8b694",
+  "rules_sha256": "66425e235f16df70f4161b232cea4345c8f5d33a199d5536209a748e05339506",
+  "catalog_version": "3.2.0",
+  "seconds": 29.157,
+  "scanned_files": 2766,
+  "expected_cases": 2740,
+  "missing_cases": [],
+  "categories": {
+    "pathtraver": {
+      "supported": true,
+      "positive": 133,
+      "negative": 135,
+      "tp": 28,
+      "fn": 105,
+      "fp": 18,
+      "tn": 117
+    },
+    "hash": {
+      "supported": true,
+      "positive": 129,
+      "negative": 107,
+      "tp": 28,
+      "fn": 101,
+      "fp": 0,
+      "tn": 107
+    },
+    "trustbound": {
+      "supported": false,
+      "positive": 83,
+      "negative": 43,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0
+    },
+    "crypto": {
+      "supported": true,
+      "positive": 130,
+      "negative": 116,
+      "tp": 41,
+      "fn": 89,
+      "fp": 0,
+      "tn": 116
+    },
+    "cmdi": {
+      "supported": true,
+      "positive": 126,
+      "negative": 125,
+      "tp": 23,
+      "fn": 103,
+      "fp": 16,
+      "tn": 109
+    },
+    "sqli": {
+      "supported": true,
+      "positive": 272,
+      "negative": 232,
+      "tp": 58,
+      "fn": 214,
+      "fp": 39,
+      "tn": 193
+    },
+    "weakrand": {
+      "supported": true,
+      "positive": 218,
+      "negative": 275,
+      "tp": 193,
+      "fn": 25,
+      "fp": 0,
+      "tn": 275
+    },
+    "ldapi": {
+      "supported": false,
+      "positive": 27,
+      "negative": 32,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0
+    },
+    "xss": {
+      "supported": true,
+      "positive": 246,
+      "negative": 209,
+      "tp": 53,
+      "fn": 193,
+      "fp": 21,
+      "tn": 188
+    },
+    "securecookie": {
+      "supported": true,
+      "positive": 36,
+      "negative": 31,
+      "tp": 36,
+      "fn": 0,
+      "fp": 0,
+      "tn": 31
+    },
+    "xpathi": {
+      "supported": false,
+      "positive": 15,
+      "negative": 20,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0
+    }
+  }
+}

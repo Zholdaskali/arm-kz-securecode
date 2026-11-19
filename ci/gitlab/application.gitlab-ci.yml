@@ -1,0 +1,29 @@
+# Copy/merge into the APPLICATION's .gitlab-ci.yml, not SecureCode's root.
+# Replace COMMIT_SHA in BOTH places with the same tested full 40-character SHA.
+include:
+  - remote: 'https://raw.githubusercontent.com/Zholdaskali/arm-kz-securecode/COMMIT_SHA/ci/gitlab/securecode.yml'
+
+variables:
+  SECURECODE_REF: 'COMMIT_SHA'
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+
+stages: [test, deploy]
+
+securecode:
+  extends: .securecode
+  # Register a dedicated ephemeral SHELL runner with this tag.
+  tags: [securecode]
+  variables:
+    SECURECODE_SOURCE_PATH: '.'
+    SECURECODE_LANGUAGE_PROFILE: auto
+    SECURECODE_GATE_MODE: report
+
+# Your existing deploy job should use needs: [securecode, ...other checks].
+# This example does not add a deployment or credentials.

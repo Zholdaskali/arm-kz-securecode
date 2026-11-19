@@ -11,12 +11,13 @@ from test_java_rules import ROOT, compare, expectations, run_locked
 
 
 class JavaRuleTests(unittest.TestCase):
-    def test_every_rule_has_both_kinds_of_examples(self):
-        catalog = json.loads((ROOT / 'rules/catalog.json').read_text())
-        positive, negative = expectations(ROOT / 'tests/java-rules', set(catalog['rules']))
-        self.assertEqual(len(catalog['rules']), 20)
-        self.assertEqual(len(positive), 49)
-        self.assertEqual(len(negative), 22)
+    def test_smoke_fixtures_cover_positive_and_negative_samples(self):
+        for language, rule, extensions in [('java', 'use-of-md5', ('.java',)),
+                ('python', 'insecure-hash-algorithm-md5', ('.py',)),
+                ('javascript', 'md5-used-as-password', ('.js',))]:
+            pos, neg = expectations(ROOT / 'tests/community' / language, {rule}, extensions)
+            self.assertEqual(len(pos), 1)
+            self.assertEqual(len(neg), 1)
 
     def test_misses_false_positives_and_unannotated_results_are_distinct(self):
         positive = {('java-example', 'Example.java', 10)}

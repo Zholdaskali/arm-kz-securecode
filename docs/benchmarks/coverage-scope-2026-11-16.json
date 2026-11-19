@@ -1,0 +1,239 @@
+{
+  "date": "2026-11-16",
+  "base_commit": "0a10e173ea2d8c843f80942402050660cd15fe9f",
+  "implementation_sha256": {
+    "scripts/sast_scope.py": "9bf5f6ecfe18016654087aa938ede5ef6cfae16fb0dcb489228e39f1dd2a4905",
+    "scripts/dependency_coverage.py": "1e9f1d2f161c88d74d3bdaaa80214b70af881e851142e21fcee0868e784773bd",
+    "scripts/run_scan.py": "05761673a28a9890662419f01fbdd5aeeea02342ffa71d3039acb0caf16e3529",
+    "scripts/render_report.py": "9d43439a803074f29aaaf57d443fd16494f762958edc9f170d7220f2e4948f73",
+    "scripts/normalize_results.py": "2e74060d3a9ad21a678c366ab60298c66457fcaff09df21cd2d05815daf6a5a9",
+    "scripts/ci_gate.py": "15d9b6e7a5ffc6e587ae1a95ed8f535288c26261fb30b3b2e630c59f593c5f79",
+    "scripts/ci_scan.py": "b73d028ff07838952e390db1c40df231c9e6a32769344de02cd43cac8561bf6b",
+    "scripts/check_application.py": "643bf843e3a6fe6330f05e3093bf9970a33f23cdee5b164c906d72d98e79e010",
+    "scripts/validate_reports.py": "05811b5d6380909bce58a6fe8ec01759b5c8a7aaf74bd368c23f9a78ef62c971"
+  },
+  "notes": [
+    "Source scope is operator configured; no automatic exclusions",
+    "SAST exclusions do not change Trivy/Gitleaks source input",
+    "Native parse errors remain blocking technical failures",
+    "SCA coverage is reported, not made a new mandatory gate",
+    "Runtime observations include contention and scope preparation; no performance ranking"
+  ],
+  "projects": {
+    "fineract": {
+      "status": "complete",
+      "languages": [
+        "java",
+        "python"
+      ],
+      "seconds": 51.034392,
+      "full_source_sha256": "df4c0672e9d00a2bb94d0e37f14d0a0420cedc0db98c0d4757307efeec673944",
+      "full_source_unchanged": true,
+      "secret_finding_identities_unchanged": true,
+      "secret_signals": 20,
+      "sast_scope": {
+        "configured": true,
+        "config_sha256": "91608324fd3363a4d9c77eaaa9ff51650c22617055482ebe079a4eb34b5c9196",
+        "include_paths": [
+          "."
+        ],
+        "exclude_paths": [
+          {
+            "path": "fineract-provider/src/main/resources/static/legacy-docs/jquery-1.7.min.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 jQuery-\u0431\u0430\u043d\u0434\u043b; \u0435\u0433\u043e \u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u0438 \u0442\u0440\u0435\u0431\u0443\u044e\u0442 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e\u0433\u043e \u0443\u0447\u0451\u0442\u0430 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0435\u0439"
+          }
+        ],
+        "files_in_scope": 8700,
+        "language_files": {
+          "java": 7252,
+          "python": 2,
+          "javascript": 0
+        },
+        "excluded_language_files": {
+          "java": 0,
+          "python": 0,
+          "javascript": 1
+        },
+        "excluded_files_total": 1,
+        "excluded_files": [
+          {
+            "path": "fineract-provider/src/main/resources/static/legacy-docs/jquery-1.7.min.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 jQuery-\u0431\u0430\u043d\u0434\u043b; \u0435\u0433\u043e \u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u0438 \u0442\u0440\u0435\u0431\u0443\u044e\u0442 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e\u0433\u043e \u0443\u0447\u0451\u0442\u0430 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0435\u0439"
+          }
+        ],
+        "excluded_files_truncated": false,
+        "excluded_files_sha256": "4b0a7329a15dbdc0892471210e99028618b7cc4b5d95e210cf250f01e5ad82b1"
+      },
+      "sast_signals": 10,
+      "sast_error_types": [],
+      "dependency_coverage": {
+        "schema_version": 1,
+        "status": "no_package_evidence",
+        "completeness": "not_established",
+        "targets_reported": 0,
+        "ecosystems": {
+          "java": {
+            "status": "not_checked",
+            "targets": 0,
+            "package_records": 0,
+            "findings": 0
+          },
+          "javascript": {
+            "status": "not_checked",
+            "targets": 0,
+            "package_records": 0,
+            "findings": 0
+          },
+          "python": {
+            "status": "not_checked",
+            "targets": 0,
+            "package_records": 0,
+            "findings": 0
+          }
+        }
+      },
+      "ci_report_exit": 0,
+      "normalizer_status": "complete",
+      "manifest_sha256": "3180f938190adcd1b05a32dac02e6eed7518214f3112028eea40c6e5091a66f3",
+      "native_report_sha256": {
+        "semgrep": "a3f1705b0be4517e4ffee426900bfa1cb8baf15c089b24ee9657c8f6f1a3d692",
+        "trivy": "a525d20b2887c77991d2c765e1f7bbf8e1517a17c44616abe5762c3a51bbb185",
+        "gitleaks": "0a96488ccb98c34b86ea97eb36e603443c05072b6e8781ed177c31d9d8bbd45c"
+      }
+    },
+    "ofbiz": {
+      "status": "failed",
+      "languages": [
+        "java",
+        "python",
+        "javascript"
+      ],
+      "seconds": 46.493265,
+      "full_source_sha256": "be71bae50c065c1d392f871141a2a2b53d1fad73a45719fac5a9723598bb696b",
+      "full_source_unchanged": true,
+      "secret_finding_identities_unchanged": true,
+      "secret_signals": 27,
+      "sast_scope": {
+        "configured": true,
+        "config_sha256": "01d7233b1d5c7481d99a7a0814b6479688cbddd36ea007e80c2794515f3b1497",
+        "include_paths": [
+          "."
+        ],
+        "exclude_paths": [
+          {
+            "path": "plugins/rest-api/webapp/docs/redoc.standalone.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Redoc-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "plugins/rest-api/webapp/docs/swagger-ui-es-bundle-core.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Swagger UI-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "plugins/rest-api/webapp/docs/swagger-ui-standalone-preset.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Swagger UI-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "plugins/rest-api/webapp/docs/swagger-ui.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Swagger UI-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "themes/common-theme/webapp/common-theme/js/plugins/OpenLayers-5.3.0.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u0430\u044f \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u044f\u044f \u0431\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0430 OpenLayers; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "plugins/ecommerce/webapp/ecommerce/js/bootstrap/js/bootstrap.bundle-4.3.1.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Bootstrap-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          }
+        ],
+        "files_in_scope": 7918,
+        "language_files": {
+          "java": 1281,
+          "python": 1,
+          "javascript": 440
+        },
+        "excluded_language_files": {
+          "java": 0,
+          "python": 0,
+          "javascript": 6
+        },
+        "excluded_files_total": 6,
+        "excluded_files": [
+          {
+            "path": "plugins/ecommerce/webapp/ecommerce/js/bootstrap/js/bootstrap.bundle-4.3.1.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Bootstrap-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "plugins/rest-api/webapp/docs/redoc.standalone.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Redoc-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "plugins/rest-api/webapp/docs/swagger-ui-es-bundle-core.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Swagger UI-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "plugins/rest-api/webapp/docs/swagger-ui-standalone-preset.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Swagger UI-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "plugins/rest-api/webapp/docs/swagger-ui.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u044b\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u0438\u0439 Swagger UI-\u0431\u0430\u043d\u0434\u043b; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          },
+          {
+            "path": "themes/common-theme/webapp/common-theme/js/plugins/OpenLayers-5.3.0.js",
+            "reason": "\u0413\u043e\u0442\u043e\u0432\u0430\u044f \u0441\u0442\u043e\u0440\u043e\u043d\u043d\u044f\u044f \u0431\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0430 OpenLayers; \u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u044b\u0439 \u0443\u0447\u0451\u0442 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438"
+          }
+        ],
+        "excluded_files_truncated": false,
+        "excluded_files_sha256": "275dff4b28abbdb8b0d2db9438565fb0417d313c207e2292c2a01b75b1097e46"
+      },
+      "sast_signals": 29,
+      "sast_error_types": [
+        "PartialParsing",
+        "PartialParsing"
+      ],
+      "dependency_coverage": {
+        "schema_version": 1,
+        "status": "partial",
+        "completeness": "not_established",
+        "targets_reported": 3,
+        "ecosystems": {
+          "java": {
+            "status": "not_checked",
+            "targets": 0,
+            "package_records": 0,
+            "findings": 0
+          },
+          "javascript": {
+            "status": "package_evidence_reported",
+            "targets": 3,
+            "package_records": 21,
+            "findings": 0,
+            "unresolved_package_records": 0
+          },
+          "python": {
+            "status": "not_checked",
+            "targets": 0,
+            "package_records": 0,
+            "findings": 0
+          }
+        }
+      },
+      "ci_report_exit": 2,
+      "normalizer_status": "incomplete",
+      "manifest_sha256": "445ebacd71422b4a1e9dfcb77f8a055ab600cd6c2867b9389d70f38f9844d544",
+      "native_report_sha256": {
+        "semgrep": "be34495ff852d667c5f2be9127fe67f531036643a6ed1ec9f3c9ca04cad18114",
+        "trivy": "bf02f6a3a42f5748d671c486ad65b23cdfc987d44390fdb351034d7e8f06ccdd",
+        "gitleaks": "a66bbf1fe3d4b6f75b73e5096adfbba2f8521a327e04e153b8b3b5c322044463"
+      }
+    }
+  },
+  "verification": {
+    "unit_tests_passed": 103,
+    "unit_log_sha256": "81786d4cdc3f6fafd4ccf010fd04719521ea2c9216503a0bc3129c74b21e4a0d",
+    "compose_config": "valid",
+    "gitlab_yaml_and_shell": "valid",
+    "additional_lifecycle_case": "JS-only SAST scope preserves Java applicability for SCA/bytecode; validated by lifecycle test",
+    "bytecode_applicability_correction": "Uses full snapshot language inventory; both large-project cases already contained and selected Java, so recorded statuses are unchanged"
+  }
+}

@@ -19,7 +19,7 @@ def assess(name, data, positive):
     if not positive:
         return count == 0, f'Ожидалось 0 находок, получено {count}'
     if name == 'semgrep':
-        found = any(x['check_id'].split('.')[-1] == 'java-insecure-md5'
+        found = any(x['check_id'].split('.')[-1] == 'use-of-md5'
                     and x['path'].endswith('/LegacyDigest.java')
                     and x['start'].get('line') == 10 for x in data['results'])
         return found, 'Ловушка MD5: LegacyDigest.java:10'
@@ -48,15 +48,21 @@ def run():
         print('Self-test уже запущен; проверьте reports/self-test/.lock', file=sys.stderr)
         return 2
     try:
+        env = dict(os.environ, LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
+        cache = subprocess.run(['docker', 'compose', 'run', '--rm', '-T', '--no-deps', 'trivy-cache-init'],
+                               env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+        if cache.returncode:
+            (reports / 'summary.md').write_text('# Self-test\n\nТЕХНИЧЕСКИЙ СБОЙ: подготовка кеша Trivy.\n')
+            return 2
         code = run_locked(reports)
         if code == 2:
             return code
-        from test_java_rules import run as run_java_rules
-        rules_code = run_java_rules()
+        from test_rules import run_all
+        rules_code = run_all()
         with (reports / 'summary.md').open('a') as summary:
             status = 'ПРОЙДЕНА' if rules_code == 0 else 'НЕ ПРОЙДЕНА — проверьте пропуски или технические сбои'
-            summary.write('\n## Расширенная проверка Java-правил\n\n'
-                          + status + '. [Результаты по каждому правилу](../java-rules/coverage.md).\n')
+            summary.write('\n## Расширенная проверка языковых правил\n\n'
+                          + status + '. [Результаты по всем языкам](../rules-coverage.md).\n')
         return max(code, rules_code)
     finally:
         lock.rmdir()
