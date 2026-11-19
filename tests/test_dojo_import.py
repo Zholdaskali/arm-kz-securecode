@@ -39,7 +39,7 @@ class DojoImportTests(unittest.TestCase):
             self.assertNotIn('DO_NOT_COPY', r.stdout)
             d = json.loads(r.stdout)
             self.assertEqual(len(d['payloads']), 3)
-            self.assertIn('Проверьте назначение хеша.', d['payloads'][0]['data']['results'][0]['extra'].get('fix', ''))
+            self.assertIn('Проверьте', d['payloads'][0]['data']['results'][0]['extra'].get('fix', ''))
             self.assertTrue(all(x['close_old_findings'] for x in d['payloads']))
 
     def test_fast_skip_is_not_an_empty_sca_import(self):

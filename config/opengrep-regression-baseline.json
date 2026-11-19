@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "engine": {
+    "name": "opengrep",
+    "version": "2.0.0",
+    "mode": "intrafile",
+    "binary_sha256": {
+      "arm64": "6257b65423a744b704af2ff9beeb8f222c2f6925236af386b56b031d4c06d6d8",
+      "amd64": "37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0"
+    },
+    "jobs": 2,
+    "max_memory_mib": 1024,
+    "timeout_seconds": 5,
+    "interfile": false
+  },
+  "rule_sha256": "e1a1226b7824117d86484ebb33c5791e97164e9fde8c8559afc3159a1ce3ca2d",
+  "known_misses": {
+    "sql-constant-ternary/UnsafeOverflow.java": "d37a86ddb39ae52e110122659b9d6d7ee32798242aeee39c60be85b59e60e36c",
+    "sql-constant-ternary/UnsafeProductOverflow.java": "ef762e933e3bf2347efffa93e657bfe2f537584e5222517659be1b02acf15346",
+    "sql-constant-ternary-holdout/UnsafeShadowedField.java": "cd833c0d3f37c67f53c864650143a4538098ec9dd3202488d38fede5e652c5b5",
+    "sql-constant-ternary-holdout/UnsafeArraySideEffect.java": "2f1f237be433e5207a5ecd6405db185b127eceddb15a89b9b22cf11db710a7be"
+  },
+  "note": "Accepted migration baseline only, not production finding suppressions. Every FN remains counted; new misses or false positives fail."
+}

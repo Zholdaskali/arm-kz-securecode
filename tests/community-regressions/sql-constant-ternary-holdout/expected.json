@@ -1,0 +1,69 @@
+{
+  "rule_id": "rules.community.java.lang.security.audit.sqli.tainted-sql-from-http-request",
+  "cases": [
+    {
+      "file": "SafeDifferentThreshold.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeNegativeBoundary.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeZero.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeZeroProduct.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeSmallValues.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeNegativeValue.java",
+      "unsafe": false
+    },
+    {
+      "file": "UnsafeBoundaryEqual.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeNegativeValue.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeMaxThresholdEqual.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeShadowedField.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeArraySideEffect.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeConcatenatedTrueBranch.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeOctalOperand.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeLongOverflow.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeInterveningWrite.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeInputAfterExpression.java",
+      "unsafe": true
+    }
+  ]
+}

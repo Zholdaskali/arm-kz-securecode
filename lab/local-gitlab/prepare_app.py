@@ -50,8 +50,17 @@ def sql(cursor, value):
 ''')
     for src in ['pom.xml', 'config/application.properties']:
         shutil.copyfile(ROOT / 'tests/fixtures/production-like' / src, folder / Path(src).name)
-    # Rule IDs are derived from the committed Python fixture names, independent of scanner output.
-    expected = {'semgrep_rules': sorted(p.stem for p in (ROOT / 'tests/python-rules').glob('python-*.py'))}
+    # Independent expected signals. Empty selectors preserve a known coverage gap.
+    expected = {'semgrep_checks': [
+        {'name': 'dynamic evaluation', 'rule_ids': ['python.lang.security.audit.eval-detected']},
+        {'name': 'pickle deserialization', 'rule_ids': ['python.lang.security.deserialization.avoid-pickle']},
+        {'name': 'unsafe YAML', 'rule_ids': ['python.lang.security.deserialization.avoid-pyyaml-load']},
+        {'name': 'shell enabled', 'rule_ids': ['python.lang.security.audit.subprocess-shell-true']},
+        {'name': 'TLS verification disabled', 'rule_ids': ['python.requests.security.disabled-cert-validation']},
+        {'name': 'weak hash', 'rule_ids': ['python.lang.security.insecure-hash-algorithm-md5']},
+        {'name': 'insecure tempfile (no Community selector)', 'rule_ids': []},
+        {'name': 'SQL user input', 'rule_ids': ['python.flask.security.injection.tainted-sql-string']},
+    ]}
     folder.joinpath('expected.json').write_text(json.dumps(expected, indent=2))
     app.joinpath('.gitlab-ci.yml').write_text('''stages: [test]
 workflow:
@@ -82,6 +91,8 @@ securecode:
       output=$(mktemp -d)
       trap 'rm -rf "$output"' EXIT
       status=0
+      python3 "$SECURECODE_TOOL/scripts/setup_opengrep.py"
+      python3 "$SECURECODE_TOOL/scripts/setup_community_rules.py"
       python3 "$SECURECODE_TOOL/scripts/ci_scan.py" --project-root "$CI_PROJECT_DIR" --output "$output" --profile "$PROFILE" --mode report || status=$?
       python3 "$SECURECODE_TOOL/scripts/ci_publish.py" --reports "$SECURECODE_TOOL/reports" --output "$output" || status=2
       mkdir -p .securecode-reports

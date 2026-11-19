@@ -11,10 +11,11 @@ from java_bytecode import load_findings
 from dependency_coverage import describe as describe_dependencies, markdown as dependency_markdown
 from gate_exceptions import identify, apply_decisions
 from render_report import safe
+from reviewed_rules import approved_rules
 
 
 def evaluate(folder, mode, project=None, branch=None, policy=None):
-    if mode not in ('report', 'high', 'strict'):
+    if mode not in ('report', 'high', 'strict', 'reviewed'):
         raise ValueError('unknown policy')
     manifest = json.loads((folder / 'run.json').read_text())
     if manifest.get('status') != 'complete':
@@ -33,6 +34,7 @@ def evaluate(folder, mode, project=None, branch=None, policy=None):
     counts = {name: validate(name, data) for name, data in reports.items()}
     if manifest.get('languages'):
         coverage(reports['semgrep'], manifest['languages'])
+    approved, approval = approved_rules(manifest) if mode == 'reviewed' else (set(), None)
     semgrep_high = 0
     gate_rows = []
     for item in reports['semgrep']['results']:
@@ -42,9 +44,10 @@ def evaluate(folder, mode, project=None, branch=None, policy=None):
         try:
             row = identify(item, manifest, project, branch)
         except ValueError:
-            row = dict(rule_id=item['check_id'].split('.')[-1], path=item['path'],
+            row = dict(rule_id=item['check_id'], path=item['path'],
                        line=item['start']['line'], fingerprint=None)
-        gate_rows.append(dict(row, severity=severity))
+        gate_rows.append(dict(row, severity=severity,
+            blocking_eligible=item['check_id'] in approved if mode == 'reviewed' else (severity == 'ERROR' if mode != 'strict' else True)))
     gate_rows = apply_decisions(gate_rows, policy if policy is not None else {'schema_version': 1, 'decisions': []})
     semgrep_high = sum(row['severity'] == 'ERROR' and not row['nonblocking'] for row in gate_rows)
     semgrep_blocking = sum(not row['nonblocking'] for row in gate_rows)
@@ -64,12 +67,13 @@ def evaluate(folder, mode, project=None, branch=None, policy=None):
             bytecode_rows = load_findings(folder, bytecode_state)
             counts['findsecbugs'] = len(bytecode_rows)
             bytecode_high = sum(row['priority'] == 1 for row in bytecode_rows)
-    candidates = semgrep_high + trivy_high + counts['gitleaks'] + bytecode_high
+    reviewed_count = sum(row['blocking_eligible'] and not row['nonblocking'] for row in gate_rows)
+    candidates = (reviewed_count if mode == 'reviewed' else semgrep_high) + trivy_high + counts['gitleaks'] + bytecode_high
     strict_count = sum(counts.values()) - counts['semgrep'] + semgrep_blocking
-    blocked = mode == 'high' and candidates > 0 or mode == 'strict' and strict_count > 0
+    blocked = mode in ('high', 'reviewed') and candidates > 0 or mode == 'strict' and strict_count > 0
     evidence = dict(schema_version=1, project=project, branch=branch,
                     source_commit=manifest.get('git', {}).get('commit'),
-                    mode=mode, blocked=bool(blocked), findings=gate_rows)
+                    mode=mode, blocked=bool(blocked), reviewed_policy=approval, findings=gate_rows)
     evidence_path = folder / 'gate-findings.json'
     evidence_path.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + '\n')
     evidence_path.chmod(0o600)
@@ -81,7 +85,13 @@ def evaluate(folder, mode, project=None, branch=None, policy=None):
              'Срабатывания не подтверждают уязвимость автоматически. '
              'report не блокирует находки; high блокирует Semgrep ERROR, Trivy HIGH/CRITICAL, '
              'FindSecBugs priority 1 и любой секрет; '
-             'strict блокирует любые находки, включая информационные.', '']
+             'strict блокирует любые находки, включая информационные. '
+             'reviewed блокирует только согласованный список Java-правил независимо от severity, '
+             'Trivy HIGH/CRITICAL, FindSecBugs priority 1 и секреты; прочие SAST-находки остаются для ревью.', '']
+    if approval:
+        lines += [f"Проверенный Java-список: {approval['version']}; правил: {len(approved)}.",
+                  'Это политика запрета конкретных конструкций, а не подтверждение критичности каждого сигнала. '
+                  'Не включённые в список ERROR не блокируют в reviewed.', '']
     approved = [row for row in gate_rows if row['nonblocking']]
     lines += [f'Находок Semgrep с действующим исключением из блокировки: {len(approved)}.',
               'Они остаются в исходных результатах и DefectDojo. Severity не понижается. '
@@ -103,7 +113,7 @@ def evaluate(folder, mode, project=None, branch=None, policy=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--reports', type=Path, default=Path('reports'))
-    parser.add_argument('--mode', choices=('report', 'high', 'strict'), default='report')
+    parser.add_argument('--mode', choices=('report', 'high', 'strict', 'reviewed'), default='report')
     parser.add_argument('--project', default=os.environ.get('CI_PROJECT_PATH'))
     parser.add_argument('--branch', default=os.environ.get('CI_MERGE_REQUEST_SOURCE_BRANCH_NAME') or os.environ.get('CI_COMMIT_REF_NAME'))
     parser.add_argument('--exceptions-file', type=Path,

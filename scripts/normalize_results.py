@@ -2,6 +2,7 @@
 
 Читает завершённые приватные артефакты; не запускает сканеры и не меняет оригиналы.
 """
+from community_rules import load_catalog, guidance as rule_guidance
 import argparse
 from datetime import datetime
 import hashlib
@@ -11,6 +12,7 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 
+from sast_engine import public_identity
 from language_profiles import coverage, PROFILES
 from render_report import RULE_CATALOG
 from validate_reports import validate
@@ -77,7 +79,7 @@ def finding(scanner, rule_id, path, line=None, package=None, raw_severity=None):
         severity = {1: 'HIGH', 2: 'MEDIUM', 3: 'LOW'}[raw_severity]
     else:
         severity = 'UNKNOWN'  # Gitleaks не задаёт native severity.
-    guidance = RULE_CATALOG['rules'].get(rule_id.split('.')[-1], {}) if scanner == 'semgrep' else {}
+    guidance = rule_guidance(rule_id, RULE_CATALOG) if scanner == 'semgrep' else {}
     identity = [scanner, rule_id, path, line, package and package['name'],
                 package and package['installed_version']]
     fingerprint = hashlib.sha256(json.dumps(identity, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
@@ -205,7 +207,7 @@ def normalize(folder, project_id):
     return dict(schema_version=1, project_id=project_id, scan_id=scan_id, source_commit=commit,
         started_at=started_at, profile=manifest['profile'], languages=languages,
         status='complete' if healthy else 'incomplete', snapshot_sha256=manifest['snapshot']['sha256'],
-        rules_sha256=manifest['rules_sha256'], rule_catalog_version=manifest.get('rule_catalog_version'),
+        sast_engine=public_identity(manifest.get('sast_engine')), rules_sha256=manifest['rules_sha256'], rule_catalog_version=manifest.get('rule_catalog_version'),
         normalizer_catalog_version=RULE_CATALOG['version'],
         manifest=dict(path='run.json', sha256=manifest_hash), evidence_gaps=gaps,
         scanners=scanners, findings=findings, legal_compliance_established=False,

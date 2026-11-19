@@ -1,0 +1,77 @@
+{
+  "rule_id": "rules.community.java.lang.security.audit.sqli.tainted-sql-from-http-request",
+  "cases": [
+    {
+      "file": "SafeConstantTrue.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeDifferentNumbers.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeNegativeLocal.java",
+      "unsafe": false
+    },
+    {
+      "file": "UnsafeFalseCondition.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeInputOnTrue.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeUnknownCondition.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeOverflow.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeProductOverflow.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeMutation.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeConditionalMutation.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeOtherVariable.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeDynamicBranch.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeInputReused.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeOctal.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeFloatingRounding.java",
+      "unsafe": true
+    },
+    {
+      "file": "SafeUpperBound.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeThresholdOne.java",
+      "unsafe": false
+    },
+    {
+      "file": "UnsafeEqualThreshold.java",
+      "unsafe": true
+    }
+  ]
+}

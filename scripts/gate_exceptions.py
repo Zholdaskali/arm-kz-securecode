@@ -35,9 +35,11 @@ def identify(row, manifest, project, branch):
         raise ValueError('snapshot file/rule digest required for a gate exception')
     if not project or not branch or any(c in project + branch for c in '\r\n'):
         raise ValueError('explicit project and branch required')
-    identity = dict(project=project, branch=branch, rule_id=row['check_id'].split('.')[-1],
+    identity = dict(project=project, branch=branch, rule_id=row['check_id'],
                     path=path, line=row['start']['line'], file_sha256=file_hash,
                     rules_sha256=rules_hash, scope_sha256=manifest.get('sast_scope', {}).get('config_sha256'))
+    if manifest.get('sast_engine'):
+        identity['sast_engine_sha256'] = hashlib.sha256(json.dumps(manifest['sast_engine'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
     # Commit deliberately excluded: an unchanged file may survive later commits.
     fingerprint = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     return dict(identity, fingerprint=fingerprint)

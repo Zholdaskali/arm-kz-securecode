@@ -1,0 +1,63 @@
+{
+  "community_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "configurations": 549,
+  "rules": 560,
+  "run_id": "a3d477e165ee44cf8ab682138f15e771",
+  "source": "Saved Django lab checkout, including upstream tests and template JS",
+  "scan_profile": "fast",
+  "status": "failed",
+  "seconds": 202.86,
+  "scanned_files": 6864,
+  "semgrep_findings": 1687,
+  "semgrep_errors": {
+    "rule_timeout": 2,
+    "partial_parsing": 2
+  },
+  "trap_results": [
+    [
+      "dynamic evaluation",
+      "PASS"
+    ],
+    [
+      "pickle deserialization",
+      "PASS"
+    ],
+    [
+      "unsafe YAML",
+      "PASS"
+    ],
+    [
+      "shell enabled",
+      "PASS"
+    ],
+    [
+      "TLS verification disabled",
+      "PASS"
+    ],
+    [
+      "weak hash",
+      "PASS"
+    ],
+    [
+      "insecure tempfile (no Community selector)",
+      "MISSED"
+    ],
+    [
+      "SQL user input",
+      "PASS"
+    ],
+    [
+      "safe examples",
+      "PASS"
+    ],
+    [
+      "synthetic github-pat",
+      "PASS"
+    ],
+    [
+      "CVE-2021-44228",
+      "NOT_CHECKED_FAST"
+    ]
+  ],
+  "conclusion": "7/8 original SAST traps detected, no findings in negative.py; mktemp uncovered. Full scan incomplete; finding count is not confirmed vulnerabilities."
+}

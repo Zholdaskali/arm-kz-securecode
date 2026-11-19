@@ -16,7 +16,15 @@ class ScanScriptTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)
             shutil.copytree(ROOT / 'scripts', p / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
-            shutil.copytree(ROOT / 'rules', p / 'rules')
+            (p / 'rules/community/java').mkdir(parents=True)
+            (p / 'rules/community/java/test.yaml').write_text('rules: []')
+            (p / 'config').mkdir()
+            import hashlib
+            fixture_lock = {'commit': 'a'*40, 'repository': 'fixture', 'selection': 'fixture',
+                'files': {'java/test.yaml': hashlib.sha256(b'rules: []').hexdigest()}}
+            (p / 'config/community-rules.lock.json').write_text(json.dumps(fixture_lock))
+            shutil.copyfile(ROOT / 'config/opengrep.lock.json', p / 'config/opengrep.lock.json')
+            shutil.copyfile(ROOT / 'config/retired-semgrep-rule-ids.json', p / 'config/retired-semgrep-rule-ids.json')
             shutil.copytree(ROOT / 'controls', p / 'controls')
             (p / 'bin').mkdir()
             (p / 'source').mkdir()
@@ -44,7 +52,7 @@ if os.environ.get('TEST_SCOPE_EXPECTED'):
 scanned = ['/src/' + f.relative_to(Path(os.environ['SOURCE_DIR'])).as_posix()
            for f in Path(os.environ['SOURCE_DIR']).rglob('*') if f.suffix in ('.java', '.js', '.py')]
 data = {
- 'semgrep': {'results': [], 'errors': [], 'paths': {'scanned': scanned}},
+ 'semgrep': {'version': '2.0.0', 'results': [], 'errors': [], 'paths': {'scanned': scanned}},
  'trivy': {'SchemaVersion': 2, 'ArtifactType': 'filesystem', 'ArtifactName': '/src'},
  'gitleaks': [{'RuleID': 'demo', 'File': '/src/file.txt', 'StartLine': 1, 'Secret': 'REDACTED', 'Match': 'REDACTED'}]
 }[name]

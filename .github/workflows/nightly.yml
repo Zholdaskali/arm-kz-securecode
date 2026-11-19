@@ -27,7 +27,11 @@ jobs:
           python-version: '3.12'
       - name: Prepare Trivy vulnerability database
         run: LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --rm -T trivy image --download-db-only --cache-dir /cache
+      - run: python3 scripts/setup_opengrep.py
+      - run: python3 scripts/setup_community_rules.py
       - run: python3 scripts/self_test.py
+      - run: python3 scripts/test_java_gate.py
+      - run: python3 scripts/test_community_regressions.py
       - name: Retain regression summaries
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -37,6 +41,8 @@ jobs:
             reports/self-test/summary.md
             reports/*-rules/coverage.md
             reports/rules-coverage.md
+            reports/java-gate-evaluation/acceptance.json
+            reports/community-regressions/acceptance.json
           if-no-files-found: warn
           retention-days: 7
 

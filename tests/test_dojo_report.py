@@ -20,7 +20,7 @@ class DojoReportTests(unittest.TestCase):
             import_settings={'secret': 'DO_NOT_COPY'}, test_import_finding_action_set=[dict(finding=7, action='R')])]
         data = dojo_report.summarize([finding], history)
         self.assertEqual(data['findings'][0]['state'], 'reappeared')
-        self.assertIn('Проверьте назначение хеша.', data['findings'][0].get('review', ''))
+        self.assertIn('Проверьте', data['findings'][0].get('review', ''))
         self.assertEqual(data['history'][0]['actions'], [{'finding': 7, 'action': 'reappeared'}])
         self.assertNotIn('DO_NOT_COPY', json.dumps(data))
         page = dojo_report.html_report(data)

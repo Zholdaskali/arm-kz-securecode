@@ -109,7 +109,7 @@ def run(cache, output):
     env = dict(os.environ, SOURCE_DIR=str(FIXTURE / 'src'), REPORTS_DIR=str(semgrep),
                LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
     execute('semgrep', ['docker', 'compose', 'run', '--rm', '-T', '--no-deps', 'semgrep',
-        'scan', '--jobs', '2', '--config', '/rules/java-security.yaml', '--metrics=off',
+        'scan', '--jobs', '2', '--config', '/rules/community/java', '--metrics=off',
         '--disable-version-check', '--strict', '--json', '--output', '/reports/semgrep.json', '/src'], env)
     raw = json.loads((semgrep / 'semgrep.json').read_text())
     scanned = {Path(p).name for p in raw['paths']['scanned']}
@@ -117,7 +117,7 @@ def run(cache, output):
         raise ValueError('Semgrep: неполное покрытие fixture')
     hits = set()
     for item in raw['results']:
-        if not item['check_id'].endswith('java-sql-request-input'):
+        if 'CWE-89' not in str(item.get('extra', {}).get('metadata', {}).get('cwe', '')):
             continue
         path = FIXTURE / 'src' / Path(item['path']).relative_to('/src')
         methods = [(i + 1, match.group(1)) for i, line in enumerate(path.read_text().splitlines())
@@ -129,7 +129,7 @@ def run(cache, output):
     report = dict(scope='14 method-level local SQL cases; compile only; no general readiness verdict',
         generated_at=datetime.now(timezone.utc).isoformat(), jdk_image=JDK, dependencies=HASHES,
         spotbugs_version='4.9.3', findsecbugs_version='1.14.0',
-        compilation_seconds=timings['compile'], rules_sha256=digest(ROOT / 'rules/java-security.yaml'),
+        compilation_seconds=timings['compile'], rules_sha256=digest(ROOT / 'config/community-rules.lock.json'),
         fixture_sha256={p.relative_to(FIXTURE).as_posix(): digest(p) for p in sorted(FIXTURE.rglob('*')) if p.is_file()},
         results=results)
     (output / 'assessment.json').write_text(json.dumps(report, indent=2) + '\n')

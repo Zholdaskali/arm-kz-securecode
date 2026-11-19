@@ -28,7 +28,7 @@ python3 lab/local-gitlab/manage.py start
 # Посмотреть контейнер и последние pipeline
 python3 lab/local-gitlab/manage.py status
 
-# Новый full pipeline: Semgrep + Gitleaks + Trivy
+# Новый full pipeline: OpenGrep + Gitleaks + Trivy
 python3 lab/local-gitlab/manage.py demo
 
 # Статус и ссылки на результаты именно последнего запуска через manage.py
@@ -85,7 +85,7 @@ python3 lab/local-gitlab/manage.py results
 ```
 
 Создаёт демонстрационный MR `lab/mr-smoke` или новый pipeline уже открытого MR.
-Ничего автоматически не сливает. Fast запускает Semgrep и Gitleaks на checkout;
+Ничего автоматически не сливает. Fast запускает OpenGrep и Gitleaks на checkout;
 Trivy/SCA отмечается как `NOT_CHECKED_FAST`. Находки не следует сравнивать с full
 как с одинаковым покрытием. При создании нового MR команда ожидает появления
 pipeline до 30 секунд; если он не появился, проверьте страницу MR вручную.
@@ -102,6 +102,7 @@ python3 lab/local-gitlab/manage.py test
 Отдельный реальный прогон исходников приложения (Docker):
 
 ```sh
+python3 scripts/setup_community_rules.py
 SOURCE_DIR="/полный/путь/к/приложению" bash scripts/scan.sh
 ```
 
@@ -163,7 +164,7 @@ GitLab используется шаблон `ci/gitlab/securecode.yml`, а не
 
 Далее запустите `demo`. Откройте DefectDojo → Products / Активы →
 `[django-lab] Django security lab` → Engagement `CI / main` → Tests.
-Там будут отдельные Semgrep, Trivy и Gitleaks Tests с SHA проверенного приложения.
+Там будут отдельные OpenGrep, Trivy и Gitleaks Tests с SHA проверенного приложения.
 Повторный прогон использует штатный reimport; дата находки может остаться прежней,
 поэтому свежесть смотрите по истории импортов Test и `dojo-import.json`.
 

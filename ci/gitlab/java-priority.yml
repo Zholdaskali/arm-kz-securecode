@@ -1,3 +1,4 @@
+# Legacy filename: Java Community rules with reviewed gate; no custom priority pack.
 # Maintainer-owned entry point, pinned to a reviewed SecureCode revision.
 # Configure SECURECODE_REF and the runner tag in the trusted CI configuration.
 include:
@@ -12,9 +13,8 @@ workflow:
 securecode:
   extends: .securecode
   variables:
-    SECURECODE_GATE_MODE: high
+    SECURECODE_GATE_MODE: reviewed
     SECURECODE_LANGUAGE_PROFILE: java
-    JAVA_SECURITY_PROFILE: priority
     SECURECODE_SCAN_PROFILE: full
   # Override the base fast-MR rule: dependency checks must also finish before merge.
   rules:

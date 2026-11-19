@@ -8,10 +8,14 @@ def assess(reports, expected, profile):
     raw = json.loads((reports / 'semgrep.json').read_text())
     findings = raw['results']
     rows = []
-    for rule in expected['semgrep_rules']:
-        found = any(x['check_id'].split('.')[-1] == rule and
+    checks = expected.get('semgrep_checks')
+    if checks is None:
+        checks = [{'name': rule, 'rule_ids': [rule]} for rule in expected['semgrep_rules']]
+    for check in checks:
+        found = any(any(x['check_id'] == rule or x['check_id'].endswith('.' + rule)
+                        for rule in check['rule_ids']) and
                     x['path'].endswith('/securecode_lab_cases/positive.py') for x in findings)
-        rows.append((rule, 'PASS' if found else 'MISSED'))
+        rows.append((check['name'], 'PASS' if found else 'MISSED'))
     safe = [x for x in findings if x['path'].endswith('/securecode_lab_cases/negative.py')]
     rows.append(('safe examples', 'FALSE_POSITIVE' if safe else 'PASS'))
     secrets = json.loads((reports / 'gitleaks.json').read_text())

@@ -1,16 +1,18 @@
 """Produce review suggestions, never confirmed security verdicts."""
+from community_rules import load_catalog, guidance as rule_guidance
 import argparse
 import html
 import json
 from pathlib import Path
 
 from validate_reports import validate
+from sast_engine import public_identity
 from language_profiles import coverage
 from java_bytecode import load_findings
 from dependency_coverage import describe as describe_dependencies, markdown as dependency_markdown
 
 # Only local guidance is displayed; scanner-provided messages/snippets may contain secrets.
-RULE_CATALOG = json.loads((Path(__file__).resolve().parents[1] / 'rules/catalog.json').read_text())
+RULE_CATALOG = load_catalog()
 
 
 def safe(value):
@@ -116,12 +118,22 @@ def render(reports, output, technical_failure=False):
         if excluded:
             lines += ['**Вне выбранного SAST-профиля:** ' + safe(', '.join(excluded)) + '. Эти языки не проверялись локальными правилами.', '']
         technical_failure |= manifest.get('status') != 'complete'
+    engine=public_identity(manifest.get('sast_engine')) or {}
+    if engine:
+        lines += [f"SAST: {safe(engine['name'])} {safe(engine['version'])}, режим {safe(engine['mode'])}.", '']
+        if 'java' in manifest.get('languages',[]):
+            lines += ['Известные ограничения OpenGrep 2.0.0: четыре SQL-пропуска в контрольных примерах. '
+                      'Это ограничение покрытия, а не находки в проверяемом приложении. См. документацию развития OpenGrep.', '']
     summary, failed = overview(reports, manifest, technical_failure)
     lines += summary
+    for scanner, state in manifest.get('scanners',{}).items():
+        if state.get('error_types'):
+            lines += [f"Ошибка анализатора {safe('OpenGrep' if scanner=='semgrep' else scanner)}: " +
+                      safe(', '.join(f'{kind}: {count}' for kind,count in state['error_types'].items())) + '. Покрытие неполное.', '']
     scope = manifest.get('sast_scope', {})
     if scope.get('configured'):
         lines += ['## Область SAST', '',
-                  'Исключения относятся только к Semgrep. Trivy и Gitleaks получают полный снимок.', '',
+                  'Исключения относятся только к SAST. Trivy и Gitleaks получают полный снимок.', '',
                   'Include: ' + safe(', '.join(scope['include_paths'])) + '.', '',
                   f"Исключено файлов: {scope['excluded_files_total']}. SHA-256 конфигурации: {safe(scope['config_sha256'])}.", '',
                   '| Путь вне SAST | Причина |', '| --- | --- |']
@@ -130,13 +142,13 @@ def render(reports, output, technical_failure=False):
         if scope['excluded_files_total'] > 20:
             lines += ['', 'Показаны первые 20 путей. В run.json сохранены счётчики, хеш полного списка '
                       'и до 1000 исключённых путей.']
-        lines += ['', 'Исключённые файлы не проверены SAST. Встроенные исключения Semgrep могут дополнительно '
+        lines += ['', 'Исключённые файлы не проверены SAST. Встроенные исключения SAST-движка могут дополнительно '
                   'уменьшать покрытие; фактическое число просмотренных файлов указано отдельно.', '']
     if technical_failure:
         lines += ['**Сканирование неполное:** один или несколько инструментов завершились с технической ошибкой. '
                   'Даже корректный JSON может содержать только часть результатов.', '']
     for name in ('semgrep', 'trivy', 'gitleaks'):
-        lines += [f'## {name}', '']
+        lines += [f"## {('OpenGrep' if engine.get('name')=='opengrep' else name) if name=='semgrep' else name}", '']
         if name == 'trivy' and manifest.get('profile') == 'fast' and manifest.get('scanners', {}).get(name, {}).get('status') == 'skipped_profile':
             lines += ['**Не запускался:** быстрый профиль проверяет SAST и секреты. Зависимости не проверены; нужен полный запуск.', '']
             continue
@@ -166,7 +178,7 @@ def render(reports, output, technical_failure=False):
                           'Проверьте этот участок: сработал шаблон локального правила. '
                           'Уточните назначение кода, входные данные и защитные меры; '
                           'совпадение само по себе не подтверждает уязвимость.', '']
-                guidance = RULE_CATALOG['rules'].get(item['check_id'].split('.')[-1])
+                guidance = rule_guidance(item['check_id'], RULE_CATALOG)
                 if guidance:
                     lines += [f"Проверка: {safe(guidance['title'])} ({safe(guidance['cwe'])}).", '',
                               safe(guidance['review']), '']
@@ -203,7 +215,7 @@ def render(reports, output, technical_failure=False):
                 lines += [f"Классов проанализировано: {state['artifacts']['class_count']}. "
                           f'Предположений для проверки: {len(bytecode_rows)}.', '',
                           'Путь взят из метаданных байткода и может требовать поиска в исходниках модуля. '
-                          'Совпадения с Semgrep автоматически не объединяются.', '']
+                          'Совпадения с исходным SAST автоматически не объединяются.', '']
                 for row in bytecode_rows:
                     lines += [f"### Возможная проблема: {safe(row['rule_id'])}", '',
                         f"Место: {location(row.get('path') or row.get('class') or 'не указано', row.get('line'))}.", '',

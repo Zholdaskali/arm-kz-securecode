@@ -40,25 +40,14 @@ class LanguageProfileTests(unittest.TestCase):
 
     def test_only_allowlisted_local_configs(self):
         args = semgrep_arguments(['python', 'javascript'])
-        self.assertIn('/rules/python-security.yaml', args)
-        self.assertIn('/rules/javascript-security.yaml', args)
+        self.assertIn('/rules/community/python', args)
+        self.assertIn('/rules/community/javascript', args)
         with self.assertRaises(ValueError):
             semgrep_arguments(['https://example.invalid/rules'])
 
-    def test_priority_java_selects_only_priority_pack(self):
-        args = semgrep_arguments(['java'], java_profile='priority')
-        self.assertIn('/rules/java-priority.yaml', args)
-        self.assertNotIn('/rules/java-security.yaml', args)
+    def test_retired_priority_profile_fails_instead_of_changing_scope_silently(self):
         with self.assertRaises(ValueError):
-            semgrep_arguments(['java'], java_profile='../untrusted')
-
-    def test_every_rule_in_each_pack_has_positive_and_negative_examples(self):
-        catalog = json.loads((ROOT / 'rules/catalog.json').read_text())['rules']
-        for language, config in PROFILES.items():
-            ids = {id for id, item in catalog.items() if item['language'] == language and item.get('profile', 'standard') == 'standard'}
-            positive, negative = expectations(ROOT / 'tests' / (language + '-rules'), ids, config['extensions'])
-            self.assertGreaterEqual(len(ids), 8)
-            self.assertTrue(positive and negative)
+            semgrep_arguments(['java'], java_profile='priority')
 
 
 if __name__ == '__main__':

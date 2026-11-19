@@ -2,7 +2,9 @@
 
 [Отчёт о реализации](docs/mvp-report.md) · [Документация](docs/README.md) · [Аудит и план развития](docs/development-audit.md)
 
-On-premise-инструмент проверки исходников: Semgrep CE (SAST), Trivy (уязвимости
+Текущий переход: [понятный отчёт](docs/04-results/opengrep-migration.md). [Документация по папкам](docs/README.md).
+
+On-premise-инструмент проверки исходников: OpenGrep 2.0.0, intrafile (SAST), Trivy (уязвимости
 зависимостей) и Gitleaks (секреты) в отдельных Docker-контейнерах. Поддержаны Java,
 Python и JavaScript/TypeScript, включая смешанные репозитории.
 Для Java доступен необязательный [SpotBugs + FindSecBugs по готовым классам](docs/java-bytecode.md):
@@ -31,6 +33,8 @@ DefectDojo подключён: два локальных пилота, повт�
 ```bash
 git clone https://github.com/Zholdaskali/arm-kz-securecode.git
 cd arm-kz-securecode
+python3 scripts/setup_opengrep.py
+python3 scripts/setup_community_rules.py
 bash scripts/scan.sh
 ```
 
@@ -65,12 +69,12 @@ python3 scripts/check_application.py --source /path/to/clean-checkout \
 | Настройка | Значения |
 | --- | --- |
 | LANGUAGE_PROFILE | auto (по умолчанию), java, python, javascript, typescript |
-| SCAN_PROFILE | full (по умолчанию): Semgrep + Trivy + Gitleaks; fast: Semgrep + Gitleaks |
+| SCAN_PROFILE | full (по умолчанию): OpenGrep + Trivy + Gitleaks; fast: OpenGrep + Gitleaks |
 | SCAN_MODE | parallel (по умолчанию), sequential |
 | SCAN_TIMEOUT_SECONDS | Таймаут одного сканера: 1–3600, по умолчанию 600 |
 | JAVA_BYTECODE_DIR | Необязательный каталог готовых классов, JAR зависимостей и manifest.json |
 | FINDSECBUGS_TOOL_ZIP | Закреплённый архив FindSecBugs; нужен при включении проверки байткода |
-| SAST_SCOPE_FILE | Необязательный явный JSON include/exclude с причинами; только для Semgrep |
+| SAST_SCOPE_FILE | Необязательный явный JSON include/exclude с причинами; только для OpenGrep |
 
 [Покрытие зависимостей и область SAST](docs/coverage-and-sast-scope.md): отсутствие
 Java-целей Trivy показывается как «Не проверено», npm-цели не заменяют Java SCA.
@@ -88,9 +92,14 @@ SOURCE_DIR="$PWD/examples/javascript-demo" SCAN_PROFILE=fast bash scripts/scan.s
 SOURCE_DIR=/path/to/monorepo LANGUAGE_PROFILE=auto bash scripts/scan.sh
 ```
 
-Профили не требуют сетевой загрузки правил. Локальный каталог 3.2.0 содержит
-**36 правил: Java 20, Python 8, JS/TS 8**. Это ограниченный проверенный набор,
-а не полное покрытие безопасности. [Каталог и ограничения](docs/language-profiles.md).
+После установки сканирование не требует сетевой загрузки правил. Подключены
+**Community Rules: 560 правил в 549 YAML-конфигурациях**, закреплённый upstream
+`a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2`. Java без Android, Python и JS/TS;
+подключаются security-каталоги выбранных языков. Собственные отдельные Semgrep-наборы удалены. Проверенные внутренние правки
+[JWT](docs/community-jwt-overwrite-fix.md) и [SQL](docs/community-sql-constant-ternary-fix.md)
+отмечены в lock и YAML.
+[Установка, лицензия и границы проверки](docs/community-rules.md).
+
 
 ## Результаты
 
@@ -115,10 +124,13 @@ python3 scripts/ci_gate.py --mode report
 | Политика | Порог блокировки |
 | --- | --- |
 | report | Только технические ошибки и неполный анализ |
-| high | То же + Semgrep ERROR, Trivy HIGH/CRITICAL, любой секрет |
+| reviewed | Проверенный Java-список DES/RC4 + Trivy HIGH/CRITICAL, секреты и настроенный FindSecBugs priority 1; требует Java/full |
+| high | То же + OpenGrep ERROR, Trivy HIGH/CRITICAL, любой секрет |
 | strict | То же + любые находки, включая INFO |
 
-Наши локальные SAST-правила имеют WARNING/INFO: high не блокирует их находки.
+[Для отобранного Java-списка используйте reviewed](docs/java-reviewed-gate.md).
+Community severity сохраняется: high блокирует ERROR; WARNING/INFO остаются в отчёте.
+Severity инструмента не является подтверждением эксплуатируемости.
 Стартовый report нужен для калибровки шума; решение о блокировке — часть политики
 проекта. Даже блокирующее срабатывание остаётся предположением для разбора.
 
@@ -194,7 +206,7 @@ trivy-cache-init видит только кеш и использует CHOWN/DA
 он не имеет сети и доступа к исходникам/отчётам. Лимиты сканера: 2 CPU, 2 GiB, 256 PID.
 Контейнеры имеют уникальные имена и удаляются после завершения/таймаута.
 
-Semgrep/Gitleaks без сети; метрики Semgrep выключены. Сеть нужна для загрузки
+OpenGrep/Gitleaks без сети; SAST запускается без сети. Сеть нужна для загрузки
 закреплённых образов и баз Trivy; Maven-разрешение может раскрывать координаты
 зависимостей внешнему репозиторию. Внешние AI API не используются. Snapshot ограничен 2 GiB, 100000 элементов, 120 секундами и глубиной 128
 по умолчанию. Точный хеш базы Trivy и автоматическое удаление истории ещё

@@ -1,4 +1,5 @@
 """Validate scanner contracts without displaying findings or secret values."""
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -57,21 +58,25 @@ def validate(name, data):
 
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--reports',type=Path,default=Path(__file__).resolve().parents[1]/'reports')
+    args=parser.parse_args()
     failed = False
-    manifest_path = Path('/reports/run.json')
+    manifest_path = args.reports/'run.json'
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     for name in ("semgrep", "trivy", "gitleaks"):
+        label="OpenGrep" if name=="semgrep" and manifest.get("sast_engine",{}).get("name")=="opengrep" else name
         if name == 'trivy' and manifest.get('profile') == 'fast' and manifest.get('scanners', {}).get(name, {}).get('status') == 'skipped_profile':
             print('trivy: не запускался в fast-профиле; SCA не проверен')
             continue
         try:
-            data = json.loads((Path("/reports") / (name + ".json")).read_text())
+            data = json.loads((args.reports / (name + ".json")).read_text())
             count = validate(name, data)
             if name == 'semgrep' and manifest.get('languages'):
                 coverage(data, manifest['languages'])
-            print(f"{name}: JSON корректен, находок: {count}")
+            print(f"{label}: JSON корректен, находок: {count}")
         except (OSError, ValueError, TypeError, KeyError):
-            print(f"{name}: отсутствующий, некорректный или ошибочный отчёт", file=sys.stderr)
+            print(f"{label}: отсутствующий, некорректный или ошибочный отчёт", file=sys.stderr)
             failed = True
     return int(failed)
 

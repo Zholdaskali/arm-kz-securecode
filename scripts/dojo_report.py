@@ -1,4 +1,5 @@
 """Export an evidence-bound central report without source, secrets or free-text API fields."""
+from community_rules import load_catalog, guidance as rule_guidance
 import argparse
 from datetime import datetime, timezone
 import html
@@ -43,8 +44,8 @@ def summarize(findings, imports):
             state = 'inactive'
         else:
             state = latest.get(finding['id'], 'open')
-        rule_id = str(row.get('vuln_id_from_tool') or '').split('.')[-1]
-        row['review'] = RULE_CATALOG['rules'].get(rule_id, {}).get('review',
+        rule_id = str(row.get('vuln_id_from_tool') or '')
+        row['review'] = rule_guidance(rule_id, RULE_CATALOG).get('review',
             'Проверьте контекст, используемую версию и применимость находки; согласуйте исправление или исключение.')
         row['state'] = state
         row['assessment'] = 'requires_review' if not finding.get('verified') else 'verified_in_dojo'

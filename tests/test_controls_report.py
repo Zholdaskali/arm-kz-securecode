@@ -5,8 +5,10 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from community_rules import load_catalog
 from controls_report import ROOT, evaluate, validate_matrix, write_report
 
 
@@ -47,7 +49,7 @@ class ControlMatrixTests(unittest.TestCase):
             self.assertEqual(sca['technical_status'], 'not_checked')
             self.assertIsNone(sca['findings_count'])
 
-    def test_priority_pack_does_not_claim_disabled_standard_controls_were_checked(self):
+    def test_retired_rules_do_not_claim_community_coverage(self):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder); self.fixture(p)
             manifest = json.loads((p / 'run.json').read_text())
@@ -64,8 +66,10 @@ class ControlMatrixTests(unittest.TestCase):
             self.fixture(p, finding=True)
             _, data = evaluate(p, ROOT / 'controls/controls_kz.json')
             crypto = next(x for x in data['controls'] if x['control_id'] == 'SC-KZ-CRYPTO')
-            self.assertEqual(crypto['findings_count'], 1)
-            self.assertEqual(crypto['evidence']['pointers'], ['/results/0'])
+            self.assertIsNone(crypto['findings_count'])
+            self.assertEqual(crypto['technical_status'], 'not_checked')
+            self.assertEqual(crypto['evidence']['reason'], 'control_rules_not_enabled')
+            self.assertEqual(crypto['evidence']['pointers'], [])
             self.assertEqual(crypto['evidence']['sha256'], hashlib.sha256((p / 'semgrep.json').read_bytes()).hexdigest())
             self.assertEqual(crypto['normative_status'], 'requires_expert')
 
@@ -93,7 +97,7 @@ class ControlMatrixTests(unittest.TestCase):
 
     def test_unknown_rules_documents_and_duplicate_ids_are_rejected(self):
         matrix = json.loads((ROOT / 'controls/controls_kz.json').read_text())
-        catalog = json.loads((ROOT / 'rules/catalog.json').read_text())
+        catalog = load_catalog()
         for field, value in [('rule_ids', ['nonexistent-rule']), ('document_refs', ['unknown-document'])]:
             invalid = copy.deepcopy(matrix)
             invalid['controls'][0][field] = value
@@ -121,8 +125,28 @@ class ControlMatrixTests(unittest.TestCase):
         matrix = json.loads((ROOT / 'controls/controls_kz.json').read_text())
         matrix['controls'][0]['review_status'] = 'approved'
         with self.assertRaises(ValueError):
-            validate_matrix(matrix, json.loads((ROOT / 'rules/catalog.json').read_text()))
+            validate_matrix(matrix, load_catalog())
 
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ActiveCommunityControlTests(unittest.TestCase):
+    fixture = ControlMatrixTests.fixture
+    def test_full_community_id_keeps_evidence_pointer(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder); self.fixture(p, finding=True)
+            report = json.loads((p / 'semgrep.json').read_text())
+            report['results'][0]['check_id'] = 'rules.community.java.lang.security.audit.crypto.use-of-md5'
+            (p / 'semgrep.json').write_text(json.dumps(report))
+            matrix = json.loads((ROOT / 'controls/controls_kz.json').read_text())
+            control = next(c for c in matrix['controls'] if c['control_id'] == 'SC-KZ-CRYPTO')
+            control['rule_ids'] = ['java.lang.security.audit.crypto.use-of-md5']
+            matrix['controls'] = [control]
+            (p / 'matrix.json').write_text(json.dumps(matrix))
+            catalog = {'rules': {'java.lang.security.audit.crypto.use-of-md5': {'language': 'java'}}}
+            with patch('controls_report.load_catalog', return_value=catalog):
+                _, result = evaluate(p, p / 'matrix.json')
+            self.assertEqual(result['controls'][0]['technical_status'], 'findings_to_review')
+            self.assertEqual(result['controls'][0]['evidence']['pointers'], ['/results/0'])

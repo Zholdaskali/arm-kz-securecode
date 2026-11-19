@@ -12,11 +12,11 @@ on:
         type: string
         default: auto
       scan-profile:
-        description: fast (Semgrep/Gitleaks) or full (all scanners)
+        description: fast (OpenGrep/Gitleaks) or full (all scanners)
         type: string
         default: full
       gate-mode:
-        description: report, high, or strict; technical failures always fail
+        description: report, high, strict, or reviewed (Java/full); technical failures always fail
         type: string
         default: report
 
@@ -84,6 +84,11 @@ jobs:
         if: inputs.scan-profile == 'full'
         working-directory: securecode
         run: LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --rm -T trivy image --download-db-only --cache-dir /cache
+      - name: Install pinned OpenGrep and Community rules
+        working-directory: securecode
+        run: |
+          python3 scripts/setup_opengrep.py
+          python3 scripts/setup_community_rules.py
       - name: Run scanners
         id: scan
         continue-on-error: true

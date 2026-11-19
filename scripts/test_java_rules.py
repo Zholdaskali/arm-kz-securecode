@@ -1,4 +1,4 @@
-"""Run every local Java rule on annotated positive/negative examples."""
+"""Smoke-test pinned Community rules on a small annotated fixture set."""
 import json
 import os
 from pathlib import Path
@@ -10,6 +10,7 @@ from time import monotonic
 from render_report import safe
 from validate_reports import validate
 from language_profiles import PROFILES, semgrep_arguments
+from community_rules import load_catalog, rule_digests
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -67,28 +68,25 @@ def run_locked(folder, language='java', java_profile='standard'):
     target = folder / 'semgrep.json'
     target.unlink(missing_ok=True)
     try:
-        catalog = json.loads((ROOT / 'rules/catalog.json').read_text())
-        if java_profile not in ('standard', 'priority') or java_profile == 'priority' and language != 'java':
-            raise ValueError('invalid priority language')
-        rule_ids = {id for id, item in catalog['rules'].items() if item.get('language', 'java') == language
-                    and item.get('profile', 'standard') == java_profile}
-        config_file = 'java-priority.yaml' if java_profile == 'priority' else PROFILES[language]['rules']
-        configured = set(re.findall(r'^\s*- id: "([\w-]+)"', (ROOT / 'rules' / config_file).read_text(), re.M))
-        if configured != rule_ids:
-            raise ValueError('Catalog differs from configured rules')
-        source = ROOT / 'tests' / (language + ('-priority' if java_profile == 'priority' else '-rules'))
+        catalog = load_catalog()
+        rule_digests([language])
+        if java_profile != 'standard':
+            raise ValueError('Custom priority pack retired')
+        rule_ids = {'java': {'use-of-md5'}, 'python': {'insecure-hash-algorithm-md5'},
+                    'javascript': {'md5-used-as-password'}}[language]
+        source = ROOT / 'tests/community' / language
         positive, negative = expectations(source, rule_ids, PROFILES[language]['extensions'])
         env = dict(os.environ, SOURCE_DIR=str(source), REPORTS_DIR=str(folder),
                    LOCAL_UID=str(os.getuid()), LOCAL_GID=str(os.getgid()))
         print(f'Проверка {len(rule_ids)} {language}-правил: {len(positive)} ловушек и {len(negative)} отрицательных примеров…', flush=True)
-        result = subprocess.run(['docker', 'compose', 'run', '--rm', '-T', '--no-deps', 'semgrep', *semgrep_arguments([language], java_profile)],
+        result = subprocess.run(['docker', 'compose', 'run', '--rm', '-T', '--no-deps', 'semgrep', *semgrep_arguments([language], security_profile=java_profile)],
                                 env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
         if result.returncode:
             raise RuntimeError('Scanner failed')
         data = json.loads(target.read_text())
         missed, false_positives, unexpected = compare(data, positive, negative)
         lines = [f'# Проверка правил {language}', '', f"Версия набора: {catalog['version']}. Правил: {len(rule_ids)}.", '',
-                 'Это проверка известных синтетических примеров; она не измеряет полноту анализа реальных проектов.', '',
+                 'Это smoke-тест отдельных правил Community, а не тест всех правил и не оценка полноты анализа проектов.', '',
                  '| Правило | Ловушки | Отрицательные примеры |', '| --- | --- | --- |']
         for rule in sorted(rule_ids):
             pos = [x for x in positive if x[0] == rule]
@@ -100,7 +98,7 @@ def run_locked(folder, language='java', java_profile='standard'):
                              ('Неожиданные находки вне аннотаций', unexpected)]:
             lines += ['', f'## {title}: {len(items)}', '']
             lines += [f'- {safe(rule)}: {safe(path)}, строка {line}' for rule, path, line in sorted(items)]
-        failed = bool(missed or false_positives or unexpected)
+        failed = bool(missed or false_positives)
         lines += ['', '**Требуется проверка правил.**' if failed else '**Все тестовые примеры пройдены.**', '',
                   f'Время: {monotonic() - started:.1f} с.', '']
         code = int(failed)

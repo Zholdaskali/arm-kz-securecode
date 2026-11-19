@@ -11,6 +11,7 @@ import re
 import sys
 from urllib.parse import urlparse
 
+from community_rules import load_catalog, retired_ids
 from render_report import safe
 from validate_reports import validate
 from language_profiles import coverage
@@ -55,7 +56,7 @@ def validate_matrix(matrix, catalog):
         rules = control.get('rule_ids')
         if not isinstance(rules, list) or any(not isinstance(x, str) for x in rules):
             raise ValueError('Invalid rule ids')
-        if scanner == 'semgrep' and (not rules or not set(rules) <= set(catalog['rules'])):
+        if scanner == 'semgrep' and (not rules or not set(rules) <= (set(catalog['rules']) | retired_ids())):
             raise ValueError('Unknown local SAST rule')
         if scanner in ('trivy', 'gitleaks') and rules != ['*']:
             raise ValueError('External scanner rule selectors must use the explicit wildcard')
@@ -77,7 +78,7 @@ def scanner_evidence(folder, manifest, name):
         coverage(data, manifest['languages'])
     refs = []
     if name == 'semgrep':
-        refs = [(x['check_id'].split('.')[-1], f'/results/{i}') for i, x in enumerate(data['results'])]
+        refs = [(x['check_id'], f'/results/{i}') for i, x in enumerate(data['results'])]
     elif name == 'trivy':
         for i, result in enumerate(data.get('Results', [])):
             refs += [(x['VulnerabilityID'], f'/Results/{i}/Vulnerabilities/{j}')
@@ -89,7 +90,7 @@ def scanner_evidence(folder, manifest, name):
 
 def evaluate(folder, matrix_path):
     matrix = json.loads(matrix_path.read_text())
-    catalog = json.loads((ROOT / 'rules/catalog.json').read_text())
+    catalog = load_catalog()
     validate_matrix(matrix, catalog)
     manifest = json.loads((folder / 'run.json').read_text())
     if not isinstance(manifest, dict) or not isinstance(manifest.get('snapshot'), dict) or not isinstance(manifest.get('scanners'), dict):
@@ -130,13 +131,12 @@ def evaluate(folder, matrix_path):
         else:
             evidence, refs = scanners[control['scanner']]
             selectors = set(control['rule_ids'])
-            selected = [(rule, pointer) for rule, pointer in refs if '*' in selectors or rule in selectors]
+            selected = [(rule, pointer) for rule, pointer in refs if '*' in selectors or any(rule == id or rule.endswith('.' + id) for id in selectors)]
             complete = evidence['status'] == 'complete'
-            if control['scanner'] == 'semgrep' and manifest.get('java_security_profile') == 'priority':
-                if any(catalog['rules'][id].get('language', 'java') == 'java'
-                       and catalog['rules'][id].get('profile', 'standard') != 'priority' for id in selectors):
-                    complete = False
-                    evidence = dict(evidence, status='not_checked', reason='control_rules_not_enabled')
+            if control['scanner'] == 'semgrep' and not selectors <= set(catalog['rules']):
+                complete = False
+                selected = []
+                evidence = dict(evidence, status='not_checked', reason='control_rules_not_enabled')
             status = ('findings_to_review' if selected else 'completed_no_findings') if complete else 'not_checked'
             result.update(technical_status=status, findings_count=len(selected) if complete else None,
                           evidence=dict(evidence, pointers=[p for _, p in selected[:50]],

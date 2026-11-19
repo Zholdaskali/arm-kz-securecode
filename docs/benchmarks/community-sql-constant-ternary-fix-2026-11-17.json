@@ -1,0 +1,160 @@
+{
+  "patch": "sql-bounded-constant-ternary-v1",
+  "rule_id": "rules.community.java.lang.security.audit.sqli.tainted-sql-from-http-request",
+  "source_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "patch_lock": {
+    "id": "sql-bounded-constant-ternary-v1",
+    "path": "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
+    "upstream_sha256": "29e9de156fe5a3e04c574b8dc3f25c309d1da53f8dc7af11bc636675c03e76a8"
+  },
+  "installed_rule_sha256": "e1a1226b7824117d86484ebb33c5791e97164e9fde8c8559afc3159a1ce3ca2d",
+  "before": {
+    "tp": 234,
+    "fp": 143
+  },
+  "after": {
+    "tp": 234,
+    "fp": 135
+  },
+  "removed_cases": [
+    "BenchmarkTest00105",
+    "BenchmarkTest00333",
+    "BenchmarkTest00430",
+    "BenchmarkTest00514",
+    "BenchmarkTest00517",
+    "BenchmarkTest00601",
+    "BenchmarkTest00605",
+    "BenchmarkTest00766"
+  ],
+  "remaining_other_rule_signals": {
+    "BenchmarkTest00105": [
+      "rules.community.java.lang.security.audit.sqli.jdbc-sqli"
+    ],
+    "BenchmarkTest00333": [],
+    "BenchmarkTest00430": [],
+    "BenchmarkTest00514": [
+      "rules.community.java.lang.security.audit.sqli.jdbc-sqli"
+    ],
+    "BenchmarkTest00517": [
+      "rules.community.java.lang.security.audit.sqli.jdbc-sqli"
+    ],
+    "BenchmarkTest00601": [
+      "rules.community.java.lang.security.audit.sqli.jdbc-sqli"
+    ],
+    "BenchmarkTest00605": [
+      "rules.community.java.lang.security.audit.sqli.jdbc-sqli"
+    ],
+    "BenchmarkTest00766": []
+  },
+  "overall_before": {
+    "tp": 1248,
+    "fn": 167,
+    "fp": 552,
+    "tn": 773
+  },
+  "overall_after": {
+    "tp": 1248,
+    "fn": 167,
+    "fp": 549,
+    "tn": 776
+  },
+  "dangerous_case_sets_unchanged": true,
+  "no_new_raw_findings": true,
+  "benchmark_scanned_files": 2766,
+  "benchmark_errors": 0,
+  "upstream_checks": 118,
+  "upstream_checks_passed": 118,
+  "regressions": {
+    "counts": {
+      "tp": 23,
+      "fn": 0,
+      "fp": 0,
+      "tn": 11
+    },
+    "suites": [
+      {
+        "name": "sql-constant-ternary",
+        "counts": {
+          "tp": 13,
+          "fn": 0,
+          "fp": 0,
+          "tn": 5
+        },
+        "report_sha256": "ffff6a7ba73027497a6d00307d1abd6af5759f8dd26d1e4cbf03d6e72b9493df",
+        "fixture_sha256": {
+          "SafeConstantTrue.java": "9e5e0e8822fa74040372006b7d449d2d931b2e6d3484ae2e5b3013a5077bc095",
+          "SafeDifferentNumbers.java": "bf4db5a93db3703522b7cbc866f2692094f8ba0d551094823e875880f3d6ade7",
+          "SafeNegativeLocal.java": "8e844c6d70e76ec44a7bfe3dfe64fd4fb1a04edc3b8a3ee5293c0faca0f4ec9f",
+          "SafeThresholdOne.java": "3cd1bec273c289b1f636024e1b323568f05db4f0143979df86c67e934880f5f6",
+          "SafeUpperBound.java": "bbd611728bc314e5de215e0908d3080f628931ef718c2050eddd91e432e41bf9",
+          "UnsafeConditionalMutation.java": "31e9461ee3a57dabf6f7802cc540a67bcb8ab4edf5467be202d38408041d1f4f",
+          "UnsafeDynamicBranch.java": "340ee2533a555a411aa6c332d200ee493911c6678989cc71718d5fcd1dbb9914",
+          "UnsafeEqualThreshold.java": "613b2bdeaa453d0d9e2841c1b41072b97e93a6859a7ed0fa35117c62d63fe506",
+          "UnsafeFalseCondition.java": "60ade7f988bd9353fb70528d743028810e0fd032734df377fbb56edf8838d9b7",
+          "UnsafeFloatingRounding.java": "573469dad34b2b8f9a72b4ebb46b9cf4e3b394ef8501d41ed3ca9baf8b5468c6",
+          "UnsafeInputOnTrue.java": "a7b76da0d49410b8179fcc619670e6ecad966ac7448790790665e7e69c65a0c7",
+          "UnsafeInputReused.java": "96fa89f34ef7d4c7fc1fff2cf5eb242e699d94677aeed16fb30a3bcdb12b9f49",
+          "UnsafeMutation.java": "4d952445dbb3a96c779feca888779d052104a1d89e99827e4b7e98d1593f5b03",
+          "UnsafeOctal.java": "801c6fbb1261fab938f9063eb15eddf88c8b5b66660113de96f2420fab60624d",
+          "UnsafeOtherVariable.java": "069a2d7f85114766475beab9c57e80a8c3ab68c6e6416c8f734c0cc8ef6eab14",
+          "UnsafeOverflow.java": "d37a86ddb39ae52e110122659b9d6d7ee32798242aeee39c60be85b59e60e36c",
+          "UnsafeProductOverflow.java": "ef762e933e3bf2347efffa93e657bfe2f537584e5222517659be1b02acf15346",
+          "UnsafeUnknownCondition.java": "1b06755f0d1ccab0d0df77c6b69f628b9e0381e66b136238bce02eb917a6608b",
+          "expected.json": "41d0ef8e43494d109c8988a3baa00c54d85ffa939b595a5c5d87f2c997e01a4f"
+        }
+      },
+      {
+        "name": "sql-constant-ternary-holdout",
+        "counts": {
+          "tp": 10,
+          "fn": 0,
+          "fp": 0,
+          "tn": 6
+        },
+        "report_sha256": "ad8b05b5cdb802772452dd521146f86040260fdcb0c93da498551c203d9b88e2",
+        "fixture_sha256": {
+          "SafeDifferentThreshold.java": "8668a8a346dbaa4b6bb56c28761dbc246f3db98ee69ad173b2c4b6589e4584c3",
+          "SafeNegativeBoundary.java": "7de54909c5a57aed53dd2fe3a6eec944f5a46fed1b2cd76809d20d89836d2e5b",
+          "SafeNegativeValue.java": "5ef3c55c9a5b5f7db305c34e640f318a72936e537ba504829ee7728ce102eb34",
+          "SafeSmallValues.java": "71ec83a632bc8dbbb58b04cdb3f9cf69b7e8ef8b3a307519d77e95bf912a1d75",
+          "SafeZero.java": "e1a811cf82e58faa06e846fcb62f10e24aa6b80c765eeb9a0a559811622a3ad3",
+          "SafeZeroProduct.java": "57e632f52bcfcd472a6be8e55423abd87380f9f4081b85359fdfdf5429d9b064",
+          "UnsafeArraySideEffect.java": "2f1f237be433e5207a5ecd6405db185b127eceddb15a89b9b22cf11db710a7be",
+          "UnsafeBoundaryEqual.java": "774cbe1e3a5414325d9447ec2d5713457f7987f9345acbf7bdb03849719c8b20",
+          "UnsafeConcatenatedTrueBranch.java": "0f1fa546b8744219a55717516f55bf5da328b10029189cf1e6133fd31d049504",
+          "UnsafeInputAfterExpression.java": "e1c85400bcbe63218625725b46010cd6c267bcc205d7efb5d29f173291212f3e",
+          "UnsafeInterveningWrite.java": "47f032994b6a56a024210ba4c99243057e7e658ce49b3c0ea28c83edf5322f86",
+          "UnsafeLongOverflow.java": "cdde6ed9f0e95877ed9eb6a68b1b7c161485f2854c10d3cd5fa4311f82919ade",
+          "UnsafeMaxThresholdEqual.java": "c0be0998c113f2c42db51fab351e01b5c649450f5b32e7a0f652715d1baaaa95",
+          "UnsafeNegativeValue.java": "1cd6fbbcf3687df525f023d77345dc387b32be2e5ebe09734db104a256c84450",
+          "UnsafeOctalOperand.java": "9fda1d32490a317602e9df733182319448fbad4c2a27be77d6d35a7b25abd14c",
+          "UnsafeShadowedField.java": "cd833c0d3f37c67f53c864650143a4538098ec9dd3202488d38fede5e652c5b5",
+          "expected.json": "5712dd4b1b14fb6e81897e8d0de511958fc0bbba9f03832b6a13b567bc035950"
+        }
+      }
+    ],
+    "upstream_checks": 1,
+    "rule_sha256": "e1a1226b7824117d86484ebb33c5791e97164e9fde8c8559afc3159a1ce3ca2d",
+    "upstream_report_sha256": "0a1555af22d1f19b788c0354ebdcf8f2940d3890a0954f42575c898d15859e77"
+  },
+  "unit_tests": 144,
+  "evidence_sha256": {
+    "baseline/semgrep.json": "6f718ffde6d45db1dd838797ce96a2a589e5165253367a9c5469426c1ed306c4",
+    "candidate/semgrep.json": "466e7d5fb1e7ca43551d8c104a0d55e8f1db445de137d961e33b5b5363b40dd5",
+    "holdout/semgrep.json": "3147c96edb4e14fb718d6752aa7ce4f90313550ae26e05b192e5eedd5b39c7ed",
+    "benchmark/semgrep.json": "f04803e3e952e70b0091d0664e2241f28dbf4b33cffbbc72680686f6fef1fa72",
+    "upstream-all/tests.json": "0d9523bea751b3cb55e8f0b8baef791a1c64621562dae7a6405262dc067e6278"
+  },
+  "limitations": [
+    "Narrow literal int multiply-plus comparison and adjacent statements only",
+    "Additional 16 boundary cases were engineered after freezing the candidate, not a random independent project",
+    "Benchmark was used during development; improvement is not a production precision estimate",
+    "Other heuristic JDBC rule still reports five corrected cases",
+    "CWE-category mapping approximate; not an official OWASP scorecard"
+  ],
+  "lifecycle": {
+    "run_id": "82febca88bd44f4a957ffe83238030ce",
+    "status": "complete",
+    "catalog_version": "community-a5ad1714f00c+jwt-local-hmac256-overwrite-v1,sql-bounded-constant-ternary-v1"
+  }
+}

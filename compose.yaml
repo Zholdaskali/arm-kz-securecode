@@ -10,15 +10,14 @@ x-common: &common
   mem_limit: 2g
   pids_limit: 256
 services:
+  # Compatibility service/artifact name; actual engine is OpenGrep (see run.json).
   semgrep:
     <<: *common
-    image: semgrep/semgrep:1.184.0@sha256:cc1b68266f267878b39739373ea9985b9a78e5d64497dd875c8de100b22695ed
+    image: afm-kz-securecode-opengrep:2.0.0
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     network_mode: none
     environment:
       HOME: /tmp
-      SEMGREP_SEND_METRICS: "off"
-      SEMGREP_ENABLE_VERSION_CHECK: "0"
     volumes:
       - type: bind
         source: ${SOURCE_DIR:-./examples/java-demo}
@@ -29,8 +28,8 @@ services:
       - ./rules:/rules:ro
       - ${REPORTS_DIR:-./reports}:/reports
       - ./scripts:/scripts:ro
-    entrypoint: [semgrep]
-    command: [scan, --jobs, "2", --config, /rules/java-security.yaml, --metrics=off, --disable-version-check, --strict, --json, --output, /reports/semgrep.json, /src]
+    entrypoint: [/opengrep]
+    command: [scan, --jobs, "2", --config, /rules/community/java, --taint-intrafile, --max-memory, "1024", --timeout, "5", --disable-nosem, --no-git-ignore, --x-ignore-semgrepignore-files, --strict, --json, --output, /reports/semgrep.json, /src]
   trivy-cache-init:
     <<: *common
     image: aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c

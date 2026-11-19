@@ -16,3 +16,7 @@ target/
 # Private local GitLab credentials, runner and imported repositories
 lab/local-gitlab/.state/
 infra/defectdojo/.state/
+
+# Downloaded SRL rules: internal use only, not redistributed
+rules/community/
+rules/.community-*/

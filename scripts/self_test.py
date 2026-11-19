@@ -19,7 +19,7 @@ def assess(name, data, positive):
     if not positive:
         return count == 0, f'Ожидалось 0 находок, получено {count}'
     if name == 'semgrep':
-        found = any(x['check_id'].split('.')[-1] == 'java-insecure-md5'
+        found = any(x['check_id'].split('.')[-1] == 'use-of-md5'
                     and x['path'].endswith('/LegacyDigest.java')
                     and x['start'].get('line') == 10 for x in data['results'])
         return found, 'Ловушка MD5: LegacyDigest.java:10'

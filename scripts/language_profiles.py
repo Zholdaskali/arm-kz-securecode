@@ -2,9 +2,9 @@
 from pathlib import Path
 
 PROFILES = {
-    'java': {'extensions': ('.java',), 'rules': 'java-security.yaml'},
-    'python': {'extensions': ('.py',), 'rules': 'python-security.yaml'},
-    'javascript': {'extensions': ('.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs'), 'rules': 'javascript-security.yaml'},
+    'java': {'extensions': ('.java',), 'rules': 'community/java'},
+    'python': {'extensions': ('.py',), 'rules': 'community/python'},
+    'javascript': {'extensions': ('.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs'), 'rules': 'community/javascript'},
 }
 
 
@@ -32,25 +32,26 @@ def select_languages(counts, requested):
     return result
 
 
-def rule_files(languages, java_profile='standard'):
-    if java_profile not in ('standard', 'priority'):
-        raise ValueError('JAVA_SECURITY_PROFILE: standard or priority')
-    if not languages or any(name not in PROFILES for name in languages):
-        raise ValueError('Unknown language profile')
-    return ['java-priority.yaml' if name == 'java' and java_profile == 'priority'
-            else PROFILES[name]['rules'] for name in languages]
+def rule_profile(language, java_profile='standard', security_profile=None):
+    if java_profile not in ('standard', 'community') or security_profile not in (None, 'standard', 'community'):
+        raise ValueError('Custom priority packs retired; use Community rules')
+    return 'community'
 
 
-def semgrep_arguments(languages, java_profile='standard'):
+def rule_files(languages, java_profile='standard', security_profile=None):
+    rule_profile('java', java_profile, security_profile)
     if not languages or any(name not in PROFILES for name in languages):
         raise ValueError('Unknown language profile')
+    return [PROFILES[name]['rules'] for name in languages] + (['community/typescript'] if 'javascript' in languages else [])
+
+
+def semgrep_arguments(languages, java_profile='standard', security_profile=None):
     args = ['scan', '--jobs', '2']
-    for file in rule_files(languages, java_profile):
+    for file in rule_files(languages, java_profile, security_profile):
         args += ['--config', '/rules/' + file]
-    if java_profile == 'priority' and 'java' in languages:
-        # Pinned CE 1.184.0 contract; covered by real ignore/nosem fixtures.
-        args += ['--disable-nosem', '--no-git-ignore', '--x-ignore-semgrepignore-files']
-    return args + ['--metrics=off', '--disable-version-check', '--strict', '--json',
+    return args + ['--disable-nosem', '--no-git-ignore', '--x-ignore-semgrepignore-files',
+                   '--taint-intrafile', '--max-memory', '1024', '--timeout', '5',
+                   '--timeout-threshold', '3', '--strict', '--json',
                    '--output', '/reports/semgrep.json', '/src']
 
 

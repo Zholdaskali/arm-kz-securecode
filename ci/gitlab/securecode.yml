@@ -11,13 +11,11 @@
     SECURECODE_GATE_MODE: report
     SECURECODE_SCAN_PROFILE: full
     SECURECODE_LANGUAGE_PROFILE: auto
-    # Java only: standard broad pack or narrow priority SQL/shell pack.
-    JAVA_SECURITY_PROFILE: standard
     # Optional trusted build artifacts from the SAME pipeline/commit, via needs:artifacts.
     SECURECODE_JAVA_BYTECODE_DIR: ''
     # Pre-provision the pinned upstream ZIP on the runner; see docs/java-bytecode.md.
     SECURECODE_FINDSECBUGS_TOOL_ZIP: ''
-    # Explicit reviewed JSON scope; affects Semgrep only. Empty means no extra exclusions.
+    # Explicit reviewed JSON scope; affects OpenGrep only. Empty means no extra exclusions.
     SECURECODE_SAST_SCOPE_FILE: ''
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -45,6 +43,8 @@
       git -C "$securecode_workspace/tool" remote add origin https://github.com/Zholdaskali/arm-kz-securecode.git
       git -C "$securecode_workspace/tool" fetch -q --depth=1 origin "$SECURECODE_REF"
       git -C "$securecode_workspace/tool" checkout -q --detach FETCH_HEAD
+      python3 "$securecode_workspace/tool/scripts/setup_opengrep.py"
+      python3 "$securecode_workspace/tool/scripts/setup_community_rules.py"
       securecode_status=0
       python3 "$securecode_workspace/tool/scripts/ci_scan.py" \
         --project-root "$CI_PROJECT_DIR" \

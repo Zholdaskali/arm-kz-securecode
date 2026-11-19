@@ -1,39 +1,19 @@
-# Приоритетные Java-проверки и решения о блокировке merge
+# Блокировка merge и согласованные исключения
 
-## Что добавлено
-
-| Opt-in правило | Сценарий высокого приоритета |
-| --- | --- |
-| `java-priority-sql-input` | Ввод из типизированного Servlet request или Spring RequestParam достигает SQL в выбранных JDBC/JdbcTemplate вызовах |
-| `java-priority-shell-input` | Такой ввод достигает `sh/bash -c` через выбранные ProcessBuilder/Runtime вызовы |
-
-Severity Semgrep — `ERROR`. Это кандидаты на SQL-инъекцию и выполнение команд,
-а не автоматически подтверждённая эксплуатируемость. MD5, Random и широкие
-URI/path-предупреждения в узкий набор не включены. Произвольные фреймворки,
-межметодные цепочки, Windows shell, все источники ввода и варианты JDBC не покрыты.
-
-Каталог 3.3.0 содержит 38 правил: 36 стандартных и два отдельных приоритетных.
-По умолчанию работает стандартный набор. Priority заменяет стандартные
-Java-правила. Python/JS при auto продолжают использовать свои стандартные наборы.
-
-```bash
-SOURCE_DIR="/path/to/checkout" LANGUAGE_PROFILE=java \
-JAVA_SECURITY_PROFILE=priority bash scripts/scan.sh
-```
-
-В priority отключены подавления `nosemgrep`, `.gitignore` и проектные
-`.semgrepignore`. Последнее использует внутренний флаг закреплённой CE 1.184.0
-`--x-ignore-semgrepignore-files`: обновление Semgrep требует повторной регрессии
-обхода. Доверенная SAST scope-конфигурация и прочие ограничения сканера остаются.
-Полнота проверки всех файлов и уязвимостей не гарантируется.
+Собственные priority-правила удалены. Используются [Community Rules](community-rules.md).
+Переменная `JAVA_SECURITY_PROFILE=priority` отклоняется, чтобы старый сценарий
+не начал незаметно проверять другой набор. Шаблон `ci/gitlab/java-priority.yml`
+сохранил имя для совместимости, но выбирает Java Community + reviewed/full.
+[Проверенный список reviewed](java-reviewed-gate.md) содержит DES/RC4; прочие SAST-сигналы не блокируют.
+Начните с режима report и разберите применимость и шум перед блокировкой.
 
 ## Как запрещается merge
 
-В режиме **high** новые правила блокируют job. Trivy HIGH/CRITICAL и любой
+В режиме **high** срабатывания Semgrep с severity ERROR блокируют job. Trivy HIGH/CRITICAL и любой
 Gitleaks-сигнал тоже блокируют. Исключения ниже реализованы для Semgrep-находок;
 они не отключают другие сканеры. Режим report остаётся наблюдательным.
 
-Подготовлен [шаблон GitLab](../ci/gitlab/java-priority.yml): Java priority,
+Подготовлен [шаблон GitLab](../ci/gitlab/java-priority.yml): Java Community,
 high и **full в MR**, чтобы зависимости тоже проверялись до merge. Нужны
 настройка runner/tag и `SECURECODE_REF` — полный проверенный SHA SecureCode.
 Существующий общий шаблон скачивает инструмент из GitHub: runner должен иметь

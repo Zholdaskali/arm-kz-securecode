@@ -36,3 +36,11 @@ class LabTrapsTests(unittest.TestCase):
             (p / 'gitleaks.json').write_text('[]')
             with self.assertRaises(FileNotFoundError):
                 lab.assess(p, {'semgrep_rules': []}, 'full')
+
+    def test_explicit_uncovered_trap_is_not_silently_removed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / 'semgrep.json').write_text('{"results": []}')
+            (p / 'gitleaks.json').write_text('[]')
+            checks = {'semgrep_checks': [{'name': 'tempfile trap', 'rule_ids': []}]}
+            self.assertIn(('tempfile trap', 'MISSED'), lab.assess(p, checks, 'fast'))

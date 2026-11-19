@@ -24,7 +24,7 @@ def execute(project_root, source_path, output, mode, profile='full', language_pr
     source = target_path(project_root, source_path)
     if profile not in ('fast', 'full'):
         raise ValueError('unknown scan profile')
-    if mode not in ('report', 'high', 'strict'):
+    if mode not in ('report', 'high', 'strict', 'reviewed'):
         raise ValueError('unknown gate policy')
     if output.is_symlink():
         raise ValueError("output cannot be a symlink")
@@ -57,7 +57,7 @@ def main():
     parser.add_argument('--project-root', required=True, type=Path)
     parser.add_argument('--source-path', default='.')
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--mode', choices=('report', 'high', 'strict'), default='report')
+    parser.add_argument('--mode', choices=('report', 'high', 'strict', 'reviewed'), default='report')
     parser.add_argument('--profile', choices=('fast', 'full'), default='full')
     parser.add_argument('--language-profile', choices=('auto', 'java', 'python', 'javascript', 'typescript'), default='auto')
     parser.add_argument('--java-bytecode-dir', default=os.environ.get('SECURECODE_JAVA_BYTECODE_DIR') or None)

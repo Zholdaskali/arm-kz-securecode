@@ -1,4 +1,5 @@
 """Import native scanner reports with safe redaction and explicitly scoped reimport."""
+from community_rules import load_catalog, guidance as rule_guidance
 import argparse
 import copy
 import hashlib
@@ -11,6 +12,7 @@ from dojo_client import Client, DojoError
 from language_profiles import coverage
 from render_report import RULE_CATALOG
 from validate_reports import validate
+from sast_engine import public_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 SCAN_TYPES = {'semgrep': 'Semgrep JSON Report', 'trivy': 'Trivy Scan', 'gitleaks': 'Gitleaks Scan'}
@@ -44,7 +46,7 @@ def sanitized(scanner, raw):
     if scanner == 'semgrep':
         results = []
         for item in raw['results']:
-            guidance = RULE_CATALOG['rules'].get(item['check_id'].split('.')[-1], {})
+            guidance = rule_guidance(item['check_id'], RULE_CATALOG)
             severity = item['extra']['severity']
             if severity not in ('INFO', 'WARNING', 'ERROR'):
                 raise ValueError('invalid severity')
@@ -76,6 +78,7 @@ def sanitized(scanner, raw):
 
 def build_plan(reports, project, branch):
     manifest = json.loads((reports / 'run.json').read_text())
+    engine=public_identity(manifest.get('sast_engine')) or {}
     if not branch.strip() or len(branch) > 120 or '\n' in branch:
         raise ValueError('explicit branch required')
     if not re.fullmatch('[a-f0-9]{40}', manifest.get('git', {}).get('commit') or ''):
@@ -107,7 +110,9 @@ def build_plan(reports, project, branch):
             scope = project['source_path']
             if scanner == 'semgrep':
                 scope += ' / ' + ','.join(sorted(manifest['languages'])) + ' / ' + manifest['rules_sha256'][:16]
-            payloads.append(dict(scanner=scanner, scan_type=scan_type, test_title=scanner + ' / ' + scope,
+                if engine:
+                    scope += ' / ' + engine['name'] + ' ' + engine['version'] + ' ' + engine['mode']
+            payloads.append(dict(scanner=scanner, scan_type=scan_type, test_title=(engine.get('name',scanner) if scanner=='semgrep' else scanner) + ' / ' + scope,
                 findings=count, raw_sha256=hashlib.sha256(raw_bytes).hexdigest(), data=sanitized(scanner, data)))
             checks[scanner] = 'complete'
         except (OSError, ValueError, KeyError, TypeError):

@@ -75,3 +75,13 @@ class GateExceptionsTests(unittest.TestCase):
             report['results'].pop()
             result = m.capture_file_hashes(root, report)
             self.assertEqual(result['App.java'], '488005390aa884a3e34c894cf187ee2839e4f829f8ecad321a618c8c3455eba0')
+
+    def test_same_suffix_in_different_community_rules_cannot_share_permission(self):
+        m = self.module()
+        manifest = {'rules_sha256': 'b'*64, 'finding_file_sha256': {'App.java': 'c'*64}}
+        row = {'check_id': 'rules.community.java.framework_a.security.injection',
+               'path': '/src/App.java', 'start': {'line': 4}}
+        first = m.identify(row, manifest, 'org/app', 'main')
+        row['check_id'] = 'rules.community.java.framework_b.security.injection'
+        second = m.identify(row, manifest, 'org/app', 'main')
+        self.assertNotEqual(first['fingerprint'], second['fingerprint'])

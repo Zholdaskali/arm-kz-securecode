@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "version": "java-reviewed-opengrep-1",
+  "upstream_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "scope": "Forbidden DES and RC4 instantiation; policy violations, not automatic exploitability verdicts",
+  "rules": [
+    {
+      "id": "rules.community.java.lang.security.audit.crypto.des-is-deprecated",
+      "path": "java/lang/security/audit/crypto/des-is-deprecated.yaml",
+      "sha256": "90c12737cdbd1308d37474b3456839a7572f86ae41f8d050716d7d76643aa072"
+    },
+    {
+      "id": "rules.community.java.lang.security.audit.crypto.use-of-rc4",
+      "path": "java/lang/security/audit/crypto/use-of-rc4.yaml",
+      "sha256": "1928974ce65de38298898daffc4c11dfc34ae588e7c3f50a691f4af842a583d2"
+    }
+  ],
+  "sast_engine": {
+    "name": "opengrep",
+    "version": "2.0.0",
+    "mode": "intrafile",
+    "binary_sha256": {
+      "arm64": "6257b65423a744b704af2ff9beeb8f222c2f6925236af386b56b031d4c06d6d8",
+      "amd64": "37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0"
+    },
+    "jobs": 2,
+    "max_memory_mib": 1024,
+    "timeout_seconds": 5,
+    "interfile": false
+  }
+}

@@ -1,5 +1,6 @@
 """Host-side lifecycle for isolated scanner runs; requires Python 3.9+."""
 from concurrent.futures import ThreadPoolExecutor
+from collections import Counter
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -12,11 +13,13 @@ import uuid
 
 from render_report import render
 from controls_report import write_report as write_controls_report
-from language_profiles import PROFILES, select_languages, semgrep_arguments, coverage, rule_files
+from community_rules import load_catalog, rule_digests, lock_data
+from language_profiles import PROFILES, select_languages, semgrep_arguments, coverage, rule_profile
 from gate_exceptions import capture_file_hashes
 from validate_reports import validate
 from source_snapshot import snapshot
 from java_bytecode import run_bytecode
+from sast_engine import descriptor as sast_descriptor, check_report
 from sast_scope import prepare_scope
 from dependency_coverage import describe as describe_dependencies
 
@@ -73,12 +76,27 @@ def run_one(name, env, folder, run_id, timeout):
         command = ['run', '--rm', '-T', '--no-deps', '--name', container, name]
         if name == 'semgrep':
             languages = json.loads(env.get('SCAN_LANGUAGES', '["java"]'))
-            command += semgrep_arguments(languages, env.get('JAVA_SECURITY_PROFILE', 'standard'))
+            command += semgrep_arguments(languages, env.get('JAVA_SECURITY_PROFILE', 'standard'), env.get('SECURITY_PROFILE'))
         result = compose(*command, env=env, timeout=timeout, capture=False)
         status['exit_code'] = result.returncode
+        if name == 'semgrep':
+            data = json.loads((folder/'semgrep.json').read_text())
+            check_report(data)
+            status['engine'] = sast_descriptor()
+            if data.get('errors'):
+                if not isinstance(data['errors'],list):
+                    raise ValueError('Invalid scanner error list')
+                types=[]
+                for error in data['errors']:
+                    kind=error.get('type') if isinstance(error,dict) else None
+                    kind=kind[0] if isinstance(kind,list) and kind else kind
+                    types.append(kind if isinstance(kind,str) and kind in ('PartialParsing','ParseError','Timeout','Out of memory') else 'Other')
+                status.update(reason='partial_analysis',error_types=dict(Counter(types)))
+                return status
         if result.returncode not in ((0, 10) if name == 'gitleaks' else (0,)):
             return status
-        data = json.loads((folder / (name + '.json')).read_text())
+        if name != 'semgrep':
+            data = json.loads((folder / (name + '.json')).read_text())
         count = validate(name, data)
         if name == 'gitleaks' and ((result.returncode == 10) != bool(count)):
             raise ValueError('inconsistent Gitleaks status')
@@ -107,7 +125,7 @@ def run_one(name, env, folder, run_id, timeout):
             status.update(status='technical_error', reason='container_cleanup_failed')
         status['seconds'] = round(monotonic() - started, 3)
         atomic_json(folder / (name + '-status.json'), status)
-        print(f"{name}: {status['status']}" + (f" ({status['reason']})" if status['reason'] else ''), flush=True)
+        print(f"{'OpenGrep' if name == 'semgrep' else name}: {status['status']}" + (f" ({status['reason']})" if status['reason'] else ''), flush=True)
     return status
 
 
@@ -173,6 +191,7 @@ def run():
         folder.mkdir(parents=True, mode=0o700)
         manifest = dict(run_id=run_id, started_at=datetime.now(timezone.utc).isoformat(),
                         status='running', mode=mode, profile=profile, timeout_seconds=timeout,
+                        sast_engine=sast_descriptor(),
                         phase_seconds=timings)
         atomic_json(folder / 'run.json', manifest)
         configured = compose('config', '--format', 'json')
@@ -200,12 +219,14 @@ def run():
         requested_language = os.environ.get('LANGUAGE_PROFILE', 'auto')
         languages = select_languages(sast_counts, requested_language)
         manifest['language_profile'] = requested_language
-        manifest['rule_catalog_version'] = json.loads((ROOT / 'rules/catalog.json').read_text())['version']
+        manifest['rule_catalog_version'] = load_catalog()['version']
         manifest['languages'] = languages
         java_profile = os.environ.get('JAVA_SECURITY_PROFILE', 'standard')
-        manifest['java_security_profile'] = java_profile
-        manifest['rule_files_sha256'] = {file: hashlib.sha256(
-            (ROOT / 'rules' / file).read_bytes()).hexdigest() for file in rule_files(languages, java_profile)}
+        security_profile = os.environ.get('SECURITY_PROFILE')
+        manifest['rule_profiles'] = {name: rule_profile(name, java_profile, security_profile) for name in languages}
+        manifest['java_security_profile'] = rule_profile('java', java_profile, security_profile)
+        manifest['rule_files_sha256'] = rule_digests(languages)
+        manifest['rule_source'] = dict({k: lock_data()[k] for k in ('repository', 'commit', 'selection')}, patches=lock_data().get('patches', []))
         manifest['rules_sha256'] = hashlib.sha256(json.dumps(manifest['rule_files_sha256'], sort_keys=True).encode()).hexdigest()
         manifest['status'] = 'scanning'
         atomic_json(folder / 'run.json', manifest)
