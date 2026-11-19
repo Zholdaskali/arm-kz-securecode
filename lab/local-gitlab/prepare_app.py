@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def prepare(app, tool):
     folder = app / 'securecode_lab_cases'
     folder.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT/'lab/local-gitlab/sast-scope.json', app/'.securecode-sast-scope.json')
     folder.joinpath('positive.py').write_text('''# Synthetic scanner fixtures. Never import or execute.
 import hashlib, pickle, tempfile, subprocess, requests, yaml, flask
 
@@ -93,7 +94,7 @@ securecode:
       status=0
       python3 "$SECURECODE_TOOL/scripts/setup_opengrep.py"
       python3 "$SECURECODE_TOOL/scripts/setup_community_rules.py"
-      python3 "$SECURECODE_TOOL/scripts/ci_scan.py" --project-root "$CI_PROJECT_DIR" --output "$output" --profile "$PROFILE" --mode report || status=$?
+      python3 "$SECURECODE_TOOL/scripts/ci_scan.py" --project-root "$CI_PROJECT_DIR" --output "$output" --profile "$PROFILE" --mode report --sast-scope-file .securecode-sast-scope.json || status=$?
       python3 "$SECURECODE_TOOL/scripts/ci_publish.py" --reports "$SECURECODE_TOOL/reports" --output "$output" || status=2
       mkdir -p .securecode-reports
       for name in review.md run.json gate.md gate-findings.json controls-kz.md controls-kz.json dojo-import.json central-report.json central-report.html; do
