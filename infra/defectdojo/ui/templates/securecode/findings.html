@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="sc-page">
+    <nav class="sc-breadcrumbs" aria-label="Навигация">
+        <a href="{% url 'securecode_projects' %}">Проекты</a><span aria-hidden="true">/</span>
+        <a href="{% url 'securecode_project' product.id %}">{{ product.name }}</a><span aria-hidden="true">/</span>
+        <a href="{% url 'securecode_commit' product.id commit_key %}">Коммит</a><span aria-hidden="true">/</span>
+        <a href="{% url 'securecode_run' product.id commit_key run_key %}">Проверка</a><span aria-hidden="true">/</span>
+        <span>Находки</span>
+    </nav>
+    {% include "securecode/workflow.html" %}
+    <h1 class="sc-heading">Находки · {{ scanner_label }}</h1>
+
+    {% if historical_only %}
+        <section class="sc-card sc-warning">
+            Исторические результаты этого импорта не сохранены как снимок. Текущие Finding могли измениться
+            при повторных импортах, поэтому они не показываются как результаты выбранного коммита.
+            Откройте Import History в карточке Test для истории импортов.
+        </section>
+    {% else %}
+        <section class="sc-card sc-warning">
+            Ниже отображается текущее состояние Finding в DefectDojo для Test, актуального на данный момент.
+            Это не снимок на дату импорта; ручные изменения также могут влиять на статус.
+            Содержимое и значения секретов Gitleaks не выводятся.
+        </section>
+        <section class="sc-card">
+            <form method="get" class="sc-filters">
+                <label>
+                    Поиск
+                    <input type="search" name="q" value="{{ query }}" placeholder="Название, правило, CVE или файл">
+                </label>
+                <label>
+                    Severity
+                    <select name="severity">
+                        <option value="">Все уровни</option>
+                        {% for severity in severities %}
+                            <option value="{{ severity }}"{% if severity_filter == severity %} selected{% endif %}>{{ severity }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>
+                    Статус
+                    <select name="status">
+                        <option value="">Все статусы</option>
+                        {% for key, label in statuses.items %}
+                            <option value="{{ key }}"{% if status_filter == key %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label>
+                    Сортировка
+                    <select name="sort">
+                        <option value="severity"{% if sort == "severity" %} selected{% endif %}>По severity</option>
+                        <option value="title"{% if sort == "title" %} selected{% endif %}>По названию</option>
+                        <option value="rule"{% if sort == "rule" %} selected{% endif %}>По правилу / CVE</option>
+                        <option value="file"{% if sort == "file" %} selected{% endif %}>По пути файла</option>
+                        <option value="status"{% if sort == "status" %} selected{% endif %}>По статусу</option>
+                    </select>
+                </label>
+                <button type="submit" class="sc-button">Применить</button>
+            </form>
+        </section>
+
+        {% if section_counts %}
+            <section class="sc-card" aria-label="Состояние разбора">
+                <p>Сначала показаны сигналы, требующие разбора. Подтверждённые проблемы остаются в работе; записи с решением находятся ниже.</p>
+                {% for item in section_counts %}<span class="sc-pill">{{ item.label }}: {{ item.count }} сигналов</span> {% endfor %}
+            </section>
+        {% endif %}
+        {% if groups %}
+            {% for group in groups %}
+                <h2>{{ group.label }}</h2>
+                {% if group.resolved %}<p class="sc-muted">Сохранены для истории: ложные срабатывания, принятые риски и закрытые записи. Они не перемешиваются с ожидающими разбора.</p>{% endif %}
+                <div class="sc-table-wrap">
+                    <table class="sc-table">
+                        <thead><tr><th>Уровень риска</th><th>Проблема</th><th>Правило / CVE</th><th>Файл и строка</th><th>Решение по случаю / статус записи</th><th></th></tr></thead>
+                        <tbody>
+                            {% for row in group.rows %}
+                                <tr>
+                                    <td><span class="sc-pill">{{ row.finding.severity }}</span></td>
+                                    <td>{{ row.name|default:"Название не указано" }}</td>
+                                    <td>{{ row.rule|default:"Не указано" }}</td>
+                                    <td>
+                                        {% if row.finding.file_path %}
+                                            <code>{{ row.finding.file_path }}</code>
+                                            {% if row.finding.line %}:{{ row.finding.line }}{% endif %}
+                                        {% elif row.finding.component_name %}
+                                            {{ row.finding.component_name }}
+                                            {% if row.finding.component_version %} {{ row.finding.component_version }}{% endif %}
+                                        {% else %}
+                                            Не указаны
+                                        {% endif %}
+                                    </td>
+                                    <td>{% if row.is_sast %}<small>Сигнал найден сканером</small><br>{% endif %}
+                                    {% if row.is_sast and not row.case_linked %}Нет однозначно связанного случая<br><small>Статус записи: {{ row.status_label }}</small>{% else %}<strong>{{ row.status_label }}</strong>{% if row.decision_inherited %}<br><small>Решение по совпадающему случаю из другого запуска</small>{% endif %}{% endif %}</td>
+                                    <td><a href="{{ row.url }}">{% if row.case_linked %}Открыть случай и решение{% else %}Открыть запись{% endif %}</a></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endfor %}
+
+            {% if page_obj.paginator.num_pages > 1 %}
+                <nav class="sc-card" aria-label="Страницы">
+                    {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}&amp;q={{ query|urlencode }}&amp;severity={{ severity_filter|urlencode }}&amp;status={{ status_filter|urlencode }}&amp;sort={{ sort|urlencode }}">Назад</a>
+                    {% endif %}
+                    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}&amp;q={{ query|urlencode }}&amp;severity={{ severity_filter|urlencode }}&amp;status={{ status_filter|urlencode }}&amp;sort={{ sort|urlencode }}">Далее</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        {% else %}
+            <section class="sc-card">
+                <h2>Находок по фильтрам нет</h2>
+                <p class="sc-muted">Нет доступных находок с такими фильтрами. Измените фильтры или проверьте права просмотра. Это не означает, что исторический импорт был пустым.</p>
+            </section>
+        {% endif %}
+    {% endif %}
+</main>
+{% endblock content %}

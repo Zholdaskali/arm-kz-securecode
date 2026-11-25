@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load tz %}
+
+{% block content %}
+<main class="sc-page">
+    <p class="sc-muted">Время отчётов: Алматы (UTC+5).</p>
+    <nav class="sc-breadcrumbs" aria-label="Навигация">
+        <a href="{% url 'securecode_overview' %}">Обзор</a><span aria-hidden="true">/</span><span>Проекты</span>
+    </nav>
+    <h1 class="sc-heading">Проекты</h1>
+    <p class="sc-subtitle">Проекты и импорты, доступные вашей учётной записи в DefectDojo.</p>
+
+    <section class="sc-card">
+        <form method="get" class="sc-filters">
+            <label>
+                Поиск проекта, репозитория или команды
+                <input type="search" name="q" value="{{ query }}" placeholder="Например, securecode">
+            </label>
+            <label><span>Тестовые данные</span><span><input type="checkbox" name="include_tests" value="1" {% if include_tests %}checked{% endif %}> Показать тестовые проекты</span></label><button type="submit" class="sc-button">Найти</button>
+        </form>
+    </section>
+
+    {% if projects %}
+        <div class="sc-table-wrap">
+            <table class="sc-table">
+                <thead>
+                    <tr>
+                        <th>Проект</th>
+                        <th>Репозиторий</th>
+                        <th>Ответственная команда</th>
+                        <th>Результаты загружены</th>
+                        <th>Активные записи последнего запуска (включая CVE)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in projects %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'securecode_project' row.product.id %}">{{ row.product.name }}</a>
+                            </td>
+                            <td>{{ row.metadata.repository|default:"Не указан" }}</td>
+                            <td>{{ row.metadata.responsible_team|default:"Не указана" }}</td>
+                            <td>
+                                {% if row.last_import %}
+                                    {{ row.last_import|timezone:"Asia/Almaty"|date:"d.m.Y H:i:s T" }}
+                                {% else %}
+                                    <span class="sc-muted">Нет импорта SecureCode</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ row.active_findings }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="sc-muted">Счётчик показывает активные находки в последнем импортированном запуске проекта, а не сумму всех исторических запусков.</p>
+    {% else %}
+        <section class="sc-card">
+            <h2>Проекты не найдены</h2>
+            <p class="sc-muted">Нет доступных проектов или подходящих результатов поиска. Доступ ограничивается штатными правами DefectDojo.</p>
+        </section>
+    {% endif %}
+</main>
+{% endblock content %}

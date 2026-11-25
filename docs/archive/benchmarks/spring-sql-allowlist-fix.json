@@ -1,0 +1,280 @@
+{
+  "engine": "OpenGrep 2.0.0 intrafile",
+  "benchmark": {
+    "before": {
+      "counts": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "cases": 2740,
+      "scanned_files": 2766,
+      "errors": 0,
+      "report_sha256": "d435dfbf4fe7439c88ee78f2eab10a605aad86fff857c3c643c1749915ff08c2"
+    },
+    "after": {
+      "counts": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "cases": 2740,
+      "scanned_files": 2766,
+      "errors": 0,
+      "report_sha256": "d435dfbf4fe7439c88ee78f2eab10a605aad86fff857c3c643c1749915ff08c2"
+    }
+  },
+  "regressions": {
+    "status": "known_limitations",
+    "known_miss_count": 4,
+    "engine": {
+      "name": "opengrep",
+      "version": "2.0.0",
+      "mode": "intrafile",
+      "binary_sha256": {
+        "arm64": "6257b65423a744b704af2ff9beeb8f222c2f6925236af386b56b031d4c06d6d8",
+        "amd64": "37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0"
+      },
+      "jobs": 2,
+      "max_memory_mib": 1024,
+      "timeout_seconds": 5,
+      "interfile": false
+    },
+    "patches": {
+      "spring-sql-exact-identifier-allowlist-v1": {
+        "counts": {
+          "tp": 13,
+          "fn": 0,
+          "fp": 0,
+          "tn": 1
+        },
+        "suites": [
+          {
+            "name": "spring-sql-allowlist",
+            "counts": {
+              "tp": 13,
+              "fn": 0,
+              "fp": 0,
+              "tn": 1
+            },
+            "assessment": {
+              "counts": {
+                "tp": 13,
+                "fn": 0,
+                "fp": 0,
+                "tn": 1
+              },
+              "known_misses": [],
+              "unexpected_misses": [],
+              "false_positives": [],
+              "failed": false,
+              "status": "passed"
+            },
+            "report_sha256": "12e08a88caa6052fe2fb6b4884726ff93001861babd3a88478f53f06929a2575",
+            "fixture_sha256": {
+              "SafeExact.java": "915f3215f11a1983338bf3f31bde6821c61fdd1756752ebb1987e8f888d0433d",
+              "UnsafeAssignmentInCall.java": "896880bbe8fad9989ef18b0f93d6020c8bae17ce879a609243dc1aab550af32f",
+              "UnsafeCatch.java": "a9d2c74a2e81534527e8c6915a9d25812873ea17b5d15132d82672afd4d20e76",
+              "UnsafeContinue.java": "2a6694e6b2ead7d6d12b62ce8cbeedd88ad5fc0848302d649f66d88893316e89",
+              "UnsafeGuardBranch.java": "d1017fd8104f7949023c0ff252b6cf86674d1d01703040b3de792197ac88ab60",
+              "UnsafeInverted.java": "3e88e344cf132d10f465d65a0680b778c384b168a07f2e658d521ad4323cd079",
+              "UnsafeNoGuard.java": "8dcdabe521ac17e79b2a04e351e0b6ee8731d2d5fc0311a8335c5f45293425f0",
+              "UnsafeOtherVariable.java": "85448452d8c84fde6cd113d32cb51f521a8b13ed5e669323121f0181378c2631",
+              "UnsafePartialRegex.java": "7ae53dbdae11c77cf0fff5a1a7713046f260b4044a3a97142997719f983e4c59",
+              "UnsafeReassigned.java": "90d382f775ff0ffebc00823b2f13a52f112e5c146117b680863a851206e0873d",
+              "UnsafeReturnBoolean.java": "21adb8a6f4a91373f91f51fcd422e76a6f97b3147543a454c73e1d5a0aae7466",
+              "UnsafeSecondInput.java": "ffb204cf0a09b9c501e0c07326fa533aaeb648dce6e6eda98d4fe949f20e8200",
+              "UnsafeWeakAlternation.java": "aceda04b5c6b3238d25c1295509233cf710087820778769e3cd03a327c5dc2c6",
+              "UnsafeWeakRegex.java": "47e19194ac6822f757b1d715f23ca4d55e374e728143d377ab89b0f3bde15c50",
+              "expected.json": "6b731aece1a36cb96c239973e25a1884c7064f065588e7549d9f0bbaf05003a0"
+            }
+          }
+        ],
+        "upstream_checks": 0,
+        "rule_sha256": "4043946a03f9fa556dea02e1137a03e8dc9cdc1fc0417248143a4623ae6abcf0",
+        "upstream_report_sha256": null,
+        "upstream_fixture_status": "not_pinned"
+      },
+      "jwt-local-hmac256-overwrite-v1": {
+        "counts": {
+          "tp": 9,
+          "fn": 0,
+          "fp": 0,
+          "tn": 9
+        },
+        "suites": [
+          {
+            "name": "jwt-overwrite",
+            "counts": {
+              "tp": 9,
+              "fn": 0,
+              "fp": 0,
+              "tn": 9
+            },
+            "assessment": {
+              "counts": {
+                "tp": 9,
+                "fn": 0,
+                "fp": 0,
+                "tn": 9
+              },
+              "known_misses": [],
+              "unexpected_misses": [],
+              "false_positives": [],
+              "failed": false,
+              "status": "passed"
+            },
+            "report_sha256": "d014427aa8d0f49d3aec00d7b4b4195600def87fd320653eec5764ef997d6e00",
+            "fixture_sha256": {
+              "AlreadyHmac.java": "03da8476135a1f3c16eec94e65cf2932b8ae139079b795e66f8d966fc3a67adc",
+              "BackToNone.java": "b3477af0c37552c471b7320dd4234cc33e30b1c0f3e508fe33bac78e905eec63",
+              "ConditionalOverwrite.java": "9da7bf117f9ce96768f007a89d8e3488531945d117588c0fd2bb1849224b8de2",
+              "FieldNotLocal.java": "139f3868b8eee121e69aba5566363f138b67c7b52edd9c7322d54b14a6151b18",
+              "JwtDecode.java": "2eee64d2f427fdb4d44586ff4249707c133473f3b5653da6f6312434a447fd17",
+              "NestedUnsafe.java": "18f795c61653cf4100aa2f0515c6fc544f76793df7e5f6faa8c55c86365a3a3c",
+              "SignedAfterOverwrite.java": "11afb4e51cda25999deac5b310a7d49017a63531f3f2c068df303e446700301e",
+              "SignedHmac.java": "589f85db3797be646e2507e8f1f130e4926acacbb60ff4b33d0276d81ccf6013",
+              "SignedRsa.java": "7e188087dcb5ad736a567af8057c1fb8784de96e35dd8d83e4ce06c50c412a31",
+              "SignedVariable.java": "0b2c92eacf45ae0880b65e9c910f506cb480f17cc8c5f0c2c6a4f5ad124ce905",
+              "UnconditionalDirect.java": "f2b1b716cf398620c89d209fdd54a46d7c93797f5e5dee9fd4ed0051830c2c28",
+              "UnrelatedNone.java": "765e7ba37a136a452e019ddbdfde23e2bd000e6c79be9e7fa5ef864aaeba4356",
+              "UnsafeHmacArgument.java": "5ef5ddaa85bfaa93964747c617cc1325cc976bed4263e61cf9129131341c7629",
+              "UnsignedDirect.java": "6f0f39f8b716db5b4522fcc241fae121027ac3df7d09c7068b127c89dc9f6d1e",
+              "UnsignedField.java": "7b8209f3b29b70a788134deb44af243ba796e0640bd8f7cc278e2eb1c34cc40a",
+              "UnsignedVariable.java": "b04fd63af3ede2b7d568b0ba560a072e3f26c06058c115ab72cb7bd06e9e1b93",
+              "UnusedNone.java": "fdfeda8652dec3f82c6a0cbd63390d4c6547d4acdd1f1463da923b95c0e3459d",
+              "WrongVariableOverwrite.java": "5716b33abc7deaff765fbe3f8b472c1543fef6e3d51838eba74e0c9d2cfbac93",
+              "expected.json": "d95f4e05c7fc07c499e04181b5348457210eb875b629d90801b4a3aa23b168c4"
+            }
+          }
+        ],
+        "upstream_checks": 1,
+        "rule_sha256": "6af87d80a44ea1f653573bdac647b321453d57bbab3355e43acd8c79d75512c2",
+        "upstream_report_sha256": "9a4d94535b8b2ffc0ec6e8341d468dc620f25d9608272cd39e392ca2be45441f",
+        "upstream_fixture_status": "passed"
+      },
+      "sql-bounded-constant-ternary-v1": {
+        "counts": {
+          "tp": 19,
+          "fn": 4,
+          "fp": 0,
+          "tn": 11
+        },
+        "suites": [
+          {
+            "name": "sql-constant-ternary",
+            "counts": {
+              "tp": 11,
+              "fn": 2,
+              "fp": 0,
+              "tn": 5
+            },
+            "assessment": {
+              "counts": {
+                "tp": 11,
+                "fn": 2,
+                "fp": 0,
+                "tn": 5
+              },
+              "known_misses": [
+                "UnsafeOverflow.java",
+                "UnsafeProductOverflow.java"
+              ],
+              "unexpected_misses": [],
+              "false_positives": [],
+              "failed": false,
+              "status": "known_limitations"
+            },
+            "report_sha256": "af2fdc82e35a1521946125ccf838e7cd56bdc3638b7782d418a078ddce43de42",
+            "fixture_sha256": {
+              "SafeConstantTrue.java": "9e5e0e8822fa74040372006b7d449d2d931b2e6d3484ae2e5b3013a5077bc095",
+              "SafeDifferentNumbers.java": "bf4db5a93db3703522b7cbc866f2692094f8ba0d551094823e875880f3d6ade7",
+              "SafeNegativeLocal.java": "8e844c6d70e76ec44a7bfe3dfe64fd4fb1a04edc3b8a3ee5293c0faca0f4ec9f",
+              "SafeThresholdOne.java": "3cd1bec273c289b1f636024e1b323568f05db4f0143979df86c67e934880f5f6",
+              "SafeUpperBound.java": "bbd611728bc314e5de215e0908d3080f628931ef718c2050eddd91e432e41bf9",
+              "UnsafeConditionalMutation.java": "31e9461ee3a57dabf6f7802cc540a67bcb8ab4edf5467be202d38408041d1f4f",
+              "UnsafeDynamicBranch.java": "340ee2533a555a411aa6c332d200ee493911c6678989cc71718d5fcd1dbb9914",
+              "UnsafeEqualThreshold.java": "613b2bdeaa453d0d9e2841c1b41072b97e93a6859a7ed0fa35117c62d63fe506",
+              "UnsafeFalseCondition.java": "60ade7f988bd9353fb70528d743028810e0fd032734df377fbb56edf8838d9b7",
+              "UnsafeFloatingRounding.java": "573469dad34b2b8f9a72b4ebb46b9cf4e3b394ef8501d41ed3ca9baf8b5468c6",
+              "UnsafeInputOnTrue.java": "a7b76da0d49410b8179fcc619670e6ecad966ac7448790790665e7e69c65a0c7",
+              "UnsafeInputReused.java": "96fa89f34ef7d4c7fc1fff2cf5eb242e699d94677aeed16fb30a3bcdb12b9f49",
+              "UnsafeMutation.java": "4d952445dbb3a96c779feca888779d052104a1d89e99827e4b7e98d1593f5b03",
+              "UnsafeOctal.java": "801c6fbb1261fab938f9063eb15eddf88c8b5b66660113de96f2420fab60624d",
+              "UnsafeOtherVariable.java": "069a2d7f85114766475beab9c57e80a8c3ab68c6e6416c8f734c0cc8ef6eab14",
+              "UnsafeOverflow.java": "d37a86ddb39ae52e110122659b9d6d7ee32798242aeee39c60be85b59e60e36c",
+              "UnsafeProductOverflow.java": "ef762e933e3bf2347efffa93e657bfe2f537584e5222517659be1b02acf15346",
+              "UnsafeUnknownCondition.java": "1b06755f0d1ccab0d0df77c6b69f628b9e0381e66b136238bce02eb917a6608b",
+              "expected.json": "41d0ef8e43494d109c8988a3baa00c54d85ffa939b595a5c5d87f2c997e01a4f"
+            }
+          },
+          {
+            "name": "sql-constant-ternary-holdout",
+            "counts": {
+              "tp": 8,
+              "fn": 2,
+              "fp": 0,
+              "tn": 6
+            },
+            "assessment": {
+              "counts": {
+                "tp": 8,
+                "fn": 2,
+                "fp": 0,
+                "tn": 6
+              },
+              "known_misses": [
+                "UnsafeShadowedField.java",
+                "UnsafeArraySideEffect.java"
+              ],
+              "unexpected_misses": [],
+              "false_positives": [],
+              "failed": false,
+              "status": "known_limitations"
+            },
+            "report_sha256": "4613e207075a07979b1e5f49025e63efdcbfa210036b27982d7eca34f53365fc",
+            "fixture_sha256": {
+              "SafeDifferentThreshold.java": "8668a8a346dbaa4b6bb56c28761dbc246f3db98ee69ad173b2c4b6589e4584c3",
+              "SafeNegativeBoundary.java": "7de54909c5a57aed53dd2fe3a6eec944f5a46fed1b2cd76809d20d89836d2e5b",
+              "SafeNegativeValue.java": "5ef3c55c9a5b5f7db305c34e640f318a72936e537ba504829ee7728ce102eb34",
+              "SafeSmallValues.java": "71ec83a632bc8dbbb58b04cdb3f9cf69b7e8ef8b3a307519d77e95bf912a1d75",
+              "SafeZero.java": "e1a811cf82e58faa06e846fcb62f10e24aa6b80c765eeb9a0a559811622a3ad3",
+              "SafeZeroProduct.java": "57e632f52bcfcd472a6be8e55423abd87380f9f4081b85359fdfdf5429d9b064",
+              "UnsafeArraySideEffect.java": "2f1f237be433e5207a5ecd6405db185b127eceddb15a89b9b22cf11db710a7be",
+              "UnsafeBoundaryEqual.java": "774cbe1e3a5414325d9447ec2d5713457f7987f9345acbf7bdb03849719c8b20",
+              "UnsafeConcatenatedTrueBranch.java": "0f1fa546b8744219a55717516f55bf5da328b10029189cf1e6133fd31d049504",
+              "UnsafeInputAfterExpression.java": "e1c85400bcbe63218625725b46010cd6c267bcc205d7efb5d29f173291212f3e",
+              "UnsafeInterveningWrite.java": "47f032994b6a56a024210ba4c99243057e7e658ce49b3c0ea28c83edf5322f86",
+              "UnsafeLongOverflow.java": "cdde6ed9f0e95877ed9eb6a68b1b7c161485f2854c10d3cd5fa4311f82919ade",
+              "UnsafeMaxThresholdEqual.java": "c0be0998c113f2c42db51fab351e01b5c649450f5b32e7a0f652715d1baaaa95",
+              "UnsafeNegativeValue.java": "1cd6fbbcf3687df525f023d77345dc387b32be2e5ebe09734db104a256c84450",
+              "UnsafeOctalOperand.java": "9fda1d32490a317602e9df733182319448fbad4c2a27be77d6d35a7b25abd14c",
+              "UnsafeShadowedField.java": "cd833c0d3f37c67f53c864650143a4538098ec9dd3202488d38fede5e652c5b5",
+              "expected.json": "5712dd4b1b14fb6e81897e8d0de511958fc0bbba9f03832b6a13b567bc035950"
+            }
+          }
+        ],
+        "upstream_checks": 1,
+        "rule_sha256": "e1a1226b7824117d86484ebb33c5791e97164e9fde8c8559afc3159a1ce3ca2d",
+        "upstream_report_sha256": "8000fab9437a9f89b047ca2631d850b949feb8bec9ab5357f2f3efc735caba7f",
+        "upstream_fixture_status": "passed"
+      }
+    },
+    "source_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2"
+  },
+  "unit_tests": 167,
+  "unit_tests_status": "passed",
+  "additional_known_limitation": {
+    "engine": "OpenGrep 2.0.0 intrafile",
+    "rule": "spring-sqli",
+    "case": "UnsafeFieldReceiver.java",
+    "sha256": "a6d88ff2b9f8c0df6647a1e228fc9a36cfe4f24b0208f7ca33664181ccc0da96",
+    "expected_signal": true,
+    "baseline_observed_signal": false,
+    "patched_observed_signal": false,
+    "production_suppression": false
+  },
+  "scope": "Local only; no remote publication or GitLab sync"
+}

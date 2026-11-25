@@ -20,3 +20,21 @@ infra/defectdojo/.state/
 # Downloaded SRL rules: internal use only, not redistributed
 rules/community/
 rules/.community-*/
+
+# Local Python environments and generated analysis caches
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# Local build and editor artifacts
+/build/
+/dist/
+*.log
+*.tmp
+*.swp

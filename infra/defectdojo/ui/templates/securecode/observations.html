@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="sc-page">
+<nav class="sc-breadcrumbs"><a href="{% url 'securecode_run' product.pk commit_key run_key %}">← Отчёт запуска</a><span>/</span><span>Обнаружения SAST</span></nav>
+    {% include "securecode/workflow.html" %}
+<h1 class="sc-heading">Обнаружения этого запуска</h1>
+<p class="sc-subtitle">{{ product.name }} · {{ commit_key|slice:":8" }} · {{ total }} обнаружений со связью с постоянной проблемой.</p>
+<p class="sc-card sc-warning">Правило и место ниже относятся к выбранному запуску. Статус и решение открываются в постоянной карточке и отражают текущее состояние, а не решение на дату старого скана.</p>
+<div class="sc-table-wrap"><table class="sc-table"><thead><tr><th>Предположение</th><th>Место в этом коммите</th><th>Правило</th><th>Текущее решение</th><th></th></tr></thead><tbody>
+{% for row in page_obj %}<tr><td>{{ row.title }}{% if row.ambiguous %}<br><span class="sc-muted">Неоднозначный фрагмент: сопоставление ограничено этой версией файла</span>{% endif %}</td><td><code>{{ row.path }}</code>:{{ row.line }}</td><td><code>{{ row.rule }}</code></td><td>{{ row.status }}</td><td><a href="{{ row.url }}">Постоянная карточка →</a></td></tr>{% empty %}<tr><td colspan="5">В этом отчёте нет связанных обнаружений. Для старых запусков отпечатки исходного кода могли не сохраняться.</td></tr>{% endfor %}
+</tbody></table></div>
+{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Назад</a>{% endif %} Страница {{ page_obj.number }} / {{ page_obj.paginator.num_pages }} {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Далее</a>{% endif %}
+</main>
+{% endblock %}

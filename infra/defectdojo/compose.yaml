@@ -48,7 +48,10 @@ services:
       DD_CELERY_WORKER_CONCURRENCY: '1'
       DD_CELERY_WORKER_AUTOSCALE_MIN: '1'
       DD_CELERY_WORKER_AUTOSCALE_MAX: '1'
-    volumes: [media:/app/media]
+    volumes:
+      - media:/app/media
+      - ./ui:/app/securecode-ui:ro
+      - ./ui/local_settings.py:/app/dojo/settings/local_settings.py:ro
     mem_limit: 1200m
   nginx:
     image: defectdojo/defectdojo-nginx:3.5.102@sha256:bd86ed19ac6dc610b514a32edf085f64a5149242d3756c0fc8807b9580fd1694
@@ -58,7 +61,9 @@ services:
       DD_UWSGI_PORT: '3031'
       NGINX_METRICS_ENABLED: 'false'
     ports: ['127.0.0.1:8088:8080']
-    volumes: [media:/usr/share/nginx/html/media]
+    volumes:
+      - media:/usr/share/nginx/html/media
+      - ./ui/brand:/usr/share/nginx/html/static/afm:ro
     mem_limit: 128m
     restart: 'no'
 volumes:

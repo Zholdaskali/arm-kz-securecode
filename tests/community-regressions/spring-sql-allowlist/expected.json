@@ -1,0 +1,61 @@
+{
+  "rule_id": "rules.community.java.spring.security.audit.spring-sqli",
+  "cases": [
+    {
+      "file": "SafeExact.java",
+      "unsafe": false
+    },
+    {
+      "file": "UnsafeAssignmentInCall.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeCatch.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeContinue.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeGuardBranch.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeInverted.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeNoGuard.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeOtherVariable.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafePartialRegex.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeReassigned.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeReturnBoolean.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeSecondInput.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeWeakAlternation.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeWeakRegex.java",
+      "unsafe": true
+    }
+  ]
+}

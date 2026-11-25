@@ -1,0 +1,6 @@
+<nav class="sc-workflow" aria-label="Этапы разбора">
+<a href="{% url 'securecode_projects' %}">Проекты</a><span aria-hidden="true">›</span>
+{% if product %}<a href="{% url 'securecode_project' product.id %}">Коммиты</a>{% else %}<span>Коммиты</span>{% endif %}<span aria-hidden="true">›</span>
+{% if product and commit_key %}<a href="{% url 'securecode_commit' product.id commit_key %}">Запуски</a>{% else %}<span>Запуски</span>{% endif %}<span aria-hidden="true">›</span>
+<span {% if request.resolver_match.url_name == 'securecode_findings' or request.resolver_match.url_name == 'securecode_observations' %}aria-current="step"{% endif %}>Находки</span><span aria-hidden="true">›</span><span>Решение</span>
+</nav>

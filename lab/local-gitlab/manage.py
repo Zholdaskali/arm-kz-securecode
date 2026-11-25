@@ -41,6 +41,12 @@ def sync_snapshot(root, tool):
     if any(p and not p.startswith(('reports/', '__pycache__/', 'lab/local-gitlab/.state/')) for p in untracked):
         raise RuntimeError('В снимке есть незакоммиченные файлы; сначала сохраните их отдельно.')
     sha = git(root, 'rev-parse', 'HEAD').decode().strip()
+    marker_path = tool / '.securecode-source.json'
+    if marker_path.is_file() and not marker_path.is_symlink():
+        saved = json.loads(marker_path.read_text())
+        if saved.get('source_commit') == sha:
+            # Keep tested, committed local integration updates until the source HEAD changes.
+            return sha
     archive = git(root, 'archive', sha)
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         members = tar.getmembers()
@@ -188,6 +194,12 @@ def main(argv=None):
         parser.print_help()
         return 0
     try:
+        if (STATE / 'controlled-demo.json').exists() and args.command != 'test':
+            commands={'start':'start','demo':'scan','results':'results','status':'results','stop':'stop'}
+            if args.command not in commands:
+                raise RuntimeError('Активна новая демонстрация. Используйте python3 lab/security-demo/manage.py start|scan|results|stop; старое развёртывание Django отключено.')
+            subprocess.run([sys.executable,str(ROOT/'lab/security-demo/manage.py'),commands[args.command]],check=True)
+            return 0
         if args.command == 'setup':
             print('Первичная настройка: загружает GitLab, Runner и исходники Django. Зависимости Django не устанавливаются.', flush=True)
             subprocess.run([sys.executable, str(HERE / 'setup.py')], check=True)

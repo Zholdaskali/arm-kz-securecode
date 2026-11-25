@@ -26,7 +26,7 @@
     "java/lang/security/audit/crypto/des-is-deprecated.yaml": "90c12737cdbd1308d37474b3456839a7572f86ae41f8d050716d7d76643aa072",
     "java/lang/security/audit/crypto/desede-is-deprecated.yaml": "9b3cdbb1855ded97d7bf09282da88994835ef7a6479a967fcc16dc9d8c9a1efc",
     "java/lang/security/audit/crypto/ecb-cipher.yaml": "1b939e35d1d8cd978b30e0b41b684ebfb9b6956e4d016ee563c2ae0eaa11834f",
-    "java/lang/security/audit/crypto/gcm-detection.yaml": "fd48528470435db41563895c56c7e87843e54a54af7a8c5814b604a27ad118e0",
+    "java/lang/security/audit/crypto/gcm-detection.yaml": "40ec28e1b6f7aed8e7b51cf47b9bb5054a37326cbcd95aee15db63166b124922",
     "java/lang/security/audit/crypto/gcm-nonce-reuse.yaml": "85b595022273096f72fd81e5351ade0cbb5d465c9a93d92eafd2fcbbffd86426",
     "java/lang/security/audit/crypto/no-null-cipher.yaml": "a108236d2b3e63eeddcbe5fd27c1b64f192949a6a3a3371f3b6bd29934dc76a0",
     "java/lang/security/audit/crypto/no-static-initialization-vector.yaml": "3e17b7d3b4e2c9bc682d2c1c59f21e542bd0c0911e8e26026598516c642f4a08",
@@ -63,7 +63,7 @@
     "java/lang/security/audit/permissive-cors.yaml": "0d94df280577537b9b4fcc5588bf523a7336101613deede2dc1897794bbe62c3",
     "java/lang/security/audit/script-engine-injection.yaml": "e1cac14c0aa526e90439e6e9db2a1193ac80a920cb49f2d1e5ac3c5388dc3b29",
     "java/lang/security/audit/sqli/hibernate-sqli.yaml": "60d8edf2ea1fa71b93b2edf47cdf0923cbdcaa62cf64a6ff6a4762c0bf8d6f98",
-    "java/lang/security/audit/sqli/jdbc-sqli.yaml": "37ace89ff03ccf9384e0187f6b03a53e97838d902f8b3ca14e1223bd279956b5",
+    "java/lang/security/audit/sqli/jdbc-sqli.yaml": "8057d8935a2214e99c089f93b6bcfaa2a53fe14ae40092a6db3de707e8a79dcb",
     "java/lang/security/audit/sqli/jdo-sqli.yaml": "cfef58cd0396519fe7738e75ef997516087a86f2c34d269ff1d49bdfc9570817",
     "java/lang/security/audit/sqli/jpa-sqli.yaml": "c2b27cad4c894dd1cf005a829626af627d6fd08bd2bbcb7997e98e44a783eacd",
     "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml": "e1a1226b7824117d86484ebb33c5791e97164e9fde8c8559afc3159a1ce3ca2d",
@@ -115,7 +115,7 @@
     "java/spring/security/audit/spring-actuator-non-health-enabled.yaml": "bfe20a918331f45f71d3de983c956fbf2aef8435e4c942263e17b65845d916b7",
     "java/spring/security/audit/spring-csrf-disabled.yaml": "e71c22c4bd945aeed67d0096a54ce9c2367eaba28f187b923e286f716e8253df",
     "java/spring/security/audit/spring-jsp-eval.yaml": "518c80963c9a4c6a2ea63d918e6d9046268a5cdec4c38e94f7d6d1cc0cc6f6e8",
-    "java/spring/security/audit/spring-sqli.yaml": "a9ca00f9da5ac1a61999aecbc292186ece80ac541bf9585915096fdfe62daa7c",
+    "java/spring/security/audit/spring-sqli.yaml": "4043946a03f9fa556dea02e1137a03e8dc9cdc1fc0417248143a4623ae6abcf0",
     "java/spring/security/audit/spring-unvalidated-redirect.yaml": "45dc1ef6a2b887e11089a0dc4f90ce0d4fd87a85a6bb8eb4a8634088b6cd022a",
     "java/spring/security/injection/tainted-file-path.yaml": "3c724b2467238c355d41f9ba61097481f535e12f923b12a83664df1ca8994bee",
     "java/spring/security/injection/tainted-html-string.yaml": "a67e870fcd909505422fcb543d9a37616834b55a0ae9c64a9996d16a90a2dfb4",
@@ -554,7 +554,7 @@
     "typescript/react/security/react-insecure-request.yaml": "4869905cc60559b8ca0ed0ac62c5abe9a26b2ee0e3bbdc0d1baf47271ee70376",
     "typescript/react/security/react-markdown-insecure-html.yaml": "e464c0f72c8a89ae325524b738c7c2024be1258e7a060a6365b487a0aa284434"
   },
-  "catalog_sha256": "bf73c5ca04c6ac509fc9d0e8c6293317179982856c8e7b29212565ee1994f30d",
+  "catalog_sha256": "0bb12cd9c97eb7796d75cc48b180d1e12c46f33301b10a71e5b80e1b03037c43",
   "license_sha256": "1a6466ae5f1c68631bbd13e3f1aa8f380d84219853c08f0456b853fccfacee1d",
   "patches": [
     {
@@ -566,6 +566,21 @@
       "id": "sql-bounded-constant-ternary-v1",
       "path": "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
       "upstream_sha256": "29e9de156fe5a3e04c574b8dc3f25c309d1da53f8dc7af11bc636675c03e76a8"
+    },
+    {
+      "id": "spring-sql-exact-identifier-allowlist-v1",
+      "path": "java/spring/security/audit/spring-sqli.yaml",
+      "upstream_sha256": "a9ca00f9da5ac1a61999aecbc292186ece80ac541bf9585915096fdfe62daa7c"
+    },
+    {
+      "id": "jdbc-resources-prepared-variable-v3",
+      "path": "java/lang/security/audit/sqli/jdbc-sqli.yaml",
+      "upstream_sha256": "37ace89ff03ccf9384e0187f6b03a53e97838d902f8b3ca14e1223bd279956b5"
+    },
+    {
+      "id": "gcm-adjacent-explicit-decrypt-v1",
+      "path": "java/lang/security/audit/crypto/gcm-detection.yaml",
+      "upstream_sha256": "fd48528470435db41563895c56c7e87843e54a54af7a8c5814b604a27ad118e0"
     }
   ],
   "upstream_tests": {

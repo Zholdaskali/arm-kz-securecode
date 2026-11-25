@@ -1,0 +1,162 @@
+{
+  "status": "rejected",
+  "reason": "Noise reduced at the cost of new false negatives",
+  "production_changed": false,
+  "engine": "OpenGrep 2.0.0 intrafile",
+  "benchmark": {
+    "before": {
+      "counts": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "report_sha256": "d435dfbf4fe7439c88ee78f2eab10a605aad86fff857c3c643c1749915ff08c2",
+      "errors": 0
+    },
+    "candidate": {
+      "counts": {
+        "tp": 1292,
+        "fn": 123,
+        "fp": 252,
+        "tn": 1073
+      },
+      "report_sha256": "20511fa8bcae707eaa81cf80544aef94f18f4985f0966394bcb9b443d802c81a",
+      "errors": 0
+    }
+  },
+  "new_missed_cases": [
+    "BenchmarkTest00043",
+    "BenchmarkTest00681",
+    "BenchmarkTest02454",
+    "BenchmarkTest02455"
+  ],
+  "removed_false_positive_cases": [
+    "BenchmarkTest00105",
+    "BenchmarkTest00107",
+    "BenchmarkTest00110",
+    "BenchmarkTest00113",
+    "BenchmarkTest00114",
+    "BenchmarkTest00202",
+    "BenchmarkTest00206",
+    "BenchmarkTest00343",
+    "BenchmarkTest00344",
+    "BenchmarkTest00436",
+    "BenchmarkTest00437",
+    "BenchmarkTest00440",
+    "BenchmarkTest00513",
+    "BenchmarkTest00514",
+    "BenchmarkTest00517",
+    "BenchmarkTest00519",
+    "BenchmarkTest00601",
+    "BenchmarkTest00605",
+    "BenchmarkTest00680",
+    "BenchmarkTest00682",
+    "BenchmarkTest00851",
+    "BenchmarkTest00937",
+    "BenchmarkTest00938",
+    "BenchmarkTest00939",
+    "BenchmarkTest00940",
+    "BenchmarkTest01092",
+    "BenchmarkTest01095",
+    "BenchmarkTest01217",
+    "BenchmarkTest01218",
+    "BenchmarkTest01219",
+    "BenchmarkTest01220",
+    "BenchmarkTest01315",
+    "BenchmarkTest01392",
+    "BenchmarkTest01393",
+    "BenchmarkTest01472",
+    "BenchmarkTest01629",
+    "BenchmarkTest01732",
+    "BenchmarkTest01816",
+    "BenchmarkTest01886",
+    "BenchmarkTest01969",
+    "BenchmarkTest02095",
+    "BenchmarkTest02097",
+    "BenchmarkTest02188",
+    "BenchmarkTest02285",
+    "BenchmarkTest02366",
+    "BenchmarkTest02367",
+    "BenchmarkTest02368",
+    "BenchmarkTest02456",
+    "BenchmarkTest02541",
+    "BenchmarkTest02648",
+    "BenchmarkTest02652",
+    "BenchmarkTest02657",
+    "BenchmarkTest02738",
+    "BenchmarkTest02739",
+    "BenchmarkTest02740"
+  ],
+  "holdout": {
+    "baseline": {
+      "tp": 6,
+      "fn": 0,
+      "fp": 2,
+      "tn": 1,
+      "missed": []
+    },
+    "candidate": {
+      "tp": 5,
+      "fn": 1,
+      "fp": 0,
+      "tn": 3,
+      "missed": [
+        "UnsafeUnknownSource.java"
+      ]
+    }
+  },
+  "fixture_sha256": {
+    "SafeOverwrite.java": "85266bc702b613abb6dbec6a57881a62b6f6a581b82e3d5bc4788478e3eb25aa",
+    "UnsafeMap.java": "e3d76b79595b8b3f6856b525596a929d4149c2cb30b97d415c82a931e17d1646",
+    "UnsafeDirect.java": "2316f2f47c72165eb206c2dbca161856f90d42c9b20c84f909d4aa3eb47a8203",
+    "UnsafeBuilder.java": "8753a4bd2a8668c6beb335a74e8ceeee32d1b221d18a1800f2ff3eb238e6b7ec",
+    "SafeOtherKey.java": "176f06b51f70a50db87037c140a79e43aff1e767b8c3782efc558db1a37db9d8",
+    "SafeFixedHelper.java": "e6f91bc79fdfc4c48b3b1e99c37a1412a24933f310c628035c1a23632f94fcbd",
+    "UnsafeAlias.java": "41661d6cdedd1429638f1c26e005baf8250fd6b84abd3af739f8ee3b7edc84f8",
+    "UnsafeUnknownSource.java": "265086451e17300a19f6315177db7b0cdf598bb977bf6c17999fe12176906dc9",
+    "UnsafeFormat.java": "1a21cce1dc7226ba6e821d4b77a6793b3639ebeae020a314e9884399c2c9df94"
+  },
+  "candidate_sha256": "c60daf33e68d79accd2d676f1278838a8d9276bba8d9cdd4bc496511009561fb",
+  "conservative_followup": {
+    "status": "not_adopted_no_measured_gain",
+    "production_changed": false,
+    "model": "Previous taint model plus generic method/function-call sources; focus sink on SQL argument",
+    "benchmark": {
+      "tp": 1296,
+      "fn": 119,
+      "fp": 307,
+      "tn": 1018
+    },
+    "benchmark_errors": 0,
+    "benchmark_report_sha256": "6c23cdc36ec56edd90153796ec6529e68070e138aacf380a4baac50fe14e9f79",
+    "candidate_sha256": "a647a5cbd767c289e09e08eeb5ab090c900089e7041fb6a949b4736908d4fa54",
+    "holdout": {
+      "baseline": {
+        "tp": 8,
+        "fn": 0,
+        "fp": 2,
+        "tn": 1
+      },
+      "conservative": {
+        "tp": 8,
+        "fn": 0,
+        "fp": 2,
+        "tn": 1
+      }
+    },
+    "fixture_sha256": {
+      "SafeOverwrite.java": "85266bc702b613abb6dbec6a57881a62b6f6a581b82e3d5bc4788478e3eb25aa",
+      "UnsafeMap.java": "e3d76b79595b8b3f6856b525596a929d4149c2cb30b97d415c82a931e17d1646",
+      "UnsafeFieldSource.java": "abb02d9e5e1a3f05389b7aed3bcd0cb7100ac95b88724154b56610cba0e92da7",
+      "UnsafeDirect.java": "2316f2f47c72165eb206c2dbca161856f90d42c9b20c84f909d4aa3eb47a8203",
+      "UnsafeBuilder.java": "8753a4bd2a8668c6beb335a74e8ceeee32d1b221d18a1800f2ff3eb238e6b7ec",
+      "SafeOtherKey.java": "176f06b51f70a50db87037c140a79e43aff1e767b8c3782efc558db1a37db9d8",
+      "SafeFixedHelper.java": "e6f91bc79fdfc4c48b3b1e99c37a1412a24933f310c628035c1a23632f94fcbd",
+      "UnsafeAlias.java": "41661d6cdedd1429638f1c26e005baf8250fd6b84abd3af739f8ee3b7edc84f8",
+      "UnsafeArraySource.java": "cffe33bedad75239e294c4d75851cf63df813c3a503b0078d8d4aa943881358b",
+      "UnsafeUnknownSource.java": "265086451e17300a19f6315177db7b0cdf598bb977bf6c17999fe12176906dc9",
+      "UnsafeFormat.java": "1a21cce1dc7226ba6e821d4b77a6793b3639ebeae020a314e9884399c2c9df94"
+    }
+  }
+}

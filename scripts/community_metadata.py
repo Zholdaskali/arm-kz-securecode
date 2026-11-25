@@ -14,7 +14,7 @@ for path in sorted(p for p in root.rglob('*') if p.suffix in ('.yaml', '.yml')):
         rule_id = rule['id']
         key = '.'.join(path.relative_to(root).parent.parts) + '.' + rule_id
         cwes = re.findall(r'CWE-\d+', str(rule.get('metadata', {}).get('cwe', '')))
-        item = dict(title=rule_id, cwe=', '.join(sorted(set(cwes))) or 'CWE-0',
+        item = dict(title=rule_id, upstream_message=str(rule.get('message', '')), cwe=', '.join(sorted(set(cwes))) or 'CWE-0',
             review='Проверьте контекст и применимость готового правила Community. Срабатывание не подтверждает уязвимость автоматически.',
             language=path.relative_to(root).parts[0], scope=rule.get('mode', 'pattern'))
         rules[key] = item

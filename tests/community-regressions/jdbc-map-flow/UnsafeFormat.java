@@ -1,0 +1,1 @@
+class UnsafeFormat { public void run(String input, java.sql.Statement statement) throws Exception { statement.execute(String.format("SELECT * FROM users WHERE name='%s'",input)); } private String fixed() { return "fixed"; } private String customInput() { return System.console().readLine(); } }

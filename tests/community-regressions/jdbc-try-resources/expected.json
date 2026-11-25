@@ -1,0 +1,69 @@
+{
+  "rule_id": "rules.community.java.lang.security.audit.sqli.jdbc-sqli",
+  "cases": [
+    {
+      "file": "SafeConstantConcat.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeLiteral.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeMultiplePrepared.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeOtherType.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafePrepared.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafePreparedVar.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeShadowedField.java",
+      "unsafe": false
+    },
+    {
+      "file": "UnsafeClassic.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeConcatenation.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeFinal.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeFullyQualified.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeInline.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeMultiAfter.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeMultiBefore.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafePredeclared.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeSingle.java",
+      "unsafe": true
+    }
+  ]
+}

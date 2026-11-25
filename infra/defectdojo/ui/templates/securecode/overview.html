@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load tz %}
+{% block content %}
+<main class="sc-page">
+  <header class="sc-topline">
+    <div>
+      <p class="sc-eyebrow">AFM SECURECODE / OVERVIEW</p>
+      <h1 class="sc-heading">Обзор безопасности</h1>
+      <p class="sc-subtitle">Показатели основаны на опубликованных проверках DefectDojo. Время — Алматы (UTC+5).</p>
+    </div>
+    <div class="sc-last-run">
+      <span class="sc-muted">Последний успешный анализ</span>
+      {% if latest_success %}<strong>{{ latest_success|timezone:"Asia/Almaty"|date:"d.m.Y H:i" }}</strong>{% else %}<strong>Нет данных</strong>{% endif %}
+    </div>
+  </header>
+
+  <form method="get" class="sc-card sc-filters" aria-label="Фильтры обзора">
+    <label>Проект
+      <select name="project">
+        <option value="">Все проекты · основные ветки</option>
+        {% for p in projects %}<option value="{{ p.pk }}"{% if selected_project == p.pk|stringformat:"s" %} selected{% endif %}>{{ p.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Ветка
+      <select name="branch"{% if not selected_project %} disabled{% endif %}>
+        {% if not selected_project %}<option value="">Основные ветки проектов</option>{% endif %}
+        {% for branch in branch_options %}<option value="{{ branch }}"{% if selected_branch == branch %} selected{% endif %}>{{ branch }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Период истории запусков
+      <select name="period">
+        <option value="7"{% if period == 7 %} selected{% endif %}>7 дней</option>
+        <option value="14"{% if period == 14 %} selected{% endif %}>14 дней</option>
+        <option value="30"{% if period == 30 %} selected{% endif %}>30 дней</option>
+      </select>
+    </label>
+    {% if include_tests %}<input type="hidden" name="include_tests" value="1">{% endif %}
+    <button class="sc-button" type="submit">Применить</button>
+    {% if include_tests %}<span class="sc-pill">Тестовые проекты включены</span>{% endif %}
+  </form>
+
+  {% if warnings %}<section class="sc-card sc-warning" aria-label="Предупреждения">{% for warning in warnings %}<p>{{ warning }}</p>{% endfor %}</section>{% endif %}
+
+  <section class="sc-metrics" aria-label="Текущие показатели">
+    <a class="sc-metric" href="{% url 'securecode_inbox' %}?scope=default&amp;project={{ selected_project }}{% if selected_branch %}&amp;branch={{ selected_branch|urlencode }}{% endif %}&amp;include_tests={% if include_tests %}1{% else %}0{% endif %}">
+      <span>Active findings</span><strong>{{ metrics.open }}</strong><small>Открытые карточки текущего среза</small>
+    </a>
+    <a class="sc-metric" href="{% url 'securecode_inbox' %}?scope=default&amp;tab=priority&amp;project={{ selected_project }}{% if selected_branch %}&amp;branch={{ selected_branch|urlencode }}{% endif %}&amp;include_tests={% if include_tests %}1{% else %}0{% endif %}">
+      <span>Critical / High</span><strong>{{ metrics.critical_high }}</strong><small>Открытые карточки с высоким риском</small>
+    </a>
+    <a class="sc-metric" href="{% url 'securecode_inbox' %}?scope=default&amp;tab=new&amp;project={{ selected_project }}{% if selected_branch %}&amp;branch={{ selected_branch|urlencode }}{% endif %}&amp;include_tests={% if include_tests %}1{% else %}0{% endif %}">
+      <span>New findings</span><strong>{{ metrics.new }}</strong><small>Впервые в доступных результатах</small>
+    </a>
+    <div class="sc-metric"><span>Fixed</span><strong>{{ metrics.fixed }}</strong><small>Отмечены исправленными в Dojo</small></div>
+    <div class="sc-metric" title="История повторного появления сигналов не сохраняется как временной ряд">
+      <span>Reappeared</span><strong>—</strong><small>История повторного появления недоступна</small>
+    </div>
+  </section>
+
+  <section class="sc-chart-grid" aria-label="Аналитика сканирований">
+    <article class="sc-card sc-chart-card">
+      <h2>Findings over time</h2>
+      <p class="sc-muted">Для временного ряда New / Fixed / Active / Reappeared нужны сравнимые снимки по каждому запуску.</p>
+      <div class="sc-empty"><strong>Нет подтверждённого временного ряда</strong><p>Текущая модель хранит состояние находки, но не полный снимок её состояния на дату каждого импорта.</p></div>
+    </article>
+    <article class="sc-card sc-chart-card">
+      <h2>Severity distribution</h2>
+      <p class="sc-muted">Открытые записи Finding, включая отдельные CVE; SCA не объединены по компонентам.</p>
+      <div class="sc-distribution" role="list">
+        {% for segment in charts.severity.segments %}
+          <div class="sc-distribution-row" role="listitem">
+            <span>{{ segment.label }}</span><div class="sc-distribution-track"><span class="sc-level-{{ segment.key|lower }}" style="width:{{ segment.percent }}%"></span></div><strong>{{ segment.count }}</strong>
+          </div>
+        {% endfor %}
+        {% if not charts.severity.total %}<p class="sc-muted">Нет открытых находок в выбранной области.</p>{% endif %}
+      </div>
+    </article>
+    <article class="sc-card sc-chart-card">
+      <h2>Scanner performance</h2>
+      <p class="sc-muted">Продолжительность исполнения сканеров не записывается в доступные данные Dojo.</p>
+      <div class="sc-empty"><strong>Метрика пока недоступна</strong><p>Для сравнения времени нужен источник длительности job/pipeline и его привязка к импорту.</p></div>
+    </article>
+    <article class="sc-card sc-chart-card">
+      <h2>Scan history · {{ period }} дней</h2>
+      <p class="sc-muted">Опубликованные группы запусков, по одному запуску на дату/коммит.</p>
+      <div class="sc-chart-activity-wrap">
+        <div class="sc-chart-activity" style="--sc-chart-days:{{ period }}" role="list" aria-label="Количество опубликованных запусков по дням">
+          {% for point in charts.runs %}
+            <div class="sc-chart-day" role="listitem" aria-label="{{ point.date|date:'d.m.Y' }}: {{ point.count }} запусков">
+              <strong>{{ point.count }}</strong>
+              <div class="sc-chart-day-track"><span style="height:{{ point.percent }}%"></span></div>
+              <time>{{ point.label }}</time>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+    <article class="sc-card sc-chart-card">
+      <h2>Security trends</h2>
+      <p class="sc-muted">Загрузка отчёта сама по себе не доказывает улучшение или ухудшение риска.</p>
+      <div class="sc-empty"><strong>Сравнимой истории недостаточно</strong><p>Тренд появится, когда будут доступны последовательные совместимые полные проверки.</p></div>
+    </article>
+    <article class="sc-card sc-chart-card">
+      <h2>CWE distribution · топ-8</h2>
+      <p class="sc-muted">Открытые записи Finding с заполненным CWE; отдельные записи считаются отдельно.</p>
+      <div class="sc-distribution" role="list">
+        {% for segment in charts.cwe.segments %}
+          <div class="sc-distribution-row" role="listitem">
+            <span class="sc-mono">{{ segment.label }}</span><div class="sc-distribution-track"><span style="width:{{ segment.percent }}%"></span></div><strong>{{ segment.count }}</strong>
+          </div>
+        {% empty %}<div class="sc-empty"><strong>Нет данных CWE</strong><p>У открытых находок в выбранной области CWE не заполнен.</p></div>{% endfor %}
+      </div>
+    </article>
+    <article class="sc-card sc-chart-card">
+      <h2>Открытые сигналы по сканеру</h2>
+      <p class="sc-muted">Число открытых записей Finding; SCA не объединены по компонентам.</p>
+      <div class="sc-distribution" role="list">
+        {% for segment in charts.scanners.segments %}
+          <div class="sc-distribution-row" role="listitem">
+            <span>{{ segment.label }}</span><div class="sc-distribution-track"><span style="width:{{ segment.percent }}%"></span></div><strong>{{ segment.count }}</strong>
+          </div>
+        {% empty %}<p class="sc-muted">Нет открытых сигналов.</p>{% endfor %}
+      </div>
+    </article>
+    <article class="sc-card sc-chart-card">
+      <h2>Покрытие проектов</h2>
+      <p class="sc-muted">Состояние последней публикации основной или выбранной ветки.</p>
+      <div class="sc-distribution" role="list">
+        {% for segment in charts.coverage.segments %}
+          <div class="sc-distribution-row" role="listitem">
+            <span>{{ segment.label }}</span><div class="sc-distribution-track"><span class="sc-coverage-{{ segment.key }}" style="width:{{ segment.percent }}%"></span></div><strong>{{ segment.count }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+  </section>
+
+  <section id="project-state">
+    <div class="sc-topline"><div><h2>Проекты и последние проверки</h2><p class="sc-muted">Счётчики относятся к текущей очереди. Отсутствие отчёта не означает успешный результат.</p></div><a class="sc-link" href="{% url 'securecode_projects' %}">Все проекты →</a></div>
+    <div class="sc-table-wrap"><table class="sc-table">
+      <thead><tr><th>Проект / ветка</th><th>Открыто</th><th>Последняя публикация</th><th>Покрытие</th><th></th></tr></thead>
+      <tbody>
+        {% for row in project_rows %}<tr>
+          <td><a href="{% url 'securecode_project' row.product.pk %}"><strong>{{ row.product.name }}</strong></a><br><code>{{ row.branch }}</code></td>
+          <td>{{ row.counts.open }} открыто · {{ row.counts.priority }} приоритет</td>
+          <td>{% if row.at %}<time>{{ row.at|timezone:"Asia/Almaty"|date:"d.m.Y H:i" }}</time><br><span class="sc-muted">{{ row.meta.subject|default:"Коммит не указан" }}</span>{% else %}<span class="sc-muted">Нет данных</span>{% endif %}</td>
+          <td><span class="sc-pill{% if row.state == 'reported' %} sc-reported{% endif %}">{{ row.state_label }}</span></td>
+          <td><a href="{% url 'securecode_inbox' %}?scope=default&amp;project={{ row.product.pk }}&amp;branch={{ row.branch|urlencode }}">Находки →</a>{% if row.url %}<br><a href="{{ row.url }}">Запуск →</a>{% endif %}</td>
+        </tr>{% empty %}
+          <tr><td colspan="5"><div class="sc-empty"><strong>Нет доступных проектов</strong><p>Проекты появятся после регистрации в DefectDojo.</p></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sc-card">
+    <div class="sc-topline"><div><h2>Последние опубликованные проверки</h2><p class="sc-muted">Результаты из Dojo; текущие MR, не опубликованные в Dojo, здесь не отображаются.</p></div><a class="sc-link" href="{% url 'securecode_checks' %}">Вся история →</a></div>
+    <div class="sc-activity">
+      {% for row in activity %}
+        <a class="sc-activity-row" href="{{ row.url }}"><time>{{ row.at|timezone:"Asia/Almaty"|date:"d.m H:i" }}</time><div><strong>{{ row.meta.subject|default:"Коммит не указан" }}</strong><br><span class="sc-muted">{{ row.project.name }} · {{ row.branch }} · <code>{{ row.sha|truncatechars:12 }}</code></span></div><span class="sc-pill">Отчёт опубликован</span></a>
+      {% empty %}<p class="sc-muted">В выбранной области нет опубликованных запусков.</p>{% endfor %}
+    </div>
+  </section>
+
+  <details class="sc-card"><summary>О данных и ограничениях</summary>
+    <p>Показатели описывают доступные опубликованные результаты и не являются сертификатом безопасности. Приоритет, новизна, количество сигналов и severity не подтверждают применимость уязвимости.</p>
+    <p>События CI, не импортированные в Dojo, в этом обзоре отсутствуют. Реальные решения по находкам и штатные права DefectDojo остаются источником статуса.</p>
+  </details>
+</main>
+{% endblock %}

@@ -13,9 +13,11 @@ from language_profiles import coverage
 from render_report import RULE_CATALOG
 from validate_reports import validate
 from sast_engine import public_identity
+from scan_provenance import describe
 
 ROOT = Path(__file__).resolve().parents[1]
 SCAN_TYPES = {'semgrep': 'Semgrep JSON Report', 'trivy': 'Trivy Scan', 'gitleaks': 'Gitleaks Scan'}
+RUN_ID_PATTERN = re.compile(r'[A-Za-z0-9._-]{1,120}')
 
 
 def project_config(path, project_id):
@@ -52,7 +54,7 @@ def sanitized(scanner, raw):
                 raise ValueError('invalid severity')
             results.append(dict(check_id=item['check_id'], path=relative(item['path']),
                 start={'line': item['start']['line']}, extra=dict(severity=severity,
-                message='Возможная проблема. Требует ручной проверки. ' + guidance.get('title', ''),
+                message=guidance.get('review', 'Проверьте контекст правила: ' + item['check_id']),
                 metadata={'cwe': guidance.get('cwe', 'CWE-0')},
                 fix=guidance.get('review', 'Проверьте контекст и применимость правила вручную.'))))
         return dict(results=results, errors=[], paths=raw['paths'])
@@ -78,6 +80,9 @@ def sanitized(scanner, raw):
 
 def build_plan(reports, project, branch):
     manifest = json.loads((reports / 'run.json').read_text())
+    run_id = manifest.get('run_id')
+    if not isinstance(run_id, str) or not RUN_ID_PATTERN.fullmatch(run_id):
+        raise ValueError('valid scan run ID required')
     engine=public_identity(manifest.get('sast_engine')) or {}
     if not branch.strip() or len(branch) > 120 or '\n' in branch:
         raise ValueError('explicit branch required')
@@ -112,7 +117,10 @@ def build_plan(reports, project, branch):
                 scope += ' / ' + ','.join(sorted(manifest['languages'])) + ' / ' + manifest['rules_sha256'][:16]
                 if engine:
                     scope += ' / ' + engine['name'] + ' ' + engine['version'] + ' ' + engine['mode']
-            payloads.append(dict(scanner=scanner, scan_type=scan_type, test_title=(engine.get('name',scanner) if scanner=='semgrep' else scanner) + ' / ' + scope,
+            title = (engine.get('name', scanner) if scanner == 'semgrep' else scanner) + ' / ' + scope
+            run_suffix = ' / run ' + run_id
+            test_title = title[:255 - len(run_suffix)] + run_suffix
+            payloads.append(dict(scanner=scanner, scan_type=scan_type, test_title=test_title,
                 findings=count, raw_sha256=hashlib.sha256(raw_bytes).hexdigest(), data=sanitized(scanner, data)))
             checks[scanner] = 'complete'
         except (OSError, ValueError, KeyError, TypeError):
@@ -121,7 +129,8 @@ def build_plan(reports, project, branch):
     for payload in payloads:
         payload['close_old_findings'] = healthy
     return dict(project_id=project['id'], product_name='[' + project['id'] + '] ' + project['name'],
-        branch=branch, engagement_name='CI / ' + branch, source_commit=manifest['git']['commit'],
+        branch=branch, engagement_name='CI / ' + branch + ' / run ' + run_id, source_commit=manifest['git']['commit'],
+        provenance=describe(manifest),
         run_id=manifest.get('run_id'), scan_date=manifest['started_at'][:10], checks=checks,
         status='complete' if healthy else 'incomplete', payloads=payloads)
 
@@ -166,12 +175,31 @@ def sync(client, reports, project, branch):
         try:
             response = client.request('reimport-scan/', 'POST', fields,
                 upload=json.dumps(payload['data'], ensure_ascii=False).encode())
-            record.update(status='imported', test_id=response.get('test'),
+            test_id = response.get('test')
+            if not isinstance(test_id, int):
+                raise DojoError('missing imported test ID')
+            client.request(f'tests/{test_id}/', 'PATCH', {
+                'description': 'securecode-provenance-v1\n' + json.dumps(plan['provenance'], ensure_ascii=False)})
+            record.update(status='imported', test_id=test_id,
                 statistics=response.get('statistics', {}))
         except DojoError as error:
             record.update(status='error', reason=str(error))
             receipt['status'] = 'incomplete'
         receipt['imports'].append(record)
+    if receipt['status'] == 'complete':
+        from sast_lifecycle import publish as publish_problems
+        try:
+            receipt['sast_problems'] = publish_problems(client, reports, project, branch, receipt['product_id'])
+            if receipt['sast_problems']['status'] == 'complete':
+                provenance = dict(plan['provenance'], sast_problem_links=receipt['sast_problems']['observation_links'],
+                                  sast_problem_test=receipt['sast_problems']['test_id'])
+                for imported in receipt['imports']:
+                    if imported['scanner'] == 'semgrep':
+                        client.request(f'tests/{imported["test_id"]}/', 'PATCH', {'description':
+                            'securecode-provenance-v1\n' + json.dumps(provenance, ensure_ascii=False)})
+        except (DojoError, ValueError, KeyError, TypeError):
+            receipt['sast_problems'] = {'status': 'incomplete', 'reason': 'problem_projection_failed'}
+            receipt['status'] = 'incomplete'
     return write_receipt(reports, receipt)
 
 

@@ -6,6 +6,20 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import setup_community_rules as installer
 
 class CommunityInstallerOwnershipTests(unittest.TestCase):
+    def test_reuse_requires_rules_catalog_and_license_integrity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'java').mkdir()
+            files={'java/rule.yaml':b'rules: []', 'catalog.json':b'{}', 'LICENSE':b'license'}
+            for name,data in files.items():(root/name).write_bytes(data)
+            sha=lambda name:hashlib.sha256(files[name]).hexdigest()
+            lock={'files':{'java/rule.yaml':sha('java/rule.yaml')},'catalog_sha256':sha('catalog.json'),'license_sha256':sha('LICENSE')}
+            with patch.object(installer,'INSTALLED',root):
+                self.assertTrue(installer.reusable(lock))
+                for name in files:
+                    (root/name).write_bytes(b'tampered')
+                    self.assertFalse(installer.reusable(lock))
+                    (root/name).write_bytes(files[name])
+
     def test_private_staging_is_read_as_owner_without_loosening_permissions(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);source=root/'source';(source/'java').mkdir(parents=True)

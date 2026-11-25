@@ -71,6 +71,18 @@ def install(source):
     print('Community rules installed:', lock['commit'], '; configurations:', len(lock['files']))
 
 
+def reusable(lock):
+    try:
+        verify(INSTALLED, lock)
+        for name, key in (('catalog.json', 'catalog_sha256'), ('LICENSE', 'license_sha256')):
+            path = INSTALLED / name
+            if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != lock[key]:
+                return False
+        return True
+    except (OSError, ValueError):
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, help='Existing checkout at the pinned upstream commit')
@@ -79,6 +91,9 @@ def main():
         install(args.source.resolve(strict=True))
     else:
         lock = lock_data()
+        if reusable(lock):
+            print('Community rules verified locally:', lock['commit'])
+            return
         with tempfile.TemporaryDirectory(prefix='securecode-community-source-') as directory:
             source = Path(directory)
             env = dict(os.environ, GIT_TERMINAL_PROMPT='0')

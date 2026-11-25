@@ -1,0 +1,66 @@
+stages: [test]
+variables:
+  SECURECODE_GATE_MODE:
+    value: report
+    options: [report, high, strict, reviewed]
+    description: "Merge policy: report = findings only; high = severe findings; strict = any finding; reviewed = approved Java rules."
+  SECURECODE_SCAN_PROFILE:
+    value: auto
+    options: [auto, fast, full]
+    description: "auto: fast for MR, full for branches. Choose full to check dependencies in MR. reviewed always requires full."
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS'
+      when: never
+    - if: '$CI_COMMIT_BRANCH'
+securecode:
+  tags: [securecode-local]
+  resource_group: securecode-local
+  interruptible: false
+  stage: test
+  timeout: 30 minutes
+  variables:
+    PROFILE: full
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      variables:
+        PROFILE: fast
+    - when: on_success
+  script:
+    - |
+      set -eu
+      umask 077
+      export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+      export SECURECODE_TOOL='/Users/musinerkebulan/main/aml/AFM_KZ_SecureCode_TZ/Projects/afm-kz-securecode/lab/local-gitlab/.state/tool'
+      output=$(mktemp -d)
+      trap 'rm -rf "$output"' EXIT
+      status=0
+      case "${SECURECODE_GATE_MODE:-report}" in
+        report|high|strict|reviewed) ;;
+        *) echo "Invalid SECURECODE_GATE_MODE" >&2; exit 2 ;;
+      esac
+      case "${SECURECODE_SCAN_PROFILE:-auto}" in
+        auto) ;;
+        fast|full) PROFILE="$SECURECODE_SCAN_PROFILE" ;;
+        *) echo "Invalid SECURECODE_SCAN_PROFILE" >&2; exit 2 ;;
+      esac
+      if [ "${SECURECODE_GATE_MODE:-report}" = "reviewed" ]; then PROFILE=full; fi
+      echo "SecureCode mode=${SECURECODE_GATE_MODE:-report} profile=$PROFILE"
+      python3 "$SECURECODE_TOOL/scripts/setup_opengrep.py"
+      python3 "$SECURECODE_TOOL/scripts/setup_community_rules.py"
+      python3 "$SECURECODE_TOOL/scripts/ci_scan.py" --project-root "$CI_PROJECT_DIR" --output "$output" --profile "$PROFILE" --mode "${SECURECODE_GATE_MODE:-report}" --language-profile java || status=$?
+      python3 "$SECURECODE_TOOL/scripts/ci_publish.py" --reports "$SECURECODE_TOOL/reports" --output "$output" || status=2
+      if [ "${VERIFY_DEMO_TRAPS:-false}" = "true" ] && [ "$PROFILE" = "full" ]; then
+        python3 "$CI_PROJECT_DIR/check_demo.py" --reports "$SECURECODE_TOOL/reports" --output "$output/demo-verification.json" || status=2
+      fi
+      mkdir -p .securecode-reports
+      for name in demo-verification.json lead-report.md review.md run.json gate.md gate-findings.json controls-kz.md controls-kz.json dojo-import.json central-report.json central-report.html; do
+        if [ -f "$output/$name" ]; then cp "$output/$name" .securecode-reports/; fi
+      done
+      exit "$status"
+  artifacts:
+    when: always
+    access: developer
+    expire_in: 7 days
+    paths: [.securecode-reports/]

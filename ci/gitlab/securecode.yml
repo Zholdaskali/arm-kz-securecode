@@ -13,7 +13,7 @@
     SECURECODE_LANGUAGE_PROFILE: auto
     # Optional trusted build artifacts from the SAME pipeline/commit, via needs:artifacts.
     SECURECODE_JAVA_BYTECODE_DIR: ''
-    # Pre-provision the pinned upstream ZIP on the runner; see docs/java-bytecode.md.
+    # Pre-provision the pinned upstream ZIP on the runner; see docs/archive/java-bytecode.md.
     SECURECODE_FINDSECBUGS_TOOL_ZIP: ''
     # Explicit reviewed JSON scope; affects OpenGrep only. Empty means no extra exclusions.
     SECURECODE_SAST_SCOPE_FILE: ''

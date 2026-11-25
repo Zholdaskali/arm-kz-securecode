@@ -1,0 +1,5 @@
+{% extends "dojo/view_finding.html" %}
+{% block content %}
+<section class="sc-card sc-topline"><div><strong>Техническая карточка DefectDojo</strong><p class="sc-muted">Здесь находятся исходные поля, ссылки и история импорта. Для понятного описания и сохранения решения откройте основной вид.</p></div><a class="sc-button sc-action" href="{% url 'securecode_review_problem' finding.pk %}">Обзор и решение по находке →</a></section>
+{{ block.super }}
+{% endblock %}

@@ -1,0 +1,9 @@
+<section class="sc-card"><h2>{{ card.component|default:'Компонент не указан' }} <span class="sc-pill">{{ card.version|default:'Версия неизвестна' }}</span></h2>
+<p>{{ card.ecosystem }} · <strong>{{ card.cve_count }} CVE</strong> · {{ card.cases|length }} записей · {{ card.place_count }} мест использования</p>
+<p class="sc-muted">{% if card.unknown_cves %}Для {{ card.unknown_cves }} записей идентификатор CVE неизвестен. {% endif %}{% if card.unknown_places %}Для {{ card.unknown_places }} записей место использования не передано.{% endif %}</p>
+<p><strong>Максимальный уровень открытых записей:</strong> {{ card.max_severity }} · {{ card.open }} открытых записей</p>
+<p class="sc-muted">Одна задача обновления компонента может устранить несколько CVE. Совместимую версию нужно выбрать и проверить; указанные в отдельных CVE исправления не гарантируют устранение остальных. У компонента нет общей кнопки «разрешить всё».</p>
+<details><summary>Где используется ({{ card.place_count }})</summary>{% for path in card.locations %}<p><code>{{ path }}</code></p>{% endfor %}</details>
+<details><summary>Уязвимости и отдельные решения ({{ card.cve_count }} CVE)</summary>
+{% for vulnerability in card.cve_groups %}<article class="sc-decision-note"><h3>{{ vulnerability.id }}</h3>{% for row in vulnerability.rows %}<p><code>{{ row.file|default:'Место не указано' }}</code> · <span class="sc-pill">{{ row.severity }}</span> · {{ row.status_label }} · <a href="{{ row.url }}">Разобрать эту CVE в этом месте →</a></p>{% endfor %}</article>{% endfor %}
+</details></section>

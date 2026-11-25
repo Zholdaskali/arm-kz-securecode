@@ -18,7 +18,13 @@
     "sql-constant-ternary/UnsafeOverflow.java": "d37a86ddb39ae52e110122659b9d6d7ee32798242aeee39c60be85b59e60e36c",
     "sql-constant-ternary/UnsafeProductOverflow.java": "ef762e933e3bf2347efffa93e657bfe2f537584e5222517659be1b02acf15346",
     "sql-constant-ternary-holdout/UnsafeShadowedField.java": "cd833c0d3f37c67f53c864650143a4538098ec9dd3202488d38fede5e652c5b5",
-    "sql-constant-ternary-holdout/UnsafeArraySideEffect.java": "2f1f237be433e5207a5ecd6405db185b127eceddb15a89b9b22cf11db710a7be"
+    "sql-constant-ternary-holdout/UnsafeArraySideEffect.java": "2f1f237be433e5207a5ecd6405db185b127eceddb15a89b9b22cf11db710a7be",
+    "jdbc-variable/UnsafeVariablePrivate.java": "1c56f1f1e976780969fd4d79fa10bbb4fea0ecef52028e89b2296be562af20c7"
   },
-  "note": "Accepted migration baseline only, not production finding suppressions. Every FN remains counted; new misses or false positives fail."
+  "note": "Test-only baseline, not production suppressions. Four historical target-SQL misses plus pre-existing private-method SQL-variable gap. The original nonprivate UnsafeVariable gap is fixed. Every FN remains counted; rules and source bytes are pinned.",
+  "suite_rule_sha256": {
+    "sql-constant-ternary": "e1a1226b7824117d86484ebb33c5791e97164e9fde8c8559afc3159a1ce3ca2d",
+    "sql-constant-ternary-holdout": "e1a1226b7824117d86484ebb33c5791e97164e9fde8c8559afc3159a1ce3ca2d",
+    "jdbc-variable": "8057d8935a2214e99c089f93b6bcfaa2a53fe14ae40092a6db3de707e8a79dcb"
+  }
 }

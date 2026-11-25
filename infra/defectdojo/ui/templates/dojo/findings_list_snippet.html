@@ -2,50 +2,15 @@
 
 {% block findings_list %}
 <p class="mb-3 text-sm">
-    Здесь собраны находки разных проектов и проверок. Под названием находки указаны
-    ветка и коммит её последней проверки. Дата находки не определяет версию кода;
-    историю повторных проверок можно открыть по ссылке «Проверка».
+    Здесь показано текущее состояние находок по доступным проектам. Это не исторический
+    снимок выбранного коммита: повторный импорт может обновить Finding. Историю импортов
+    смотрите в карточке Test, а результаты SecureCode — в разделах «Проекты» и «Проверки».
 </p>
 {{ block.super }}
 {% endblock %}
 
-{% block header %}
-{{ block.super }}
-<th scope="col">Версия проверки</th>
-{% endblock %}
-
-{% block body %}
-{{ block.super }}
-<td data-scan-test="{{ finding.test.id }}" data-scan-commit="{{ finding.test.commit_hash|default:'' }}">
-    <div class="text-sm">
-        <span>Ветка: <strong>{{ finding.test.branch_tag|default:"не указана" }}</strong></span><br>
-        {% if finding.test.commit_hash %}
-            <span>Коммит последней проверки:
-                <code class="nowrap" title="{{ finding.test.commit_hash }}">{{ finding.test.commit_hash|slice:":8" }}</code>
-            </span><br>
-        {% else %}
-            <span>Коммит последней проверки: не указан</span><br>
-        {% endif %}
-        <a href="{% url 'view_test' finding.test.id %}">Проверка №{{ finding.test.id }} / история</a>
-    </div>
-</td>
-{% endblock %}
-
 {% block datatables_columns %}
 {{ block.super }}
-// Keep provenance next to the finding name rather than beyond the wide table.
-// The hidden source cell supplies server-escaped metadata for each native row.
-datatables_columns.push({ data: 'source_version', visible: false });
-var securecodeFindingColumn = datatables_columns.find(function (column) {
-    return column.data === 'finding';
-});
-var securecodeNativeFindingRender = securecodeFindingColumn.render;
-securecodeFindingColumn.render = function (data, type, row, meta) {
-    var nativeValue = securecodeNativeFindingRender ? securecodeNativeFindingRender(data, type, row, meta) : data;
-    return type === 'display' ? nativeValue + row.source_version : nativeValue;
-};
-// securecode-simple-columns: named keys survive optional/reordered columns.
-// Native Column visibility remains available to show these fields when needed.
 var securecodeExtraColumns = new Set([
     'epss_score', 'epss_percentile', 'known_exploited', 'used_ransomware', 'kev_date'
 ]);

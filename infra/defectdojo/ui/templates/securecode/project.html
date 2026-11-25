@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load tz %}
+
+{% block content %}
+<main class="sc-page">
+    <p class="sc-muted">Время отчётов: Алматы (UTC+5).</p>
+    <nav class="sc-breadcrumbs" aria-label="Навигация">
+        <a href="{% url 'securecode_projects' %}">Проекты</a><span aria-hidden="true">/</span><span>{{ product.name }}</span>
+    </nav>
+    {% include "securecode/workflow.html" %}
+    <h1 class="sc-heading">{{ product.name }}</h1>
+    <p class="sc-subtitle">
+        Репозиторий: {{ metadata.repository|default:"Не указан" }} ·
+        Ответственная команда: {{ metadata.responsible_team|default:"Не указана" }}
+    </p>
+
+    <section class="sc-card"><h2>Состояние проекта</h2><p><a class="sc-button" href="{% url 'securecode_case_groups' product.pk %}">{{ project_category_count }} карточек категорий · открыть случаи →</a></p><p class="sc-muted">Только этот проект · основная ветка <strong>{{ default_branch }}</strong> · последние опубликованные данные каждого сканера. Другие ветки доступны в истории ниже.</p>
+    <div class="sc-metrics">
+    <a class="sc-metric" href="{% url 'securecode_inbox' %}?project={{ product.pk }}&amp;scope=default&amp;tab=open"><span>Открытые карточки</span><strong>{{ project_metrics.open }}</strong><small>{{ project_metrics.signal_totals.signals }} связанных сигналов{% if project_metrics.signal_totals.unknown %} · у {{ project_metrics.signal_totals.unknown }} карточек нет данных о связи{% endif %}</small></a>
+    <a class="sc-metric" href="{% url 'securecode_inbox' %}?project={{ product.pk }}&amp;scope=default&amp;tab=priority"><span>Карточки в приоритете</span><strong>{{ project_metrics.priority }}</strong><small>Требуют разбора; не обязательно подтверждённые уязвимости</small></a>
+    <div class="sc-metric"><span>Подтверждены и открыты</span><strong>{{ project_metrics.confirmed }}</strong><small>Часть открытых случаев с подтверждением в Dojo</small></div>
+    <div class="sc-metric"><span>Последняя публикация</span><strong style="font-size:1.15rem">{{ last_project_at|timezone:"Asia/Almaty"|date:"d.m.Y H:i"|default:"Нет данных" }}</strong>{% if last_project_run %}<a href="{{ last_project_run }}">Открыть этот запуск →</a>{% endif %}<small>Это дата импорта; не оценка полноты анализа</small></div>
+    </div>
+    <h3>Карточки по сканерам</h3><div class="sc-table-wrap"><table class="sc-table"><thead><tr><th>Сканер</th><th>Карточки</th><th>Связанные сигналы</th><th>Разбор</th></tr></thead><tbody>{% for row in project_scanners %}<tr><td>{{ row.label }}</td><td>{{ row.cards }}</td><td>{{ row.signals }}{% if row.unknown %} · нет данных для {{ row.unknown }} карточек{% endif %}</td><td><a href="{% url 'securecode_inbox' %}?project={{ product.pk }}&amp;scope=default&amp;tab=open&amp;scanner={{ row.key }}">Открыть карточки →</a></td></tr>{% empty %}<tr><td colspan="4">Открытых случаев в этой области нет. Проверьте наличие и полноту отчётов в последнем запуске.</td></tr>{% endfor %}</tbody></table></div>
+    <p class="sc-muted">Повторные запуски не суммируются. Решённые карточки смотрите в очереди проекта, исходные сигналы конкретного коммита — в его запуске.</p>
+    {% for warning in project_warnings %}<p class="sc-warning">{{ warning }}</p>{% endfor %}
+    </section>
+    <section class="sc-card"><h2>Зависимости: задачи по компонентам</h2><p><strong>{{ project_sca.components }} компонентов с открытыми находками</strong> · {{ project_sca.cves }} связанных CVE · {{ project_sca.records }} записей · {{ project_sca.manifests }} файлов-манифестов</p><a class="sc-button" href="{% url 'securecode_case_groups' product.pk %}?scanner=sca">Открыть компоненты и CVE →</a><p class="sc-muted">CVE не равны числу задач обновления. В разных компонентах одна CVE считается отдельно; место использования — пара компонент/версия и путь.</p></section>
+    <details class="sc-card"><summary>Какие проверки здесь отображаются</summary> Здесь показаны импорты, сохранённые в DefectDojo.
+        Merge Request и другие проверки GitLab, не опубликованные через CI, здесь отсутствуют.
+        Новые запуски сохраняются в отдельных тестах, поэтому последующие сканы не перезаписывают их результаты.
+        Для импортов, созданных до этого изменения, точные исторические находки могут быть недоступны.
+    </details>
+
+    <nav class="sc-card sc-filters"><a class="sc-button" href="{% url 'securecode_inbox' %}?project={{ product.pk }}&amp;scope=default">Рабочая очередь проекта →</a></nav>
+    <h2>Проверенные коммиты</h2>
+    <form method="get" class="sc-filters sc-card">
+        <label>Название, автор, ветка или коммит<input type="search" name="q" value="{{ query }}" placeholder="Например, автор или исправление входа"></label>
+        <button type="submit" class="sc-button">Найти</button>
+    </form>
+    {% if commits %}
+        <div class="sc-table-wrap">
+            <table class="sc-table">
+                <thead>
+                    <tr>
+                        <th>Изменение</th>
+                        <th>Ветка</th>
+                        <th>Автор коммита</th>
+                        <th>Результаты загружены</th>
+                        <th>Запусков</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in commits %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'securecode_commit' product.id row.key %}">
+                                    {{ row.meta.subject|default:"Название коммита не передано" }}<br>{% if row.meta.merge_request_iid %}<small>MR !{{ row.meta.merge_request_iid }}</small><br>{% endif %}
+                                    {% if row.sha %}
+                                        <code title="{{ row.sha }}">{{ row.sha|slice:":8" }}</code>
+                                    {% else %}
+                                        Не указан
+                                    {% endif %}
+                                </a>
+                                {% if row.sha %}<details><summary>Технические сведения</summary><code>{{ row.sha }}</code>{% if row.meta.commit_subject %}<p>{{ row.meta.commit_subject }}</p>{% endif %}</details>{% endif %}
+                            </td>
+                            <td>{{ row.branch|default:"Не указана" }}</td>
+                            <td>{{ row.meta.author|default:"Не передан" }}</td>
+                            <td>{{ row.last_import|timezone:"Asia/Almaty"|date:"d.m.Y H:i:s T" }}</td>
+                            <td>{{ row.runs|length }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="sc-muted">Автор берётся из Git; это не подтверждённый аккаунт GitLab. Для старых импортов автор может отсутствовать. Старые импорты без отдельного теста на запуск не считаются отдельным снимком.</p>
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="sc-card" aria-label="Страницы коммитов">
+            {% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Назад</a>{% endif %}
+            Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+            {% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}">Далее</a>{% endif %}
+        </nav>
+        {% endif %}
+    {% else %}
+        <section class="sc-card">
+            <h2>История импорта пока пуста</h2>
+            <p class="sc-muted">Для этого проекта нет доступной истории Test Import с commit SHA. Проверки, не опубликованные в DefectDojo, не отображаются.</p>
+        </section>
+    {% endif %}
+</main>
+{% endblock content %}

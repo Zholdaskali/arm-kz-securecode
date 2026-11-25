@@ -1,0 +1,66 @@
+{
+  "rule_id": "rules.community.java.lang.security.audit.crypto.gcm-detection",
+  "scope": "Only CWE-323 nonce-reuse audit. Decryption negatives do not prove overall cryptographic safety.",
+  "cases": [
+    {
+      "file": "DecryptLocal.java",
+      "unsafe": false
+    },
+    {
+      "file": "DecryptRenamed.java",
+      "unsafe": false
+    },
+    {
+      "file": "DecryptQualified.java",
+      "unsafe": false
+    },
+    {
+      "file": "DecryptTry.java",
+      "unsafe": false
+    },
+    {
+      "file": "EncryptZeroNonce.java",
+      "unsafe": true
+    },
+    {
+      "file": "EncryptRepeatedNonce.java",
+      "unsafe": true
+    },
+    {
+      "file": "EncryptWeakRandom.java",
+      "unsafe": true
+    },
+    {
+      "file": "DecryptThenEncrypt.java",
+      "unsafe": true
+    },
+    {
+      "file": "WrongCipher.java",
+      "unsafe": true
+    },
+    {
+      "file": "BranchEncryption.java",
+      "unsafe": true
+    },
+    {
+      "file": "EncryptTwiceAfterFreshRandom.java",
+      "unsafe": true
+    },
+    {
+      "file": "ModeChangedToEncrypt.java",
+      "unsafe": true
+    },
+    {
+      "file": "ModeBranch.java",
+      "unsafe": true
+    },
+    {
+      "file": "ModeTernary.java",
+      "unsafe": true
+    },
+    {
+      "file": "ReturnedCipher.java",
+      "unsafe": true
+    }
+  ]
+}

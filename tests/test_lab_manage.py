@@ -117,6 +117,10 @@ class LabCommandsTest(unittest.TestCase):
             first = git(tool, 'rev-parse', 'HEAD')
             m.sync_snapshot(root, tool)
             self.assertEqual(git(tool, 'rev-parse', 'HEAD'), first)
+            (tool / 'scan.py').write_text('local integration commit')
+            git(tool, 'add', 'scan.py'); git(tool, 'commit', '-qm', 'local integration')
+            m.sync_snapshot(root, tool)
+            self.assertEqual((tool / 'scan.py').read_text(), 'local integration commit')
 
     def test_sync_refuses_dirty_snapshot(self):
         m = self.load()
@@ -130,6 +134,17 @@ class LabCommandsTest(unittest.TestCase):
             (p / 'local.txt').write_text('local edit')
             with self.assertRaisesRegex(RuntimeError, 'изменения|файлы'):
                 m.sync_snapshot(p, p)
+
+
+    def test_controlled_demo_does_not_reprovision_historical_apps(self):
+        m=self.load()
+        with tempfile.TemporaryDirectory() as d, patch.object(m,'STATE',Path(d)):
+            (Path(d)/'controlled-demo.json').write_text('{}')
+            with patch.object(m.subprocess,'run') as run,patch.object(m,'launch') as legacy:
+                self.assertEqual(m.main(['demo']),0)
+                legacy.assert_not_called()
+                self.assertEqual(run.call_args[0][0][-1],'scan')
+                self.assertIn('security-demo',run.call_args[0][0][-2])
 
 
 if __name__ == '__main__':

@@ -16,6 +16,7 @@ from controls_report import write_report as write_controls_report
 from community_rules import load_catalog, rule_digests, lock_data
 from language_profiles import PROFILES, select_languages, semgrep_arguments, coverage, rule_profile
 from gate_exceptions import capture_file_hashes
+from sast_lifecycle import capture as capture_observations, source_guard as capture_source_guard
 from validate_reports import validate
 from source_snapshot import snapshot
 from java_bytecode import run_bytecode
@@ -62,7 +63,11 @@ def git_state(source):
     try:
         commit = read('rev-parse', 'HEAD')
         dirty = read('status', '--porcelain', '--untracked-files=normal') if commit else None
-        return dict(commit=commit, dirty=bool(dirty) if dirty is not None else None)
+        from scan_provenance import merge_title
+        label = merge_title(read('show', '-s', '--format=%B', 'HEAD')) if commit else {}
+        return dict(**label, commit=commit, dirty=bool(dirty) if dirty is not None else None,
+                    author=read('show', '-s', '--format=%an', 'HEAD') if commit else None,
+                    subject=read('show', '-s', '--format=%s', 'HEAD') if commit else None)
     except (OSError, subprocess.TimeoutExpired):
         return dict(commit=None, dirty=None)
 
@@ -192,6 +197,9 @@ def run():
         manifest = dict(run_id=run_id, started_at=datetime.now(timezone.utc).isoformat(),
                         status='running', mode=mode, profile=profile, timeout_seconds=timeout,
                         sast_engine=sast_descriptor(),
+                        ci={key: os.environ.get(envkey, "") for key, envkey in
+                            (("pipeline_id", "CI_PIPELINE_ID"), ("pipeline_url", "CI_PIPELINE_URL"),
+                             ("job_url", "CI_JOB_URL"), ("actor", "GITLAB_USER_LOGIN"))},
                         phase_seconds=timings)
         atomic_json(folder / 'run.json', manifest)
         configured = compose('config', '--format', 'json')
@@ -265,6 +273,12 @@ def run():
         if statuses['semgrep']['status'] == 'complete':
             manifest['finding_file_sha256'] = capture_file_hashes(snapshot_path,
                 json.loads((folder / 'semgrep.json').read_text()))
+        if statuses['semgrep']['status'] == 'complete':
+            manifest['sast_case_schema'] = 2
+            manifest['sast_observations'] = capture_observations(snapshot_path, json.loads((folder / 'semgrep.json').read_text()))
+        if statuses.get('gitleaks', {}).get('status') == 'complete':
+            observations = manifest.get('sast_observations') or []
+            manifest['secret_source_guard'] = observations[0]['source_guard'] if observations else capture_source_guard(snapshot_path)
         shutil.rmtree(snapshot_path)
         if sast_snapshot_path is not None:
             shutil.rmtree(sast_snapshot_path)

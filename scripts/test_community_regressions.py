@@ -6,14 +6,25 @@ from pathlib import Path
 import subprocess
 import sys
 from community_rules import ROOT, INSTALLED, lock_data, rule_digests
-from community_patches import JWT_PATH, PATCH_ID, SQL_PATH, SQL_PATCH_ID
+from community_patches import JWT_PATH, PATCH_ID, SQL_PATH, SQL_PATCH_ID, SPRING_PATH, SPRING_PATCH_ID, JDBC_PATH, JDBC_PATCH_ID, JDBC_RESOURCES_PATCH_ID, JDBC_PREPARED_PATCH_ID, JDBC_VARIABLE_PATCH_ID
 from validate_reports import validate
 from sast_engine import descriptor, check_report
+from community_patches import GCM_PATH, GCM_PATCH_ID
 
 SUITES = {
+    GCM_PATCH_ID: (GCM_PATH, ['gcm-decrypt']),
+    JDBC_VARIABLE_PATCH_ID: (JDBC_PATH, ["jdbc-try-resources", "jdbc-prepared", "jdbc-variable"]),
+    SPRING_PATCH_ID: (SPRING_PATH, ["spring-sql-allowlist"]),
     PATCH_ID: (JWT_PATH, ['jwt-overwrite']),
     SQL_PATCH_ID: (SQL_PATH, ['sql-constant-ternary', 'sql-constant-ternary-holdout']),
 }
+
+
+def suite_known_misses(baseline, name, rule_digest):
+    known={key.split('/',1)[1]:value for key,value in baseline['known_misses'].items() if key.startswith(name+'/')}
+    if known and baseline.get('suite_rule_sha256',{}).get(name)!=rule_digest:
+        raise ValueError('Known miss baseline requires matching suite rule digest')
+    return known
 
 
 def assess_cases(raw, cases, source, known):
@@ -71,7 +82,7 @@ def run():
                 raw = json.loads(target.read_text()); validate('semgrep', raw); check_report(raw)
                 if not {c['file'] for c in cases} <= {Path(p).name for p in raw['paths']['scanned']}:
                     raise ValueError('Incomplete regression coverage')
-                known={key.split('/',1)[1]:value for key,value in baseline['known_misses'].items() if key.startswith(name+'/')}
+                known=suite_known_misses(baseline,name,lock['files'][config])
                 assessment=assess_cases(raw,cases,expected.parent,known)
                 found=assessment['counts']
                 failed |= assessment['failed']
@@ -82,22 +93,28 @@ def run():
                     report_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
                     fixture_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
                                     for p in sorted(expected.parent.iterdir()) if p.is_file()}))
-            upstream_path = config[:-5] + '.java'
-            digest = lock['upstream_tests'][upstream_path]
-            test = INSTALLED / 'upstream-tests' / upstream_path
-            if test.is_symlink() or hashlib.sha256(test.read_bytes()).hexdigest() != digest:
-                raise ValueError('Upstream fixture differs from pinned bytes')
-            result = subprocess.run(common + ['--test', '--json', '/rules/community/upstream-tests/' + upstream_path],
-                                    cwd=ROOT, env=env, check=True, capture_output=True, timeout=120)
-            author_target = folder / (patch_id + '-upstream.json')
-            author_target.write_bytes(result.stdout)
-            upstream = json.loads(result.stdout)
-            checks = [c for r in upstream['results'].values() for c in r['checks'].values()]
-            if not checks or not all(c['passed'] for c in checks) or upstream['config_with_errors'] or upstream['config_missing_tests']:
-                raise ValueError('Upstream regression failed')
+            # New amendment has independent paired fixtures; no pinned upstream author fixture yet.
+            checks = []
+            upstream_digest = None
+            if patch_id not in (GCM_PATCH_ID, SPRING_PATCH_ID, JDBC_PATCH_ID, JDBC_RESOURCES_PATCH_ID, JDBC_PREPARED_PATCH_ID, JDBC_VARIABLE_PATCH_ID):
+                upstream_path = config[:-5] + '.java'
+                digest = lock['upstream_tests'][upstream_path]
+                test = INSTALLED / 'upstream-tests' / upstream_path
+                if test.is_symlink() or hashlib.sha256(test.read_bytes()).hexdigest() != digest:
+                    raise ValueError('Upstream fixture differs from pinned bytes')
+                result = subprocess.run(common + ['--test', '--json', '/rules/community/upstream-tests/' + upstream_path],
+                                        cwd=ROOT, env=env, check=True, capture_output=True, timeout=120)
+                author_target = folder / (patch_id + '-upstream.json')
+                author_target.write_bytes(result.stdout)
+                upstream = json.loads(result.stdout)
+                checks = [c for r in upstream['results'].values() for c in r['checks'].values()]
+                if not checks or not all(c['passed'] for c in checks) or upstream['config_with_errors'] or upstream['config_missing_tests']:
+                    raise ValueError('Upstream regression failed')
+                upstream_digest = hashlib.sha256(result.stdout).hexdigest()
             results[patch_id] = dict(counts=counts, suites=suite_results, upstream_checks=len(checks),
                                     rule_sha256=lock['files'][config],
-                                    upstream_report_sha256=hashlib.sha256(result.stdout).hexdigest())
+                                    upstream_report_sha256=upstream_digest,
+                                    upstream_fixture_status="not_pinned" if patch_id in (GCM_PATCH_ID, SPRING_PATCH_ID, JDBC_PATCH_ID, JDBC_RESOURCES_PATCH_ID, JDBC_PREPARED_PATCH_ID, JDBC_VARIABLE_PATCH_ID) else "passed")
             print('Community regression:', patch_id, counts)
         output.write_text(json.dumps(dict(status='failed' if failed else 'known_limitations' if known_count else 'passed',
                                           known_miss_count=known_count,engine=descriptor(), patches=results,

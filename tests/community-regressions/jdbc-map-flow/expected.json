@@ -1,0 +1,117 @@
+{
+  "rule_id": "rules.community.java.lang.security.audit.sqli.jdbc-sqli",
+  "cases": [
+    {
+      "file": "SafeMapSelection.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeOverwrite.java",
+      "unsafe": false
+    },
+    {
+      "file": "UnsafeAlias.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeAliasMutation.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeArraySource.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeBuilder.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeConstructorSubclass.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeDirect.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeDuplicateKey.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeDynamicKey.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeEscapedKey.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeExternalField.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeFieldSource.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeFormat.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeInitializedField.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeLaterOverwrite.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeLaterValueChange.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeMap.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeMutationBeforeSafeRead.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeObjectParameter.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafePackageParameter.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafePrivateParameter.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeReassignResult.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeSecondReadAfterMutation.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeSelectedKey.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeSideEffectValue.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeThirdOverwrite.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeUnknownSource.java",
+      "unsafe": true
+    }
+  ]
+}

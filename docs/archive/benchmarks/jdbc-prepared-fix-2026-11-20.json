@@ -1,0 +1,1183 @@
+{
+  "date": "2026-11-20",
+  "status": "accepted_locally_review_only",
+  "patch_id": "jdbc-resources-prepared-v2",
+  "rule_sha256": "45d9e1746cf7b17025372a687979a044d7c759443fc5731348728087e03321d2",
+  "approach": "Additive prepareStatement inline concatenation/format alternatives; prior Statement/resources conditions preserved. Separate SQL-variable branch rejected.",
+  "matching_ast_equivalence": "Installed rule and tested narrow candidate compared with pinned YAML parser; only message and notices differ.",
+  "owasp": {
+    "before": {
+      "counts": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "report_sha256": "b78bdf5bcc474d96f02d4756ad964c84bbbb8c76d2be6b04c1076b7eabb6dd9a"
+    },
+    "wide_rejected": {
+      "counts": {
+        "tp": 1298,
+        "fn": 117,
+        "fp": 343,
+        "tn": 982
+      },
+      "report_sha256": "90d9d8dfdf81a8081f864d1d46d222d509b89b41fce0d2ef0af51d779ee0a40b"
+    },
+    "accepted": {
+      "counts": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "report_sha256": "21a69865a96dba4b2f3bee8b99b2d284e3e718e977cd0e92f846a4822d11713f"
+    }
+  },
+  "juliet": {
+    "scope": "60 CWE89 flow-01 files; 180 bad/good methods, not entire Juliet scorecard",
+    "counts": {
+      "before": {
+        "tp": 51,
+        "fn": 9,
+        "fp": 12,
+        "tn": 108
+      },
+      "accepted": {
+        "tp": 60,
+        "fn": 0,
+        "fp": 12,
+        "tn": 108
+      }
+    },
+    "newly_detected": [
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_prepareStatement_01.java",
+        "method": "bad"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_prepareStatement_01.java",
+        "method": "bad"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_prepareStatement_01.java",
+        "method": "bad"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_prepareStatement_01.java",
+        "method": "bad"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_prepareStatement_01.java",
+        "method": "bad"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_prepareStatement_01.java",
+        "method": "bad"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__PropertiesFile_prepareStatement_01.java",
+        "method": "bad"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_prepareStatement_01.java",
+        "method": "bad"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_prepareStatement_01.java",
+        "method": "bad"
+      }
+    ],
+    "accepted_outcomes": [
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__Environment_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__Environment_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__Environment_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__connect_tcp_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__console_readLine_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s01/CWE89_SQL_Injection__database_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__File_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getCookies_Servlet_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getParameter_Servlet_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getParameter_Servlet_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getParameter_Servlet_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getParameter_Servlet_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getParameter_Servlet_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getParameter_Servlet_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__PropertiesFile_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__PropertiesFile_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__PropertiesFile_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__PropertiesFile_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__PropertiesFile_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__PropertiesFile_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__PropertiesFile_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__PropertiesFile_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__PropertiesFile_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getQueryString_Servlet_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__listen_tcp_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__PropertiesFile_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__PropertiesFile_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__PropertiesFile_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__PropertiesFile_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__PropertiesFile_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__PropertiesFile_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeBatch_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeBatch_01.java",
+        "method": "goodG2B",
+        "outcome": "fp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeBatch_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeQuery_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeQuery_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeQuery_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeUpdate_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeUpdate_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeUpdate_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_execute_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_execute_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_execute_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_prepareStatement_01.java",
+        "method": "bad",
+        "outcome": "tp"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_prepareStatement_01.java",
+        "method": "goodG2B",
+        "outcome": "tn"
+      },
+      {
+        "file": "src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_prepareStatement_01.java",
+        "method": "goodB2G",
+        "outcome": "tn"
+      }
+    ]
+  },
+  "own_prepared": {
+    "before": {
+      "counts": {
+        "tp": 0,
+        "fn": 7,
+        "fp": 0,
+        "tn": 9
+      },
+      "missed": [
+        "UnsafeInline.java",
+        "UnsafeVariable.java",
+        "UnsafeFormat.java",
+        "UnsafeTryResource.java",
+        "UnsafeUnknownSource.java",
+        "UnsafeOverload.java",
+        "UnsafeFormatSecondInput.java"
+      ],
+      "report_sha256": "d9f8631f86eb9f2ba3d111eee2b92bb6f1b967fb6471377204bb3078d0fd2a43"
+    },
+    "accepted": {
+      "counts": {
+        "tp": 6,
+        "fn": 1,
+        "fp": 0,
+        "tn": 9
+      },
+      "missed": [
+        "UnsafeVariable.java"
+      ],
+      "report_sha256": "f17257cfccebbb3b5a1f4ae0902140a389efc942213b3db4b80bec14ff5d6461"
+    }
+  },
+  "active_regression": {
+    "counts": {
+      "tp": 15,
+      "fn": 1,
+      "fp": 0,
+      "tn": 16
+    },
+    "suites": [
+      {
+        "name": "jdbc-try-resources",
+        "counts": {
+          "tp": 9,
+          "fn": 0,
+          "fp": 0,
+          "tn": 7
+        },
+        "assessment": {
+          "counts": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "tn": 7
+          },
+          "known_misses": [],
+          "unexpected_misses": [],
+          "false_positives": [],
+          "failed": false,
+          "status": "passed"
+        },
+        "report_sha256": "81bef7373acf5bcf47d573a5ab5beb835f457936c56952ffc0c142d08c8951a1",
+        "fixture_sha256": {
+          "SafeConstantConcat.java": "3960d335fe50d35370ad843658edaf5a9d2c0e40d190ab85d5fbf383f50181dc",
+          "SafeLiteral.java": "53bd0265000607a5b965fa8bee502f07e70c02878e5acc409df4f0db6d7bbc24",
+          "SafeMultiplePrepared.java": "11ed31180244860e758641f8a205cb5a6eb603447fb09d48a83234fb9e991b45",
+          "SafeOtherType.java": "90aab27d1ad8cf35ca670d5c8c07044a688ce5e81724dad83eaa8edd917c2481",
+          "SafePrepared.java": "92e5ac32eba718c549e2f820fb66a29bb32885f982703b8f705775b04fe9bbfc",
+          "SafePreparedVar.java": "e18363ab40320ba8bb6178352730caca747e786df275f5171a6c213b6cac9746",
+          "SafeShadowedField.java": "f17745f3ec07357a71c931fdea5aac9ed4fac2a07587e934cb613680a3e7bcd8",
+          "UnsafeClassic.java": "302ab4e40af8513201e89e02c92148d617a07075dd0cb0c42d3d6c03ac40f11d",
+          "UnsafeConcatenation.java": "352a764f694b7d5e7d841bb7569beaf3046252610dd28b79dd7416505ad5da51",
+          "UnsafeFinal.java": "e7a15f71c54a401c08a642577767c924b8c5fb609774f2bde0b3fcb320cf1c9d",
+          "UnsafeFullyQualified.java": "e0e2310b615cd6709a5938d72279a8bdf780062e68ea6da2a9811f8ba5f59e16",
+          "UnsafeInline.java": "0edee1185da0d2f6b0016668463ee01f379bf2afb12921453540b8860f6733c3",
+          "UnsafeMultiAfter.java": "efcc4c4af08a6d749b3699f1be51c16f2bbbc6a80a865c9706079b11319717a3",
+          "UnsafeMultiBefore.java": "e5267c873d81054b2619b374b472dd47d64bae98ba0e69405131a1c9cad95370",
+          "UnsafePredeclared.java": "13aeea3a302ef58e751f80494aa0f202a8f82c509ef69cf2bd63f56df68f3b17",
+          "UnsafeSingle.java": "4707ad4edc95d9daeb528f5537cfee3df93e056422bc23ebfa00c44a2d0f61d1",
+          "expected.json": "4e8d580a61e0f1de0443f0d354514b12ecba5f6e3881212b2e505255d7d80c7a"
+        }
+      },
+      {
+        "name": "jdbc-prepared",
+        "counts": {
+          "tp": 6,
+          "fn": 1,
+          "fp": 0,
+          "tn": 9
+        },
+        "assessment": {
+          "counts": {
+            "tp": 6,
+            "fn": 1,
+            "fp": 0,
+            "tn": 9
+          },
+          "known_misses": [
+            "UnsafeVariable.java"
+          ],
+          "unexpected_misses": [],
+          "false_positives": [],
+          "failed": false,
+          "status": "known_limitations"
+        },
+        "report_sha256": "7b26433b8a82291dc60656c7258cf91acae86c1e40448a190c0b633474a681bb",
+        "fixture_sha256": {
+          "SafeBound.java": "b1d6e3e91d95c62bb1d36f6aedc646a52cb3c2a630da7d11d456d8ed6a7f0958",
+          "SafeFakeType.java": "c34f41cae93aba0531030aa2e118a1636cf81bf932b282584861e74fe2ba2151",
+          "SafeFixedValue.java": "4fa6d888358fdc9fdb8b4aee8f2cb87aa805011b4aec3408fbc106b502f56b93",
+          "SafeFixedVariable.java": "ce112324d977ddfb4a3342931718d2623a817c3d1ea09acb8c1c6cf67ca4e995",
+          "SafeFormatConstant.java": "a8984621176ec76adb497ff404117895179e690669ee9bd1f6c43b480913bd6f",
+          "SafeFormatLiteral.java": "0ee98c746460378d24b504ed3a3e53242a453833cd790e3aec999f37285ce854",
+          "SafeFormatTwoConstants.java": "68b0a415fcb638813eeaf9de0d90bf74aed19da73402a18c31f9a9a619e43216",
+          "SafeLiteral.java": "2428d6b96cc324577f7d33c997c98e2106eaa0a9b4833f11b894ccdff1bfe12c",
+          "SafeLiteralConcat.java": "a714cf0ab650377afdf01dac84fee14b64e1ccc475f37043fe82654c0e7f8b65",
+          "UnsafeFormat.java": "f4566fa97f74ea1b56a4c5e15ce9eef6765b25290da05a7bd8ad0da1691a07b3",
+          "UnsafeFormatSecondInput.java": "ca90fa5486e563dad6bb81e061f19ba3e1a0a0a834a437577c86e3d64c470c77",
+          "UnsafeInline.java": "34c61b6344cac06b32798cfd14cc4692ce88deb4dbde3f1df372302dd5a63687",
+          "UnsafeOverload.java": "1175f37f6ab77dcb0f32ae515d1c6936ed6f853a5843a8f709d8606901aef7e6",
+          "UnsafeTryResource.java": "56719be6351a51c4b83441124abd393741ea8f4866418cdccce53d8031d46855",
+          "UnsafeUnknownSource.java": "d3aca13af83948d7551fe49a8de6e5cb22b48a8b99946a9b07e532eddc2bf9e3",
+          "UnsafeVariable.java": "6fe7df08e32ab729382912b5f6e6fda5c3b7f89aefa05f8582fed968db1bd61e",
+          "expected.json": "81fe865426a9a02ad23f20323c17ad1071581df327f6bafd22782acb342eadf2"
+        }
+      }
+    ],
+    "upstream_checks": 0,
+    "rule_sha256": "45d9e1746cf7b17025372a687979a044d7c759443fc5731348728087e03321d2",
+    "upstream_report_sha256": null,
+    "upstream_fixture_status": "not_pinned"
+  },
+  "known_misses_in_full_test_groups": 5,
+  "known_miss_explanation": "Four historical target-SQL misses plus pre-existing UnsafeVariable case in added PreparedStatement tests. Test-only baseline, not production suppression.",
+  "projects": [
+    {
+      "name": "owasp-benchmark",
+      "before_findings": 2167,
+      "after_findings": 2167,
+      "added_location_counts": 0,
+      "lost_location_counts": 0,
+      "errors": 0,
+      "scanned_files": 2766,
+      "report_sha256": "21a69865a96dba4b2f3bee8b99b2d284e3e718e977cd0e92f846a4822d11713f"
+    },
+    {
+      "name": "webgoat",
+      "before_findings": 79,
+      "after_findings": 79,
+      "added_location_counts": 0,
+      "lost_location_counts": 0,
+      "errors": 1,
+      "scanned_files": 498,
+      "report_sha256": "7cc32a185b716471c735001bd50eaeede258804797c0aed6898d1290444d1116"
+    },
+    {
+      "name": "wrongsecrets",
+      "before_findings": 28,
+      "after_findings": 28,
+      "added_location_counts": 0,
+      "lost_location_counts": 0,
+      "errors": 0,
+      "scanned_files": 266,
+      "report_sha256": "35afea9e26205b1e4e10dde85c6513da2a4abd3759afe4626e1e552f354e809d"
+    },
+    {
+      "name": "java-goof",
+      "before_findings": 1,
+      "after_findings": 1,
+      "added_location_counts": 0,
+      "lost_location_counts": 0,
+      "errors": 0,
+      "scanned_files": 36,
+      "report_sha256": "5fdc201d548ef37283d8f5c73d4143c64eeb30edce613a8956efa99a0a3a247a"
+    },
+    {
+      "name": "juliet-sql",
+      "before_findings": 6823,
+      "after_findings": 7831,
+      "added_location_counts": 1008,
+      "lost_location_counts": 0,
+      "errors": 0,
+      "scanned_files": 3678,
+      "report_sha256": "92815f9777e97d4588ceb2f8bbf627d0cc5bd6f412dc427d924805e7220d7359"
+    }
+  ],
+  "unit_tests": 178,
+  "remote_publication": false,
+  "withdrawn_map_flow_reenabled": false
+}

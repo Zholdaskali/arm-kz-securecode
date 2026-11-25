@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load tz %}
+
+{% block content %}
+<main class="sc-page">
+    <p class="sc-muted">Время отчётов: Алматы (UTC+5).</p>
+    <nav class="sc-breadcrumbs" aria-label="Навигация">
+        <a href="{% url 'securecode_overview' %}">Обзор</a><span aria-hidden="true">/</span><span>Проверки</span>
+    </nav>
+    <h1 class="sc-heading">{% if archive_view %}Архив отчётов{% else %}История проверок{% endif %}</h1>
+    <nav class="sc-filters sc-card"><a href="{% url 'securecode_inbox' %}">← Рабочая очередь</a><a href="?">Активные отчёты</a><a href="?archive=1">Архив</a></nav>
+    <p class="sc-muted">Архивирование убирает отчёт из этого списка. Находки и их статусы сохраняются; нерешённые сигналы остаются в рабочей очереди.</p>
+    <p class="sc-subtitle">Каждая строка — отдельный запуск. Откройте его по дате, проекту и коммиту — технический ID сопоставлять не нужно.</p>
+    <section class="sc-card sc-warning">
+        Показаны только записи, опубликованные в DefectDojo. Ветка Merge Request и прочие непубликуемые CI-проверки здесь не представлены.
+        Новые импорты разделены по запускам; старые данные могут не иметь отдельных снимков. Дата — время импорта в DefectDojo, а не точное время начала сканирования.
+    </section>
+    <section class="sc-card">
+        <form method="get" class="sc-filters">{% if archive_view %}<input type="hidden" name="archive" value="1">{% endif %}
+            <label>
+                Поиск по проекту, коммиту или ветке
+                <input type="search" name="q" value="{{ query }}" placeholder="Название, SHA или ветка">
+            </label>
+            <button type="submit" class="sc-button">Найти</button>
+        </form>
+    </section>
+    {% if page_obj.object_list %}
+        <div class="sc-table-wrap">
+            <table class="sc-table">
+                <thead><tr><th>Проект</th><th>Запуск</th><th>Изменение / автор</th><th>Ветка</th><th>Сканеры</th><th>Результат</th><th>Хранение</th></tr></thead>
+                <tbody>
+                    {% for item in page_obj %}
+                        <tr>
+                            <td><a href="{% url 'securecode_project' item.product.id %}">{{ item.product.name }}</a></td>
+                            <td>
+                                <a href="{{ item.url }}">{{ item.imported_at|timezone:"Asia/Almaty"|date:"d.m.Y H:i:s T" }}</a>
+                                <details><summary>Технические сведения</summary><span class="sc-muted">Run ID: {{ item.build_id|default:item.run_key }}</span></details>
+                            </td>
+                            <td>
+                                {% if item.sha %}
+                                    <a href="{% url 'securecode_commit' item.product.id item.commit_key %}">
+                                        {{ item.meta.subject|default:"Название не передано" }}<br><span class="sc-muted">{{ item.meta.author|default:"Автор не передан" }}</span><br>
+                                        <code title="{{ item.sha }}">{{ item.sha|slice:":8" }}</code>
+                                    </a>
+                                {% else %}
+                                    Не указан
+                                {% endif %}
+                            </td>
+                            <td>{{ item.branch|default:"Не указана" }}</td>
+                            <td>{% for scanner in item.scanners %}<span class="sc-pill">{{ scanner }}</span>{% empty %}<span class="sc-muted">Не указаны</span>{% endfor %}</td>
+                            <td><span class="sc-pill">Результаты загружены</span>{% if item.meta.pipeline_url %}<br><a href="{{ item.meta.pipeline_url }}">Pipeline GitLab</a>{% endif %}</td>
+                            <td>{% if item.can_archive %}<form method="post" action="{{ item.archive_url }}">{% csrf_token %}<input type="hidden" name="action" value="{% if archive_view %}restore{% else %}archive{% endif %}"><button class="sc-button" type="submit">{% if archive_view %}Вернуть{% else %}В архив{% endif %}</button></form>{% else %}<span class="sc-muted">Только просмотр</span>{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <nav class="sc-filters" aria-label="Страницы проверок">
+            {% if page_obj.has_previous %}
+                <a class="sc-button" href="?archive={% if archive_view %}1{% else %}0{% endif %}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Назад</a>
+            {% endif %}
+            <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="sc-button" href="?archive={% if archive_view %}1{% else %}0{% endif %}&amp;q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}">Далее</a>
+            {% endif %}
+        </nav>
+    {% else %}
+        <section class="sc-card">
+            {% if query %}По этому запросу проверки не найдены.{% else %}Проверки появятся после импорта результатов в DefectDojo.{% endif %}
+        </section>
+    {% endif %}
+</main>
+{% endblock content %}

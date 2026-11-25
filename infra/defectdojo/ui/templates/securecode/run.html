@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load tz %}
+
+{% block content %}
+<main class="sc-page">
+    <p class="sc-muted">Время отчётов: Алматы (UTC+5).</p>
+    <nav class="sc-breadcrumbs" aria-label="Навигация">
+        <a href="{% url 'securecode_projects' %}">Проекты</a><span aria-hidden="true">/</span>
+        <a href="{% url 'securecode_project' product.id %}">{{ product.name }}</a><span aria-hidden="true">/</span>
+        <a href="{% url 'securecode_commit' product.id commit_key %}">Коммит</a><span aria-hidden="true">/</span>
+        <span>Проверка</span>
+    </nav>
+    {% include "securecode/workflow.html" %}
+    <h1 class="sc-heading">Проверка от {{ imported_at|timezone:"Asia/Almaty"|date:"d.m.Y H:i:s T" }}</h1>
+    <section class="sc-card">
+        <p><strong>Изменение:</strong> {{ meta.subject|default:"Название не передано" }}</p>
+        <p><strong>Кто запустил CI:</strong> {{ meta.actor|default:"Не передан" }}</p>
+        {% if meta.pipeline_url %}<p><a class="sc-link" href="{{ meta.pipeline_url }}">Открыть pipeline в GitLab</a></p>{% endif %}
+        <p><strong>Сканирование:</strong> {% if meta.scan_status == "complete" %}Завершено{% elif meta.scan_status %}Неполное или с технической ошибкой{% else %}Нет сохранённого статуса{% endif %}</p>
+        <details><summary>Коммит, автор и параметры проверки</summary>
+        <p><strong>Проект:</strong> {{ product.name }}</p>
+        <p><strong>Коммит:</strong> {% if sha %}<code>{{ sha }}</code>{% else %}Не указан{% endif %}</p>
+        <p><strong>Ветка:</strong> {{ branch|default:"Не указана" }}</p>
+        <p><strong>Автор коммита (Git):</strong> {{ meta.author|default:"Не передан" }}</p>
+        <p><strong>Профиль:</strong> {{ meta.profile|default:"Не передан" }}</p>
+        <p><strong>Результат:</strong> <span class="sc-pill">Загружен в DefectDojo</span></p>
+        <p class="sc-muted">Дата — время импорта, не точное время начала сканирования. Итог pipeline смотрите в GitLab: он может завершиться после публикации этого отчёта.</p>
+        <details><summary>Технические сведения</summary><span class="sc-muted">Run ID: {{ build_id|default:run_key }}</span></details>
+        </details>
+    </section>
+
+    {% if historical_only %}
+        <section class="sc-card sc-warning">
+            Для этого старого запуска отдельная копия результатов не сохранена: Test переиспользовался
+            при следующих импортах. Текущие находки не приписываются этому запуску.
+        </section>
+    {% endif %}
+
+    <section class="sc-card">
+        <h2>Изменение сигналов</h2>
+        {% if comparison %}
+            <p>Новых: <strong>{{ comparison.new }}</strong> · Сохранились: <strong>{{ comparison.retained }}</strong> · Перестали обнаруживаться: <strong>{{ comparison.absent }}</strong></p>
+            <p class="sc-muted">Сравнение с предыдущей загруженной проверкой этой ветки ({{ comparison.previous_commit|slice:":8" }}), при одинаковых правилах и профиле. Отсутствие сигнала не доказывает исправление. Перенос строки может изменить сопоставление.</p>
+        {% else %}
+            <p class="sc-muted">Нет сопоставимой предыдущей проверки с сохранёнными результатами и теми же правилами и профилем. Сравнение не вычислялось.</p>
+        {% endif %}
+    </section>
+    <p class="sc-card"><strong>Что делать дальше?</strong> Выберите сканер ниже, откройте находку и сохраните результат ручной проверки. <a href="{% url 'securecode_help' %}">Как разбирать сигналы</a></p>
+    <h2>Случаи и сигналы этого запуска</h2><p><a href="{% url 'securecode_observations' product.pk commit_key run_key %}">Сигналы SAST → связанные случаи и решения</a></p><p class="sc-muted">Карточки — записи для разбора; сигналы — импортированные записи сканера. Для SAST показаны связанные постоянные карточки, для SCA — компоненты с вложенными CVE, для Secrets — записи этого отчёта. Импорт может объединять исходные срабатывания, поэтому это не обязательно исходное число сигналов в CI.</p>
+    {% if scanner_groups %}
+        <div class="sc-table-wrap">
+            <table class="sc-table">
+                <thead><tr><th>Сканер</th><th>Результат</th><th>Карточки для разбора</th><th>Сигналов в отчёте Dojo</th><th>Действие</th><th>Технические сведения</th></tr></thead>
+                <tbody>
+                    {% for group in scanner_groups %}
+                        <tr>
+                            <td><strong>{{ group.label }}</strong></td>
+                            <td><span class="sc-pill">Загружен</span></td>
+                            <td><strong>{{ group.card_count|default_if_none:"Нет данных" }}</strong> {{ group.unit }}{% if group.sca %}<br><small>{{ group.sca.cves }} CVE · {{ group.sca.places }} мест использования</small>{% endif %}</td><td>{{ group.count|default_if_none:"Нет снимка" }}</td>
+                            <td>
+                                {% if group.finding_url %}
+                                    <a href="{{ group.finding_url }}" class="sc-button">Разобрать находки →</a>
+                                {% else %}
+                                    <span class="sc-muted">Снимок старого запуска недоступен</span>
+                                {% endif %}
+                            </td>
+                            <td><details><summary>Диагностика импорта</summary>{% for link in group.test_links %}<p><a href="{{ link.url }}">Данные сканера</a> · <a href="{{ link.history_url }}">История импорта</a></p>{% endfor %}</details></td>
+
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <section class="sc-card">Нет доступных данных сканеров для этого импорта.</section>
+    {% endif %}
+    <p class="sc-muted">Показаны только сканеры, чьи результаты действительно импортированы. Отсутствие сканера не означает, что он завершился без находок.</p>
+</main>
+{% endblock content %}

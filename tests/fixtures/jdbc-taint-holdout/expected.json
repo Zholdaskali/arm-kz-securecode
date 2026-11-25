@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "file": "UnsafeDirect.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeAlias.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeFormat.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeBuilder.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeMap.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeUnknownSource.java",
+      "unsafe": true
+    },
+    {
+      "file": "SafeOverwrite.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeOtherKey.java",
+      "unsafe": false
+    },
+    {
+      "file": "SafeFixedHelper.java",
+      "unsafe": false
+    },
+    {
+      "file": "UnsafeFieldSource.java",
+      "unsafe": true
+    },
+    {
+      "file": "UnsafeArraySource.java",
+      "unsafe": true
+    }
+  ],
+  "purpose": "Independent holdout evidence; not a production suppression"
+}

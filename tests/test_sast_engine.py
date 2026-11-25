@@ -184,5 +184,17 @@ class MalformedOpenGrepReportTests(unittest.TestCase):
                 self.assertEqual(result['status'],'technical_error')
 
 
+class KnownMissRuleBindingTests(unittest.TestCase):
+    def test_known_miss_requires_matching_suite_rule_hash(self):
+        import test_community_regressions as regression
+        baseline={'known_misses':{'prepared/Unsafe.java':'a'*64},'suite_rule_sha256':{'prepared':'b'*64}}
+        self.assertEqual(regression.suite_known_misses(baseline,'prepared','b'*64),{'Unsafe.java':'a'*64})
+        with self.assertRaises(ValueError):regression.suite_known_misses(baseline,'prepared','c'*64)
+
+    def test_unbound_known_miss_is_rejected(self):
+        import test_community_regressions as regression
+        with self.assertRaises(ValueError):regression.suite_known_misses({'known_misses':{'prepared/Unsafe.java':'a'*64}},'prepared','b'*64)
+
+
 if __name__ == '__main__':
     unittest.main()

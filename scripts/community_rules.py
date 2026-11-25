@@ -53,7 +53,12 @@ def load_catalog():
 def guidance(rule_id, catalog=None):
     catalog = catalog if catalog is not None else load_catalog()
     matches = [key for key in catalog['rules'] if rule_id == key or rule_id.endswith('.' + key)]
-    return catalog['rules'][max(matches, key=len)] if matches else {}
+    if not matches:
+        return {}
+    from finding_guidance import explain
+    result = dict(catalog['rules'][max(matches, key=len)])
+    result['review'] = explain(rule_id, result)
+    return result
 
 
 def retired_ids():

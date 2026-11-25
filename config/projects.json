@@ -1,8 +1,16 @@
 {
   "schema_version": 1,
   "projects": [
-    {"id": "django-lab", "name": "Django security lab", "repository": "https://github.com/django/django", "default_branch": "main", "languages": ["python", "javascript"], "responsible_team": "SecureCode local lab", "source_path": "."},
-    {"id": "java-pilot", "name": "Java pilot", "repository": "https://github.com/Zholdaskali/arm-kz-securecode", "default_branch": "main", "languages": ["java"], "responsible_team": "SecureCode pilot", "source_path": "."},
-    {"id": "python-pilot", "name": "Python pilot", "repository": "https://github.com/Zholdaskali/arm-kz-securecode", "default_branch": "main", "languages": ["python"], "responsible_team": "SecureCode pilot", "source_path": "."}
+    {
+      "id": "security-demo",
+      "name": "SecureCode — демонстрационные ловушки",
+      "repository": "https://github.com/Zholdaskali/arm-kz-securecode",
+      "default_branch": "main",
+      "languages": [
+        "java"
+      ],
+      "responsible_team": "Команда демонстрации SecureCode",
+      "source_path": "."
+    }
   ]
 }

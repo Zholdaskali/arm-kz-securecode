@@ -1,0 +1,10 @@
+{
+  "engine": "OpenGrep 2.0.0 intrafile",
+  "rule": "spring-sqli",
+  "case": "UnsafeFieldReceiver.java",
+  "sha256": "a6d88ff2b9f8c0df6647a1e228fc9a36cfe4f24b0208f7ca33664181ccc0da96",
+  "expected_signal": true,
+  "baseline_observed_signal": false,
+  "patched_observed_signal": false,
+  "production_suppression": false
+}

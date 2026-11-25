@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load tz %}
+{% block content %}
+<main class="sc-page sc-friendly-finding">
+  <nav class="sc-breadcrumbs"><a href="{% url 'securecode_inbox' %}">← Рабочая очередь</a><span>/ Разбор находки</span></nav>
+  <div class="sc-topline"><div><p class="sc-eyebrow">{{ scanner_label }}</p><h1 class="sc-heading">{{ finding.title }}</h1></div>{% if can_edit %}<a class="sc-button" href="#decision">Добавить решение ↓</a>{% endif %}</div>
+  <div class="sc-finding-status"><span class="sc-pill sc-level-{{ finding.severity|lower }}">{{ finding.severity }}</span><strong>{{ status_label }}</strong><span class="sc-muted">Уровень сканера не заменяет проверку применимости</span></div>
+  {% if case_info %}<section class="sc-card"><h2>Отдельный случай · {{ case_info.category }}</h2><p>Этот случай относится к указанному фрагменту и снимку контекста. Решение не распространяется на другие места кода или категории.</p><p><strong>Фрагмент:</strong> <code>{{ case_info.path }}</code>:{{ case_info.line }}–{{ case_info.end_line }} · <strong>контекст:</strong> <code>{{ case_info.source_guard|slice:':16' }}</code></p><p>{% if case_info.code_url %}<a class="sc-button" href="{{ case_info.code_url }}">Открыть фрагмент в этом коммите →</a>{% else %}<span class="sc-muted">Ссылка на исходник этого снимка не передана. Сверьте файл и коммит в отчёте.</span>{% endif %}</p><p><strong>Связанные правила:</strong></p>{% for rule in case_info.rules %}<div><code>{{ rule }}</code></div>{% endfor %}<p class="sc-muted">При изменении содержимого проверяемого снимка случай требует нового разбора. Это консервативный отпечаток файлов, а не доказательство полного анализа потока данных. Решение не управляет MR gate автоматически.</p><a href="{% url 'securecode_case_groups' finding.test.engagement.product.pk %}">Все карточки и случаи проекта →</a></section>{% endif %}
+  <section class="sc-card"><h2>{{ summary_heading }}</h2><p>{{ summary_explanation }}</p>
+    <dl class="sc-finding-facts"><div><dt>Проект</dt><dd>{{ finding.test.engagement.product.name }}</dd></div><div><dt>Где обнаружено</dt><dd><code>{{ finding.file_path|default:"Место не указано" }}</code>{% if finding.line %}:{{ finding.line }}{% endif %}</dd></div>{% if finding.component_name %}<div><dt>Компонент и версия</dt><dd>{{ finding.component_name }} <strong>{{ finding.component_version }}</strong></dd></div>{% endif %}<div><dt>Ветка / коммит</dt><dd>{{ finding.test.branch_tag|default:"Не передана" }} · <code>{{ finding.test.commit_hash|default:"Не передан"|truncatechars:15 }}</code></dd></div></dl>
+    {% if fixed_versions %}<p class="sc-muted">Версии исправления из сохранённого отчёта: <code>{{ fixed_versions }}</code>. Это данные на момент проверки, а не рекомендация выбрать устаревшую версию. Сверьте актуальное advisory.</p>{% endif %}
+  </section>
+  <section class="sc-card"><h2>Что проверить</h2><ol class="sc-review-steps">{% for step in review_steps %}<li>{{ step }}</li>{% endfor %}</ol>
+    {% if finding.mitigation %}<details><summary>Рекомендации из отчёта</summary><div class="sc-plain-text">{{ finding.mitigation }}</div></details>{% endif %}
+    <details><summary>Исходное описание сканера</summary><div class="sc-plain-text">{{ finding.description|default:"Подробное описание не передано" }}</div></details>
+    <p><a class="sc-link" href="{{ native_url }}">Источники, ссылки и техническая карточка Dojo →</a></p>
+  </section>
+  <section class="sc-card" id="decision"><h2>Решение по этой записи</h2>{% if case_info %}<p><strong>Область решения: только этот случай.</strong> У других случаев собственные решения.</p>{% endif %}
+    {% if persistent %}<p class="sc-muted">Это постоянная SAST-карточка. При сопоставимом неизменённом контексте решение сохраняется между запусками. Изменение кода или политики требует нового разбора.</p>{% else %}<p class="sc-card sc-warning">Решение относится к этой записи отчёта и не переносится автоматически в следующие проверки. Для этого типа карточки постоянный SAST-реестр не применяется.</p>{% endif %}
+    <p class="sc-muted">Выберите результат и объясните, что проверили. Сохраняются статус, обоснование, автор и время. Решение не разрешает merge автоматически.</p>
+    <div class="sc-decision-guide"><p><strong>Подтверждена:</strong> проблема применима, требуется исправление.</p><p><strong>Ложное срабатывание:</strong> проверили контекст и установили неприменимость сигнала.</p><p><strong>Исправлена:</strong> человек проверил устранение проблемы.</p><p><strong>Риск принят:</strong> проблема существует, но ответственный временно допускает её с указанным сроком.</p></div>
+    {% if can_edit %}<form method="post" class="sc-decision-form">{% csrf_token %}{{ form.non_field_errors }}{{ form.revision }}
+      <label>{{ form.decision.label }}{{ form.decision }}{{ form.decision.errors }}</label>
+      <label>{{ form.reason.label }}{{ form.reason }}{{ form.reason.errors }}</label>
+      {% if can_accept %}<label>{{ form.expires_at.label }}{{ form.expires_at }}{{ form.expires_at.errors }}<small class="sc-muted">Заполняется для временного принятия риска.</small></label>{% endif %}
+      {% if not can_accept %}<p class="sc-muted">Принятие риска недоступно: требуется отдельное право Dojo и разрешение этой функции в проекте.</p>{% endif %}
+      <button class="sc-button" type="submit">Сохранить решение</button>
+    </form>{% else %}<p>Доступен только просмотр. Для решения требуется право редактирования находки.</p>{% endif %}
+  </section>
+  <section class="sc-card"><h2>История решений</h2>{% for note in decision_notes %}<article class="sc-decision-note"><strong>{{ note.author.get_full_name|default:note.author.username }}</strong> · {{ note.date|timezone:"Asia/Almaty"|date:"d.m.Y H:i:s T" }}<div class="sc-plain-text">{{ note.entry }}</div></article>{% empty %}<p class="sc-muted">Решение в этой форме ещё не сохранено. Обычная заметка в Dojo сама по себе не меняет статус.</p>{% endfor %}</section>
+</main>
+<script>
+(function () {
+  const form = document.querySelector('.sc-friendly-finding .sc-decision-form');
+  if (!form) return;
+  const decision = form.querySelector('[name="decision"]');
+  const expiry = form.querySelector('[name="expires_at"]');
+  if (!decision || !expiry) return;
+  const label = expiry.closest('label');
+  function updateExpiry() { label.hidden = decision.value !== 'accepted'; }
+  decision.addEventListener('change', updateExpiry);
+  updateExpiry();
+})();
+</script>
+{% endblock %}

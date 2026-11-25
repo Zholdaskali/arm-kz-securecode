@@ -1,0 +1,295 @@
+{
+  "project_commit": "15c65a8959bc67e2871da9cac259598b2186cc2c",
+  "engine": "OpenGrep 2.0.0 intrafile",
+  "rule": "spring-sqli",
+  "rule_sha256": "a9ca00f9da5ac1a61999aecbc292186ece80ac541bf9585915096fdfe62daa7c",
+  "historical_scan_sha256": "159c6a2178c8bee48b21c56a9310d55e5f9cfe8fe6adcfedde54fa14654a0ad6",
+  "historical_scan_errors": 4,
+  "inventory": [
+    {
+      "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java",
+      "line": 44,
+      "status": "Обёртка; происхождение SQL не установлено",
+      "reason": "Получает готовый SQL от вызывающего кода. Сам параметр public String не доказывает недоверенный ввод.",
+      "source_sha256": "a1716c898e557695a3d088959aece4317247c13e5065ab997412adf4642bd315"
+    },
+    {
+      "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java",
+      "line": 50,
+      "status": "Обёртка; происхождение SQL не установлено",
+      "reason": "Получает готовый SQL от вызывающего кода. Сам параметр public String не доказывает недоверенный ввод.",
+      "source_sha256": "a1716c898e557695a3d088959aece4317247c13e5065ab997412adf4642bd315"
+    },
+    {
+      "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java",
+      "line": 52,
+      "status": "Обёртка; происхождение SQL не установлено",
+      "reason": "Получает готовый SQL от вызывающего кода. Сам параметр public String не доказывает недоверенный ввод.",
+      "source_sha256": "a1716c898e557695a3d088959aece4317247c13e5065ab997412adf4642bd315"
+    },
+    {
+      "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java",
+      "line": 59,
+      "status": "Обёртка; происхождение SQL не установлено",
+      "reason": "Получает готовый SQL от вызывающего кода. Сам параметр public String не доказывает недоверенный ввод.",
+      "source_sha256": "a1716c898e557695a3d088959aece4317247c13e5065ab997412adf4642bd315"
+    },
+    {
+      "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/service/PaginationHelper.java",
+      "line": 63,
+      "status": "Обёртка; происхождение SQL не установлено",
+      "reason": "Получает готовый SQL от вызывающего кода. Сам параметр public String не доказывает недоверенный ввод.",
+      "source_sha256": "a1716c898e557695a3d088959aece4317247c13e5065ab997412adf4642bd315"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/commands/service/AuditReadPlatformServiceImpl.java",
+      "line": 297,
+      "status": "Контекст изучен; безопасность не доказана",
+      "reason": "SQL через AuditMapper, extraCriteria/иерархию офиса. auditId отдельно параметризован; этого недостаточно для оценки всего SQL.",
+      "source_sha256": "e1512d89470af25543d6f9781dc251474c2dd6045d47dcd96a4ff35b5a74701d"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/commands/service/AuditReadPlatformServiceImpl.java",
+      "line": 311,
+      "status": "Контекст изучен; безопасность не доказана",
+      "reason": "SQL через AuditMapper, extraCriteria/иерархию офиса. auditId отдельно параметризован; этого недостаточно для оценки всего SQL.",
+      "source_sha256": "e1512d89470af25543d6f9781dc251474c2dd6045d47dcd96a4ff35b5a74701d"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableReadServiceImpl.java",
+      "line": 143,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "Таблица validateDatatableRegistered, колонки headersByName, columnValue передан отдельно; защита зависит от доверенных метаданных.",
+      "source_sha256": "448c28f3314ac223ed8561563c807fa9d85aba17c8b0bad73a9d584e5020188d"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableReadServiceImpl.java",
+      "line": 203,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "COUNT: таблица валидирована, фильтры сверены с headersByName; buildCondition создаёт placeholders и отдельные params.",
+      "source_sha256": "448c28f3314ac223ed8561563c807fa9d85aba17c8b0bad73a9d584e5020188d"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableReadServiceImpl.java",
+      "line": 214,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "SELECT: те же фильтры; sort сверяется с headersByName, направление enum, limit/offset числовые.",
+      "source_sha256": "448c28f3314ac223ed8561563c807fa9d85aba17c8b0bad73a9d584e5020188d"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableReadServiceImpl.java",
+      "line": 268,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "Таблица и колонка только через escape; appTableId параметризован. Требуется проверка caller: escape не экранирует внутренние кавычки.",
+      "source_sha256": "448c28f3314ac223ed8561563c807fa9d85aba17c8b0bad73a9d584e5020188d"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableUtil.java",
+      "line": 123,
+      "status": "Ложный сигнал в рассмотренном пути",
+      "reason": "dataScopedSQL: фиксированные ветви enum, литеральные alias, значения в params; см. ограничения наследования ниже.",
+      "source_sha256": "be39d7343efeb82fc3ebbdf3592a23e3c9d16a72b058e99971fb457f1e17b734"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 474,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "Сложная DDL-сборка renameBuilder/changeBuilder/constrainBuilder. Проверка имени таблицы не доказывает безопасность всех частей; не подавлять.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 551,
+      "status": "Ложный сигнал в рассмотренном пути",
+      "reason": "validateDatatableName перед batchUpdate ограничивает имя regex без кавычек/SQL-разделителей. DROP использует это имя; второй запрос lowerCase/замена пробелов. LIKE wildcard-семантика — отдельный вопрос.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 975,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "Имя колонки присутствует в mapColumnNameDefinition, имена через escape. Требуются гарантии происхождения таблицы и метаданных.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 1040,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "CREATE CONSTRAINT: три идентификатора через escape. Требуются гарантии callers; имя escape не доказывает защиту.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 1045,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "DROP CONSTRAINT: escape для таблицы и ключа. Нужна трассировка callers/валидации.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 1111,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "CREATE INDEX: три идентификатора через escape; имена переменных safe* не доказывают безопасное содержимое.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 1304,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "buildUpdate параметризует значения, но WHERE добавляет pkColumn.getColumnName напрямую. Требуются гарантии доверенных метаданных.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 1358,
+      "status": "Ложный сигнал в рассмотренном пути",
+      "reason": "validateDatatableName; FK из EntityTables, id константа, appTableId/datatableId в отдельных params. Рассмотренный SQL-путь защищён.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 1426,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "COUNT с именем таблицы через escape; безопасность определяется проверками caller, не названием helper.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableWriteServiceImpl.java",
+      "line": 1433,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "COUNT с двумя идентификаторами через escape; внутренние кавычки не экранируются. Нужна проверка caller.",
+      "source_sha256": "96a148106383c954c95dec7613b60e6ec3e9c7d3158c88cb8a6b2db5e9a499d6"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/GenericDataServiceImpl.java",
+      "line": 72,
+      "status": "Обёртка; происхождение SQL не установлено",
+      "reason": "fillGenericResultSet принимает SQL; требуется проверка вызывающих методов.",
+      "source_sha256": "eaab92a1e3d1b768c8801ae2cc387536d41e27dbf568a7bf9edc895c39237c5a"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/GenericDataServiceImpl.java",
+      "line": 98,
+      "status": "Обёртка; происхождение SQL не установлено",
+      "reason": "fillGenericResultSet принимает SQL; требуется проверка вызывающих методов.",
+      "source_sha256": "eaab92a1e3d1b768c8801ae2cc387536d41e27dbf568a7bf9edc895c39237c5a"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/GenericDataServiceImpl.java",
+      "line": 166,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "Обёртка fillResultsetRowData принимает готовый SQL. Источник у callers не установлен.",
+      "source_sha256": "eaab92a1e3d1b768c8801ae2cc387536d41e27dbf568a7bf9edc895c39237c5a"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/GenericDataServiceImpl.java",
+      "line": 173,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "Обёртка с args: значения связаны, но безопасность структуры sql не доказана.",
+      "source_sha256": "eaab92a1e3d1b768c8801ae2cc387536d41e27dbf568a7bf9edc895c39237c5a"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/ReadReportingServiceImpl.java",
+      "line": 307,
+      "status": "Ложный сигнал в рассмотренном пути",
+      "reason": "Тип ограничен ReportType enum; getQuoted* вызывает quoteIdentifier с полным regex. name связан отдельно; wrapSQL только оборачивает SQL, сам не sanitizer.",
+      "source_sha256": "0a6926d326a2ed72ebf77fefb87e1944f8fbef53183a480b3478dec27989e81f"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/service/ReadSurveyServiceImpl.java",
+      "line": 131,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "Имя из retrievePermittedSurveyName и sqlValidator; значения через ?. Требуется проверка полноты валидатора и доверия DB-имени.",
+      "source_sha256": "4d7b6f5737b8f557bf63dc9e32ff44fb25b0ba22fe695e3aea7fa8da1019d24b"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/organisation/teller/service/TellerManagementReadPlatformServiceImpl.java",
+      "line": 247,
+      "status": "Ложный сигнал в рассмотренном пути",
+      "reason": "SQL из литералов cashierTxnSummarySchema и dialect nextDay от литерала c.end_date. currencyCode/cashierId в bind-параметрах.",
+      "source_sha256": "4db523795e044745801c7fe2faeada9a0400f85925f611feef9d1aa8c4f1305a"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/service/ClientReadPlatformServiceImpl.java",
+      "line": 284,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "extraCriteria конкатенируется; ColumnValidator вызывает SqlValidator и сверку metadata. Полнота защиты не доказана; не подавлять.",
+      "source_sha256": "e940e0cda93134219dcc8177ba0ea90f449a1c1ff549c6a4d75e1d8d97571550"
+    },
+    {
+      "path": "fineract-provider/src/main/java/org/apache/fineract/portfolio/loanproduct/service/LoanProductReadPlatformServiceImpl.java",
+      "line": 172,
+      "status": "Контекст просмотрен; требуются дополнительные гарантии",
+      "reason": "inClause конкатенируется без валидации. Найденный caller ProvisioningCriteriaReadPlatformServiceImpl:105 использует фиксированный подзапрос + Long criteriaId. Внешний путь эксплуатации не доказан; контракт не исключать.",
+      "source_sha256": "76fb9a2e2ab75678e7ee7066ecb481e8d36994b97a97c6d5b61c62562d895213"
+    }
+  ],
+  "paired_experiment": [
+    {
+      "file": "SafeFixedAlias.java",
+      "expected_signal": false,
+      "observed_signal": true,
+      "sha256": "34807d71ae8c17610c275c2ab505668f2b3f8b974f887254ca41d7a4d5b95183"
+    },
+    {
+      "file": "SafeParameterized.java",
+      "expected_signal": false,
+      "observed_signal": false,
+      "sha256": "e158938debc3955311c1bbad2d30a819fa4a76b930154c3fcbf185f4bcd91c0c"
+    },
+    {
+      "file": "UnsafeConcatenated.java",
+      "expected_signal": true,
+      "observed_signal": true,
+      "sha256": "f9e185de4a80356600b47b438eaa11d9e267946e084bc72584111b05ec8da21b"
+    },
+    {
+      "file": "UnsafeInputAlias.java",
+      "expected_signal": true,
+      "observed_signal": true,
+      "sha256": "0737f9ddd0df93620cdfcde8999adb7f1ce298c95380ac9c3291e04c8099d41b"
+    }
+  ],
+  "experiment_errors": [],
+  "production_rule_changed": false,
+  "review_scope": "Все 31 места просмотрены; полная трассировка всех callers и валидаторов не завершена.",
+  "paired_experiment_six": [
+    {
+      "file": "SafeAllowlistedIdentifier.java",
+      "expected_signal": false,
+      "observed_signal": true,
+      "sha256": "8e8e017a058224834b05720d474da25fa2376d51ac0c10aef47736286f98d28b"
+    },
+    {
+      "file": "SafeFixedAlias.java",
+      "expected_signal": false,
+      "observed_signal": true,
+      "sha256": "34807d71ae8c17610c275c2ab505668f2b3f8b974f887254ca41d7a4d5b95183"
+    },
+    {
+      "file": "SafeParameterized.java",
+      "expected_signal": false,
+      "observed_signal": false,
+      "sha256": "e158938debc3955311c1bbad2d30a819fa4a76b930154c3fcbf185f4bcd91c0c"
+    },
+    {
+      "file": "UnsafeConcatenated.java",
+      "expected_signal": true,
+      "observed_signal": true,
+      "sha256": "f9e185de4a80356600b47b438eaa11d9e267946e084bc72584111b05ec8da21b"
+    },
+    {
+      "file": "UnsafeInputAlias.java",
+      "expected_signal": true,
+      "observed_signal": true,
+      "sha256": "0737f9ddd0df93620cdfcde8999adb7f1ce298c95380ac9c3291e04c8099d41b"
+    },
+    {
+      "file": "UnsafeQuotedIdentifier.java",
+      "expected_signal": true,
+      "observed_signal": true,
+      "sha256": "7737e31b23faa9ad3d704050da0c80fe0a0a8782824f9dc41086f879b57fade1"
+    }
+  ],
+  "experiment_six_errors": []
+}

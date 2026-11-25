@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load tz %}
+
+{% block content %}
+<main class="sc-page">
+    <p class="sc-muted">Время отчётов: Алматы (UTC+5).</p>
+    <nav class="sc-breadcrumbs" aria-label="Навигация">
+        <a href="{% url 'securecode_projects' %}">Проекты</a><span aria-hidden="true">/</span>
+        <a href="{% url 'securecode_project' product.id %}">{{ product.name }}</a><span aria-hidden="true">/</span>
+        <span>Коммит</span>
+    </nav>
+    {% include "securecode/workflow.html" %}
+    <h1 class="sc-heading">{{ meta.subject|default:"Коммит без названия" }}</h1>
+    {% if meta.merge_request_iid %}<p>MR !{{ meta.merge_request_iid }}</p>{% endif %}
+    {% if meta.commit_subject %}<details><summary>Сообщение merge-коммита</summary><p>{{ meta.commit_subject }}</p></details>{% endif %}
+    <section class="sc-card">
+        <p><strong>SHA:</strong>
+            {% if sha %}<code title="{{ sha }}">{{ sha }}</code>{% else %}Не указан{% endif %}
+        </p>
+        <p><strong>Автор коммита:</strong> {{ meta.author|default:"Не передан" }}</p>
+        <p class="sc-muted">Автор указан по Git; аккаунт, запустивший CI, отображается отдельно в проверке.</p>
+    </section>
+
+    <h2>Отчёты по запускам</h2>
+    <p class="sc-muted">Каждая дата открывает запись именно этого запуска. Новые запуски сохраняются отдельно. Старые импорты могли обновлять общие карточки находок.</p>
+    <div class="sc-table-wrap">
+        <table class="sc-table">
+            <thead>
+                <tr><th>Запуск</th><th>Ветка</th><th>Сканеры</th><th>Результат</th></tr>
+            </thead>
+            <tbody>
+                {% for item in runs %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'securecode_run' product.id item.commit_key item.key %}">
+                                {{ item.imported_at|timezone:"Asia/Almaty"|date:"d.m.Y H:i:s T" }}
+                            </a>
+                            <details><summary>Технические сведения</summary><span class="sc-muted">Run ID: {{ item.build_id|default:item.key }}</span></details>
+                        </td>
+                        <td>{{ item.branch|default:"Не указана" }}</td>
+                        <td>
+                            {% for row in item.imports %}
+                                <span class="sc-pill">{{ row.test.scan_type|default:"Сканер не указан" }}</span>
+                            {% endfor %}
+                        </td>
+                        <td><span class="sc-pill">Результаты загружены</span></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4">Для этого коммита не найдено доступных запусков.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</main>
+{% endblock content %}

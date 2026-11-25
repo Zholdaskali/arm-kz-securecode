@@ -1,0 +1,4548 @@
+{
+  "date": "2026-11-24",
+  "scope": "Java only; 5 independent source snapshots plus controlled demo and 25 scored targeted cases + 1 unscored audit; no builds or application execution",
+  "engine": {
+    "name": "OpenGrep",
+    "version": "2.0.0",
+    "mode": "intrafile",
+    "image_id": "sha256:5dda64f92cdb571f7a9a21e70b75ab4c04269d04a8f6a7c9ec0804af900e214c",
+    "jobs": 2,
+    "cpus": 2,
+    "memory": "2g",
+    "max_memory_mib": 1024,
+    "timeout_seconds": 5
+  },
+  "commits": {
+    "qodana": "ef50bd41b9200455901676fa816c9597e5b3b3a0",
+    "trailofbits": "31390b3a99c04c81522d1b37c8d1900aa2dd4094",
+    "gitlab": "83144bd2ec7d3200cda96347fa923f81c8ad8413",
+    "semgrep": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2"
+  },
+  "scores": {
+    "current": {
+      "owasp-benchmark": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "juliet-sql": {
+        "tp": 60,
+        "fn": 0,
+        "fp": 12,
+        "tn": 108
+      },
+      "holdout": {
+        "tp": 6,
+        "fn": 5,
+        "fp": 0,
+        "tn": 14
+      }
+    },
+    "community-upstream": {
+      "owasp-benchmark": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "juliet-sql": {
+        "tp": 51,
+        "fn": 9,
+        "fp": 12,
+        "tn": 108
+      },
+      "holdout": {
+        "tp": 6,
+        "fn": 5,
+        "fp": 0,
+        "tn": 14
+      }
+    },
+    "qodana": {
+      "owasp-benchmark": {
+        "tp": 0,
+        "fn": 1415,
+        "fp": 0,
+        "tn": 1325
+      },
+      "juliet-sql": {
+        "tp": 0,
+        "fn": 60,
+        "fp": 0,
+        "tn": 120
+      },
+      "holdout": {
+        "tp": 2,
+        "fn": 9,
+        "fp": 2,
+        "tn": 12
+      }
+    },
+    "trailofbits": {
+      "owasp-benchmark": {
+        "tp": 0,
+        "fn": 1415,
+        "fp": 0,
+        "tn": 1325
+      },
+      "juliet-sql": {
+        "tp": 0,
+        "fn": 60,
+        "fp": 0,
+        "tn": 120
+      },
+      "holdout": {
+        "tp": 1,
+        "fn": 10,
+        "fp": 1,
+        "tn": 13
+      }
+    },
+    "gitlab-mit": {
+      "owasp-benchmark": {
+        "tp": 737,
+        "fn": 678,
+        "fp": 424,
+        "tn": 901
+      },
+      "juliet-sql": {
+        "tp": 0,
+        "fn": 60,
+        "fp": 0,
+        "tn": 120
+      },
+      "holdout": {
+        "tp": 6,
+        "fn": 5,
+        "fp": 3,
+        "tn": 11
+      }
+    },
+    "gitlab-extended": {
+      "owasp-benchmark": {
+        "tp": 928,
+        "fn": 487,
+        "fp": 559,
+        "tn": 766
+      },
+      "juliet-sql": {
+        "tp": 15,
+        "fn": 45,
+        "fp": 0,
+        "tn": 120
+      },
+      "holdout": {
+        "tp": 7,
+        "fn": 4,
+        "fp": 3,
+        "tn": 11
+      }
+    },
+    "hybrid-review": {
+      "owasp-benchmark": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "juliet-sql": {
+        "tp": 60,
+        "fn": 0,
+        "fp": 12,
+        "tn": 108
+      },
+      "holdout": {
+        "tp": 10,
+        "fn": 1,
+        "fp": 4,
+        "tn": 10
+      }
+    }
+  },
+  "runs": [
+    {
+      "pack": "current",
+      "project": "owasp-benchmark",
+      "exit_code": 0,
+      "seconds": 36.28,
+      "findings": 2167,
+      "errors": [],
+      "scanned": 2766,
+      "expected": 2766,
+      "missing": [],
+      "report_sha256": "2b78125962036dcd0686964cc0e012fc1383f3f21c0712384b61a68165571ede"
+    },
+    {
+      "pack": "current",
+      "project": "juliet-sql",
+      "exit_code": 0,
+      "seconds": 60.64,
+      "findings": 7831,
+      "errors": [],
+      "scanned": 3678,
+      "expected": 3678,
+      "missing": [],
+      "report_sha256": "34797dd9af04ea862ec9fd3a7b5b8785d2f39b7dd687310a63d2e20561603751"
+    },
+    {
+      "pack": "current",
+      "project": "webgoat",
+      "exit_code": 3,
+      "seconds": 4.09,
+      "findings": 79,
+      "errors": [
+        {
+          "code": 3,
+          "level": "warn",
+          "type": [
+            "PartialParsing",
+            [
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 55,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 55,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 56,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 56,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 57,
+                  "col": 17,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 57,
+                  "col": 18,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 64,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 64,
+                  "col": 18,
+                  "offset": 6
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 68,
+                  "col": 19,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 68,
+                  "col": 20,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 73,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 73,
+                  "col": 19,
+                  "offset": 7
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 77,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 77,
+                  "col": 21,
+                  "offset": 9
+                }
+              }
+            ]
+          ],
+          "message": "Syntax error at line /src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java:55:\n `b` was unexpected",
+          "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+          "spans": [
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 55,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 55,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 56,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 56,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 57,
+                "col": 17,
+                "offset": 0
+              },
+              "end": {
+                "line": 57,
+                "col": 18,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 64,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 64,
+                "col": 18,
+                "offset": 6
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 68,
+                "col": 19,
+                "offset": 0
+              },
+              "end": {
+                "line": 68,
+                "col": 20,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 73,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 73,
+                "col": 19,
+                "offset": 7
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 77,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 77,
+                "col": 21,
+                "offset": 9
+              }
+            }
+          ]
+        }
+      ],
+      "scanned": 498,
+      "expected": 498,
+      "missing": [],
+      "report_sha256": "f38335d2602daff2b6f7f46c76c372572f7860e6783d2a99c308439cf1d67a35"
+    },
+    {
+      "pack": "current",
+      "project": "wrongsecrets",
+      "exit_code": 0,
+      "seconds": 1.79,
+      "findings": 28,
+      "errors": [],
+      "scanned": 266,
+      "expected": 266,
+      "missing": [],
+      "report_sha256": "45727cf7de23df525c647ef614ff5d6d921c8b784c90195306d715117b1a5921"
+    },
+    {
+      "pack": "current",
+      "project": "java-goof",
+      "exit_code": 0,
+      "seconds": 0.77,
+      "findings": 1,
+      "errors": [],
+      "scanned": 36,
+      "expected": 36,
+      "missing": [],
+      "report_sha256": "5fdc201d548ef37283d8f5c73d4143c64eeb30edce613a8956efa99a0a3a247a"
+    },
+    {
+      "pack": "community-upstream",
+      "project": "owasp-benchmark",
+      "exit_code": 0,
+      "seconds": 32.7,
+      "findings": 2167,
+      "errors": [],
+      "scanned": 2766,
+      "expected": 2766,
+      "missing": [],
+      "report_sha256": "d435dfbf4fe7439c88ee78f2eab10a605aad86fff857c3c643c1749915ff08c2"
+    },
+    {
+      "pack": "community-upstream",
+      "project": "juliet-sql",
+      "exit_code": 0,
+      "seconds": 57.13,
+      "findings": 6823,
+      "errors": [],
+      "scanned": 3678,
+      "expected": 3678,
+      "missing": [],
+      "report_sha256": "9904f0f475b9f62fec4d5cf30609eb58c2063b330909f943c9d2dd5516cd6960"
+    },
+    {
+      "pack": "community-upstream",
+      "project": "webgoat",
+      "exit_code": 3,
+      "seconds": 3.68,
+      "findings": 75,
+      "errors": [
+        {
+          "code": 3,
+          "level": "warn",
+          "type": [
+            "PartialParsing",
+            [
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 55,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 55,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 56,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 56,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 57,
+                  "col": 17,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 57,
+                  "col": 18,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 64,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 64,
+                  "col": 18,
+                  "offset": 6
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 68,
+                  "col": 19,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 68,
+                  "col": 20,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 73,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 73,
+                  "col": 19,
+                  "offset": 7
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 77,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 77,
+                  "col": 21,
+                  "offset": 9
+                }
+              }
+            ]
+          ],
+          "message": "Syntax error at line /src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java:55:\n `b` was unexpected",
+          "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+          "spans": [
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 55,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 55,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 56,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 56,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 57,
+                "col": 17,
+                "offset": 0
+              },
+              "end": {
+                "line": 57,
+                "col": 18,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 64,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 64,
+                "col": 18,
+                "offset": 6
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 68,
+                "col": 19,
+                "offset": 0
+              },
+              "end": {
+                "line": 68,
+                "col": 20,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 73,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 73,
+                "col": 19,
+                "offset": 7
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 77,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 77,
+                "col": 21,
+                "offset": 9
+              }
+            }
+          ]
+        }
+      ],
+      "scanned": 498,
+      "expected": 498,
+      "missing": [],
+      "report_sha256": "0c824b05903fd44f43d465d57ecb14b0d605cd8c12ac5576c265448c16945132"
+    },
+    {
+      "pack": "community-upstream",
+      "project": "wrongsecrets",
+      "exit_code": 0,
+      "seconds": 1.68,
+      "findings": 28,
+      "errors": [],
+      "scanned": 266,
+      "expected": 266,
+      "missing": [],
+      "report_sha256": "35afea9e26205b1e4e10dde85c6513da2a4abd3759afe4626e1e552f354e809d"
+    },
+    {
+      "pack": "community-upstream",
+      "project": "java-goof",
+      "exit_code": 0,
+      "seconds": 0.65,
+      "findings": 1,
+      "errors": [],
+      "scanned": 36,
+      "expected": 36,
+      "missing": [],
+      "report_sha256": "5fdc201d548ef37283d8f5c73d4143c64eeb30edce613a8956efa99a0a3a247a"
+    },
+    {
+      "pack": "qodana",
+      "project": "owasp-benchmark",
+      "exit_code": 0,
+      "seconds": 1.54,
+      "findings": 0,
+      "errors": [],
+      "scanned": 2766,
+      "expected": 2766,
+      "missing": [],
+      "report_sha256": "1edafded889a7576aa5697d36754300845a9bfdda9620aca479c99048e132f6c"
+    },
+    {
+      "pack": "qodana",
+      "project": "juliet-sql",
+      "exit_code": 0,
+      "seconds": 1.22,
+      "findings": 0,
+      "errors": [],
+      "scanned": 3678,
+      "expected": 3678,
+      "missing": [],
+      "report_sha256": "e31b99a3103259b97cb0e37684b11a036c17fa669e4385930d5167162ac1afa3"
+    },
+    {
+      "pack": "qodana",
+      "project": "webgoat",
+      "exit_code": 0,
+      "seconds": 0.37,
+      "findings": 0,
+      "errors": [],
+      "scanned": 498,
+      "expected": 498,
+      "missing": [],
+      "report_sha256": "caffbddb0904d3179f68354769bd0cb549dcd76cc5354a41bb7aba7454d3f35b"
+    },
+    {
+      "pack": "qodana",
+      "project": "wrongsecrets",
+      "exit_code": 0,
+      "seconds": 0.34,
+      "findings": 0,
+      "errors": [],
+      "scanned": 266,
+      "expected": 266,
+      "missing": [],
+      "report_sha256": "a7db3b079af420829ccd86d7d265373323ba8996d0022200de62a7f574088e1f"
+    },
+    {
+      "pack": "qodana",
+      "project": "java-goof",
+      "exit_code": 0,
+      "seconds": 0.29,
+      "findings": 0,
+      "errors": [],
+      "scanned": 36,
+      "expected": 36,
+      "missing": [],
+      "report_sha256": "11df7912a5a95830663e699ae13f3ad81b06efadbc71b1b7107561321385075d"
+    },
+    {
+      "pack": "trailofbits",
+      "project": "owasp-benchmark",
+      "exit_code": 0,
+      "seconds": 0.7,
+      "findings": 0,
+      "errors": [],
+      "scanned": 2766,
+      "expected": 2766,
+      "missing": [],
+      "report_sha256": "1edafded889a7576aa5697d36754300845a9bfdda9620aca479c99048e132f6c"
+    },
+    {
+      "pack": "trailofbits",
+      "project": "juliet-sql",
+      "exit_code": 0,
+      "seconds": 0.96,
+      "findings": 0,
+      "errors": [],
+      "scanned": 3678,
+      "expected": 3678,
+      "missing": [],
+      "report_sha256": "e31b99a3103259b97cb0e37684b11a036c17fa669e4385930d5167162ac1afa3"
+    },
+    {
+      "pack": "trailofbits",
+      "project": "webgoat",
+      "exit_code": 0,
+      "seconds": 0.35,
+      "findings": 0,
+      "errors": [],
+      "scanned": 498,
+      "expected": 498,
+      "missing": [],
+      "report_sha256": "caffbddb0904d3179f68354769bd0cb549dcd76cc5354a41bb7aba7454d3f35b"
+    },
+    {
+      "pack": "trailofbits",
+      "project": "wrongsecrets",
+      "exit_code": 0,
+      "seconds": 0.45,
+      "findings": 0,
+      "errors": [],
+      "scanned": 266,
+      "expected": 266,
+      "missing": [],
+      "report_sha256": "a7db3b079af420829ccd86d7d265373323ba8996d0022200de62a7f574088e1f"
+    },
+    {
+      "pack": "trailofbits",
+      "project": "java-goof",
+      "exit_code": 0,
+      "seconds": 0.24,
+      "findings": 0,
+      "errors": [],
+      "scanned": 36,
+      "expected": 36,
+      "missing": [],
+      "report_sha256": "11df7912a5a95830663e699ae13f3ad81b06efadbc71b1b7107561321385075d"
+    },
+    {
+      "pack": "gitlab-mit",
+      "project": "owasp-benchmark",
+      "exit_code": 0,
+      "seconds": 43.79,
+      "findings": 7052,
+      "errors": [],
+      "scanned": 2766,
+      "expected": 2766,
+      "missing": [],
+      "report_sha256": "68d9aef31b3882afc32484e1ad299d251bd0b5dbf87b13239f87a784ef221441"
+    },
+    {
+      "pack": "gitlab-mit",
+      "project": "juliet-sql",
+      "exit_code": 0,
+      "seconds": 52.01,
+      "findings": 4,
+      "errors": [],
+      "scanned": 3678,
+      "expected": 3678,
+      "missing": [],
+      "report_sha256": "c0bcdb3949028bee4232f4712631c95d271e452f3d30956488ff717235cb469b"
+    },
+    {
+      "pack": "gitlab-mit",
+      "project": "webgoat",
+      "exit_code": 3,
+      "seconds": 5.12,
+      "findings": 9,
+      "errors": [
+        {
+          "code": 3,
+          "level": "warn",
+          "type": [
+            "PartialParsing",
+            [
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 55,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 55,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 56,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 56,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 57,
+                  "col": 17,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 57,
+                  "col": 18,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 64,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 64,
+                  "col": 18,
+                  "offset": 6
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 68,
+                  "col": 19,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 68,
+                  "col": 20,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 73,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 73,
+                  "col": 19,
+                  "offset": 7
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 77,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 77,
+                  "col": 21,
+                  "offset": 9
+                }
+              }
+            ]
+          ],
+          "message": "Syntax error at line /src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java:55:\n `b` was unexpected",
+          "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+          "spans": [
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 55,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 55,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 56,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 56,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 57,
+                "col": 17,
+                "offset": 0
+              },
+              "end": {
+                "line": 57,
+                "col": 18,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 64,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 64,
+                "col": 18,
+                "offset": 6
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 68,
+                "col": 19,
+                "offset": 0
+              },
+              "end": {
+                "line": 68,
+                "col": 20,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 73,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 73,
+                "col": 19,
+                "offset": 7
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 77,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 77,
+                "col": 21,
+                "offset": 9
+              }
+            }
+          ]
+        }
+      ],
+      "scanned": 498,
+      "expected": 498,
+      "missing": [],
+      "report_sha256": "1bba9ee74cca40f319eaad0c48442e6231686fbdd3d4ceb701dc0c12369c3299"
+    },
+    {
+      "pack": "gitlab-mit",
+      "project": "wrongsecrets",
+      "exit_code": 0,
+      "seconds": 2.11,
+      "findings": 28,
+      "errors": [],
+      "scanned": 266,
+      "expected": 266,
+      "missing": [],
+      "report_sha256": "46b5513a1b0562016dc9f7d80b6dcd4d81e8fefb2b1232933cf0608c2d13533d"
+    },
+    {
+      "pack": "gitlab-mit",
+      "project": "java-goof",
+      "exit_code": 0,
+      "seconds": 1.03,
+      "findings": 0,
+      "errors": [],
+      "scanned": 36,
+      "expected": 36,
+      "missing": [],
+      "report_sha256": "11df7912a5a95830663e699ae13f3ad81b06efadbc71b1b7107561321385075d"
+    },
+    {
+      "pack": "gitlab-extended",
+      "project": "owasp-benchmark",
+      "exit_code": 0,
+      "seconds": 53.95,
+      "findings": 7615,
+      "errors": [],
+      "scanned": 2766,
+      "expected": 2766,
+      "missing": [],
+      "report_sha256": "45c7c35bcc06ec21ab47d50218bcd8719d614c65f0d38ad0b8109d701a2d8e8a"
+    },
+    {
+      "pack": "gitlab-extended",
+      "project": "juliet-sql",
+      "exit_code": 0,
+      "seconds": 72.73,
+      "findings": 1294,
+      "errors": [],
+      "scanned": 3678,
+      "expected": 3678,
+      "missing": [],
+      "report_sha256": "ceabc295393fad0e9a7c2cb73abb2919a11f40fb736d374b5e80a65d277e8f11"
+    },
+    {
+      "pack": "gitlab-extended",
+      "project": "webgoat",
+      "exit_code": 3,
+      "seconds": 4.86,
+      "findings": 49,
+      "errors": [
+        {
+          "code": 3,
+          "level": "warn",
+          "type": [
+            "PartialParsing",
+            [
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 55,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 55,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 56,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 56,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 57,
+                  "col": 17,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 57,
+                  "col": 18,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 64,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 64,
+                  "col": 18,
+                  "offset": 6
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 68,
+                  "col": 19,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 68,
+                  "col": 20,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 73,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 73,
+                  "col": 19,
+                  "offset": 7
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 77,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 77,
+                  "col": 21,
+                  "offset": 9
+                }
+              }
+            ]
+          ],
+          "message": "Syntax error at line /src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java:55:\n `b` was unexpected",
+          "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+          "spans": [
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 55,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 55,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 56,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 56,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 57,
+                "col": 17,
+                "offset": 0
+              },
+              "end": {
+                "line": 57,
+                "col": 18,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 64,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 64,
+                "col": 18,
+                "offset": 6
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 68,
+                "col": 19,
+                "offset": 0
+              },
+              "end": {
+                "line": 68,
+                "col": 20,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 73,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 73,
+                "col": 19,
+                "offset": 7
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 77,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 77,
+                "col": 21,
+                "offset": 9
+              }
+            }
+          ]
+        }
+      ],
+      "scanned": 498,
+      "expected": 498,
+      "missing": [],
+      "report_sha256": "d847c6b47a6b169036eaed12f2ba398bdb985c703bb98c74ad42cfc34db4334a"
+    },
+    {
+      "pack": "gitlab-extended",
+      "project": "wrongsecrets",
+      "exit_code": 0,
+      "seconds": 2.21,
+      "findings": 29,
+      "errors": [],
+      "scanned": 266,
+      "expected": 266,
+      "missing": [],
+      "report_sha256": "733031d6f6ca2b09aed0ed1af75140c613d7d7368b75fa22c053f27bee43a646"
+    },
+    {
+      "pack": "gitlab-extended",
+      "project": "java-goof",
+      "exit_code": 0,
+      "seconds": 0.72,
+      "findings": 0,
+      "errors": [],
+      "scanned": 36,
+      "expected": 36,
+      "missing": [],
+      "report_sha256": "11df7912a5a95830663e699ae13f3ad81b06efadbc71b1b7107561321385075d"
+    },
+    {
+      "pack": "current",
+      "project": "holdout",
+      "exit_code": 0,
+      "seconds": 0.66,
+      "findings": 13,
+      "errors": [],
+      "scanned": 26,
+      "expected": 26,
+      "missing": [],
+      "report_sha256": "144660b91a23198c115ba44e98e83f45de722d0316df9a86fc1b13f4c2113d5a"
+    },
+    {
+      "pack": "current",
+      "project": "controlled-demo",
+      "exit_code": 0,
+      "seconds": 0.5,
+      "findings": 10,
+      "errors": [],
+      "scanned": 13,
+      "expected": 13,
+      "missing": [],
+      "report_sha256": "d6bd4d783ccd3aff6ba03d7c1f5ccc2041a098932a9e71cbba8d3fb42650bfce"
+    },
+    {
+      "pack": "community-upstream",
+      "project": "holdout",
+      "exit_code": 0,
+      "seconds": 0.55,
+      "findings": 13,
+      "errors": [],
+      "scanned": 26,
+      "expected": 26,
+      "missing": [],
+      "report_sha256": "144660b91a23198c115ba44e98e83f45de722d0316df9a86fc1b13f4c2113d5a"
+    },
+    {
+      "pack": "community-upstream",
+      "project": "controlled-demo",
+      "exit_code": 0,
+      "seconds": 0.5,
+      "findings": 10,
+      "errors": [],
+      "scanned": 13,
+      "expected": 13,
+      "missing": [],
+      "report_sha256": "d6bd4d783ccd3aff6ba03d7c1f5ccc2041a098932a9e71cbba8d3fb42650bfce"
+    },
+    {
+      "pack": "qodana",
+      "project": "holdout",
+      "exit_code": 0,
+      "seconds": 0.4,
+      "findings": 4,
+      "errors": [],
+      "scanned": 26,
+      "expected": 26,
+      "missing": [],
+      "report_sha256": "23d48e04a364656f40224f3b06733c48ebc71fe3895bef4684c7fdddcb53b6f5"
+    },
+    {
+      "pack": "qodana",
+      "project": "controlled-demo",
+      "exit_code": 0,
+      "seconds": 0.23,
+      "findings": 0,
+      "errors": [],
+      "scanned": 13,
+      "expected": 13,
+      "missing": [],
+      "report_sha256": "62391b79f374db7afd56d4afd5ece7b596a8fd7069d8bccd575a8183247b49e4"
+    },
+    {
+      "pack": "trailofbits",
+      "project": "holdout",
+      "exit_code": 0,
+      "seconds": 0.34,
+      "findings": 3,
+      "errors": [],
+      "scanned": 26,
+      "expected": 26,
+      "missing": [],
+      "report_sha256": "0f7f2f306d05a3ce2c63051c11221414ccb25cde95b2aaf66218c4a757df17d1"
+    },
+    {
+      "pack": "trailofbits",
+      "project": "controlled-demo",
+      "exit_code": 0,
+      "seconds": 0.28,
+      "findings": 0,
+      "errors": [],
+      "scanned": 13,
+      "expected": 13,
+      "missing": [],
+      "report_sha256": "62391b79f374db7afd56d4afd5ece7b596a8fd7069d8bccd575a8183247b49e4"
+    },
+    {
+      "pack": "gitlab-mit",
+      "project": "holdout",
+      "exit_code": 0,
+      "seconds": 0.5,
+      "findings": 9,
+      "errors": [],
+      "scanned": 26,
+      "expected": 26,
+      "missing": [],
+      "report_sha256": "841dd708ca250b782d4caf2acd7c4c1fb535aca1d38dbfea17a5c51051017bcd"
+    },
+    {
+      "pack": "gitlab-mit",
+      "project": "controlled-demo",
+      "exit_code": 0,
+      "seconds": 0.49,
+      "findings": 2,
+      "errors": [],
+      "scanned": 13,
+      "expected": 13,
+      "missing": [],
+      "report_sha256": "ae0c2c7b669145f731a76da4977041f5369bf146b2ae282a3392126219933d24"
+    },
+    {
+      "pack": "gitlab-extended",
+      "project": "holdout",
+      "exit_code": 0,
+      "seconds": 0.5,
+      "findings": 14,
+      "errors": [],
+      "scanned": 26,
+      "expected": 26,
+      "missing": [],
+      "report_sha256": "5c549ebd7449871534bfd7a11424c4592a253fb97df1cba1a092284168091ed8"
+    },
+    {
+      "pack": "gitlab-extended",
+      "project": "controlled-demo",
+      "exit_code": 0,
+      "seconds": 0.65,
+      "findings": 8,
+      "errors": [],
+      "scanned": 13,
+      "expected": 13,
+      "missing": [],
+      "report_sha256": "fc1f864694f3ce5c2d329bbd59c690f735f035c6aa78167f2403d16e17cf9180"
+    },
+    {
+      "pack": "hybrid-review",
+      "project": "owasp-benchmark",
+      "exit_code": 0,
+      "seconds": 34.36,
+      "findings": 2167,
+      "errors": [],
+      "scanned": 2766,
+      "expected": 2766,
+      "missing": [],
+      "report_sha256": "2b78125962036dcd0686964cc0e012fc1383f3f21c0712384b61a68165571ede"
+    },
+    {
+      "pack": "hybrid-review",
+      "project": "juliet-sql",
+      "exit_code": 0,
+      "seconds": 60.18,
+      "findings": 7831,
+      "errors": [],
+      "scanned": 3678,
+      "expected": 3678,
+      "missing": [],
+      "report_sha256": "34797dd9af04ea862ec9fd3a7b5b8785d2f39b7dd687310a63d2e20561603751"
+    },
+    {
+      "pack": "hybrid-review",
+      "project": "webgoat",
+      "exit_code": 3,
+      "seconds": 3.9,
+      "findings": 79,
+      "errors": [
+        {
+          "code": 3,
+          "level": "warn",
+          "type": [
+            "PartialParsing",
+            [
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 55,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 55,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 56,
+                  "col": 20,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 56,
+                  "col": 21,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 57,
+                  "col": 17,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 57,
+                  "col": 18,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 64,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 64,
+                  "col": 18,
+                  "offset": 6
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 68,
+                  "col": 19,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 68,
+                  "col": 20,
+                  "offset": 1
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 73,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 73,
+                  "col": 19,
+                  "offset": 7
+                }
+              },
+              {
+                "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+                "start": {
+                  "line": 77,
+                  "col": 12,
+                  "offset": 0
+                },
+                "end": {
+                  "line": 77,
+                  "col": 21,
+                  "offset": 9
+                }
+              }
+            ]
+          ],
+          "message": "Syntax error at line /src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java:55:\n `b` was unexpected",
+          "path": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+          "spans": [
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 55,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 55,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 56,
+                "col": 20,
+                "offset": 0
+              },
+              "end": {
+                "line": 56,
+                "col": 21,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 57,
+                "col": 17,
+                "offset": 0
+              },
+              "end": {
+                "line": 57,
+                "col": 18,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 64,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 64,
+                "col": 18,
+                "offset": 6
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 68,
+                "col": 19,
+                "offset": 0
+              },
+              "end": {
+                "line": 68,
+                "col": 20,
+                "offset": 1
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 73,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 73,
+                "col": 19,
+                "offset": 7
+              }
+            },
+            {
+              "file": "/src/src/main/java/org/owasp/webgoat/lessons/webauthn/Cbor.java",
+              "start": {
+                "line": 77,
+                "col": 12,
+                "offset": 0
+              },
+              "end": {
+                "line": 77,
+                "col": 21,
+                "offset": 9
+              }
+            }
+          ]
+        }
+      ],
+      "scanned": 498,
+      "expected": 498,
+      "missing": [],
+      "report_sha256": "f38335d2602daff2b6f7f46c76c372572f7860e6783d2a99c308439cf1d67a35"
+    },
+    {
+      "pack": "hybrid-review",
+      "project": "wrongsecrets",
+      "exit_code": 0,
+      "seconds": 1.77,
+      "findings": 28,
+      "errors": [],
+      "scanned": 266,
+      "expected": 266,
+      "missing": [],
+      "report_sha256": "45727cf7de23df525c647ef614ff5d6d921c8b784c90195306d715117b1a5921"
+    },
+    {
+      "pack": "hybrid-review",
+      "project": "java-goof",
+      "exit_code": 0,
+      "seconds": 0.98,
+      "findings": 1,
+      "errors": [],
+      "scanned": 36,
+      "expected": 36,
+      "missing": [],
+      "report_sha256": "5fdc201d548ef37283d8f5c73d4143c64eeb30edce613a8956efa99a0a3a247a"
+    },
+    {
+      "pack": "hybrid-review",
+      "project": "holdout",
+      "exit_code": 0,
+      "seconds": 0.6,
+      "findings": 21,
+      "errors": [],
+      "scanned": 26,
+      "expected": 26,
+      "missing": [],
+      "report_sha256": "25571f33320206f57580ade01b7acea4f444a778becbe763f286a1b110a6cce4"
+    },
+    {
+      "pack": "hybrid-review",
+      "project": "controlled-demo",
+      "exit_code": 0,
+      "seconds": 0.55,
+      "findings": 10,
+      "errors": [],
+      "scanned": 13,
+      "expected": 13,
+      "missing": [],
+      "report_sha256": "d6bd4d783ccd3aff6ba03d7c1f5ccc2041a098932a9e71cbba8d3fb42650bfce"
+    }
+  ],
+  "pack_files": {
+    "current": {
+      "files": [
+        {
+          "path": "java/aws-lambda/security/tainted-sql-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "2e1487f0a22bcc15aeb14cb19cd711a13c1c7284cfe29eec73f65133b61c7ba1"
+        },
+        {
+          "path": "java/aws-lambda/security/tainted-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1560d5e54eb2c1572aac638e55ddbb9995d52bcfa56ab5e3007a63b236464ea2"
+        },
+        {
+          "path": "java/java-jwt/security/audit/jwt-decode-without-verify.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8417c762c147b09e73e9a0f21ada4d629bf6ab8f3aea0de2deabcdcaa7dfabbe"
+        },
+        {
+          "path": "java/java-jwt/security/jwt-hardcode.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "04b4bf16bffa56ec57279bf48637ebe01818d6f2aa22bf93673703008d5928e7"
+        },
+        {
+          "path": "java/java-jwt/security/jwt-none-alg.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "6af87d80a44ea1f653573bdac647b321453d57bbab3355e43acd8c79d75512c2"
+        },
+        {
+          "path": "java/jax-rs/security/insecure-resteasy.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "23801260b7dc47ca70791fe7fc95a5afb16b9ed9c2aa69b5fc4027683d365c94"
+        },
+        {
+          "path": "java/jax-rs/security/jax-rs-path-traversal.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8ef3b90dd083df72f68a4d96dbf752d4ac930156fa855bf001124a2a03450908"
+        },
+        {
+          "path": "java/jboss/security/seam-log-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "186ab669ef9cf7df8470a7560b6fc07e05a3ffd7f407965045c54b7f6f42019d"
+        },
+        {
+          "path": "java/jboss/security/session_sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "c94682a3969086d199dafd10cf4738fdd79523e95ba9682efd09e7e31168a841"
+        },
+        {
+          "path": "java/jjwt/security/jwt-none-alg.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3c30712c3dd81c56a1f4b3612b5926ec96a8b9a35b7676062ea2d712b1befb85"
+        },
+        {
+          "path": "java/lang/security/audit/anonymous-ldap-bind.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3d240fe60f4cb7a36f8cfdeb39a8c780d792c98a7a33bd765728fc971e8f57be"
+        },
+        {
+          "path": "java/lang/security/audit/bad-hexa-conversion.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b9496c99307de853c9e100617e1d4e1c8d122de916695bf5b927a4878e41aa20"
+        },
+        {
+          "path": "java/lang/security/audit/blowfish-insufficient-key-size.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "26ac3e361c769578774fe60e239e4a1f9a9066e34aeda8f734c5862e181cca90"
+        },
+        {
+          "path": "java/lang/security/audit/cbc-padding-oracle.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "c598231903a7089e29e4e3a78dc54aa84f00dd8565011cce9535402c5e149526"
+        },
+        {
+          "path": "java/lang/security/audit/command-injection-formatted-runtime-call.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "037e19135b85497cded2509ddcf19572b3717b99f185c9c2db06dd50a6a6cc5d"
+        },
+        {
+          "path": "java/lang/security/audit/command-injection-process-builder.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a8d032fb81b8bea99be7927b5a41036673ed3e04a501358d32d91d2d551e899a"
+        },
+        {
+          "path": "java/lang/security/audit/cookie-missing-httponly.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "98585b19eb3d3adadae7a70881158a73cae72f27235c9186787f8ad1e5e3b0a3"
+        },
+        {
+          "path": "java/lang/security/audit/cookie-missing-secure-flag.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "944e2c63cfd3cbfd47af97128d12502b16302ef61a76c2cde9f66fdb24ac15fe"
+        },
+        {
+          "path": "java/lang/security/audit/crlf-injection-logs.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1575a4f9e6d7c6750308598e22c96bc5a03cbd75d884c285aded7d623d84c68e"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/des-is-deprecated.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "90c12737cdbd1308d37474b3456839a7572f86ae41f8d050716d7d76643aa072"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/desede-is-deprecated.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9b3cdbb1855ded97d7bf09282da88994835ef7a6479a967fcc16dc9d8c9a1efc"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ecb-cipher.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1b939e35d1d8cd978b30e0b41b684ebfb9b6956e4d016ee563c2ae0eaa11834f"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/gcm-detection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "40ec28e1b6f7aed8e7b51cf47b9bb5054a37326cbcd95aee15db63166b124922"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/gcm-nonce-reuse.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "85b595022273096f72fd81e5351ade0cbb5d465c9a93d92eafd2fcbbffd86426"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/no-null-cipher.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a108236d2b3e63eeddcbe5fd27c1b64f192949a6a3a3371f3b6bd29934dc76a0"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/no-static-initialization-vector.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3e17b7d3b4e2c9bc682d2c1c59f21e542bd0c0911e8e26026598516c642f4a08"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/rsa-no-padding.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ced699d4fe996a7feafbd8e4cedecc32976521b22d45d97a1f408fa69e95f2ac"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/avoid-implementing-custom-digests.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9103cce358de50458908d30fdd24a2d05314f4cc928a54a5f77ccaaab6d27e93"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/defaulthttpclient-is-deprecated.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "6bdcb022cfe83b310ab461c0dba59b3c3889333ab5dd24e7d52fdfc4ffec8d6d"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/insecure-hostname-verifier.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "337aa7f7c211e19efdd935729b89905e3791ba7a00d58ebb305b3d11ab57f4b3"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/insecure-trust-manager.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0358f9341e96202c08e369c4fcd6b567a14882b263b264bacae67011ad41c680"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/unencrypted-socket.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9e19b31dc007b1fe0299bab0b7372dad19b69485bf592bfa78d700423b87224e"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-aes-ecb.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8091f196ba58f485a7ce050f94ef3ec019e1a4cf5943a1044bdeef0b35d5f4cf"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-blowfish.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9139e015ca1506dbe36b5f806b1440122f6a88725df87eb3eadc90a9292e7d30"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-default-aes.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a41ff205d28f54769353ec563efaf4bdbdeb7bd1354d8dfb9c089b73c7ebe03f"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-md5-digest-utils.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a0614baf029418dd9b298713c3328f371faa1edb0eac7cc2c4a3a99ce1a220a5"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-md5.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "2b845f458a59e9138538b81b8d455debe9680e338f18e081a771530e98fb6a3f"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-rc2.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "da8d9553b99dd105321cf8c9ec6e03aeccad868563322399d7b2a709fbfe4f5a"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-rc4.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1928974ce65de38298898daffc4c11dfc34ae588e7c3f50a691f4af842a583d2"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-sha1.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "323fd958ae24a61e901b8ed96a45de4d4fb0eedbe5e1b16f9b587bf8018177b6"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-sha224.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4a78aaaad78c8bec0a23aaa052394dea6d1155595cb7342a40764ae76f67a890"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/weak-random.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b5fd3fdc4dec780eae9d83229d02ff94a319ab1b08492ae1f286bedf0710edbf"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/weak-rsa.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ff3664987b05e97d833d3da794f8721d08872301e8d834eab0bb657d0fdc1222"
+        },
+        {
+          "path": "java/lang/security/audit/dangerous-groovy-shell.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4a31803a1ebe4cc02377d4243db045fe24b364220ddf370781fb0c8653fa6956"
+        },
+        {
+          "path": "java/lang/security/audit/el-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9a31605ac6d1838da075c32f82b4983e430b84f8f001276b80e064a2e02a0bd5"
+        },
+        {
+          "path": "java/lang/security/audit/formatted-sql-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "da30652df4857c6058e9acea6403a2bcd8789f5373d0089792c1e97ebb3e7bda"
+        },
+        {
+          "path": "java/lang/security/audit/http-response-splitting.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0caa7b4bab4dd65d014cc88732f3253772ad198e8981d4c8a29fe4e6dbe9d4f7"
+        },
+        {
+          "path": "java/lang/security/audit/insecure-smtp-connection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4765bc5a91d21329e8e47766656f97f42d3b01a71f67ffdfb3aa5ba4051693b5"
+        },
+        {
+          "path": "java/lang/security/audit/java-reverse-shell.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "d36d47115e9b87120b61faaaa979156d3bf3d7e3d76987944c4eaccafa7b6721"
+        },
+        {
+          "path": "java/lang/security/audit/jdbc-sql-formatted-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ade5c43c741513addddbc6f1d4a53834d08720393a9ceb627f50fcec3e93be17"
+        },
+        {
+          "path": "java/lang/security/audit/ldap-entry-poisoning.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5678a0248d4fc1cc5912804cc6a4c239158ffd03912694dca67c90a0fb38d034"
+        },
+        {
+          "path": "java/lang/security/audit/ldap-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "d7f5b13894962a40dd29a9538be2444e17d12dddef742ae2a6a88727b8c14559"
+        },
+        {
+          "path": "java/lang/security/audit/md5-used-as-password.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ef539e7b430b766aa201cd85e68d33d44ab950752ddc1687fedfa14e029efac9"
+        },
+        {
+          "path": "java/lang/security/audit/object-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "cac2bdf142dba24319c1ef2a8c3406d937d909cd015a32c10851cecc97fa511c"
+        },
+        {
+          "path": "java/lang/security/audit/ognl-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5793d4e39aa3edc8c0ce332ce8d5421bfb3ac7f0faa0397895e1289131cb1fd1"
+        },
+        {
+          "path": "java/lang/security/audit/overly-permissive-file-permission.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "29de19e47e31d254b60e60506b0364022be2a083b833d467398f3a3841f90027"
+        },
+        {
+          "path": "java/lang/security/audit/permissive-cors.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0d94df280577537b9b4fcc5588bf523a7336101613deede2dc1897794bbe62c3"
+        },
+        {
+          "path": "java/lang/security/audit/script-engine-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "e1cac14c0aa526e90439e6e9db2a1193ac80a920cb49f2d1e5ac3c5388dc3b29"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/hibernate-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "60d8edf2ea1fa71b93b2edf47cdf0923cbdcaa62cf64a6ff6a4762c0bf8d6f98"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jdbc-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8057d8935a2214e99c089f93b6bcfaa2a53fe14ae40092a6db3de707e8a79dcb"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jdo-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "cfef58cd0396519fe7738e75ef997516087a86f2c34d269ff1d49bdfc9570817"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jpa-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "c2b27cad4c894dd1cf005a829626af627d6fd08bd2bbcb7997e98e44a783eacd"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "e1a1226b7824117d86484ebb33c5791e97164e9fde8c8559afc3159a1ce3ca2d"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/turbine-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "81c30c1c36b4ef994d2e1ecadef0cc8fdac76c7b66cbfe3779a960d02bc3b1ac"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/vertx-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5e524465dab1936c91a676dbaa507ac41677ab30a5e655b406a349fea3669560"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-cmd-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "68b112fafe0e85eda944e1dd2feafe223973693a312e19be6f0a8b8e88581881"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-env-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "986dd8893edabca49488df8422dd027d6f0d6eaeb1bf1988cee5ff954d2700cf"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-ldapi-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "330d2111dbe0a32a1c66bf64e9fd77675bdfc1e38da6acd2d596e57c30aaf2df"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-session-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "38d316e4d8c52e9834aaea061459c50c6ea2d42a75cc9a7d076a21f68e414cbc"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-xpath-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "2df4d61c4fa7900a59dadbf62077beec0565d95065d50eda7165c490b2237201"
+        },
+        {
+          "path": "java/lang/security/audit/unsafe-reflection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "21150c8c8cdf1fee969cc96b0570728e7969418a1703bd9bb9405162b06ac965"
+        },
+        {
+          "path": "java/lang/security/audit/unvalidated-redirect.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "d8e99a92409851adeb3a11cd18a62209119bf8c6b8c240940e49d3b5ec2685db"
+        },
+        {
+          "path": "java/lang/security/audit/url-rewriting.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "f686499e5d68257b82b5e5666e6ae7f7e498af64f9c6e6630375d5570b192308"
+        },
+        {
+          "path": "java/lang/security/audit/weak-ssl-context.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3f04555daac9b4df611798b568f5a743f1579d3e5ea2cc0680af8b2df90cd4f6"
+        },
+        {
+          "path": "java/lang/security/audit/xml-decoder.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "70a198756d67ba9455a7aa1d9bbbfc0feb0e8468ffb63f08e0a7c3677e2e7952"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsf/autoescape-disabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "596be892262a1ad8c59692517a9899ce9715992c4ef05b5f4b214803bc8a00cc"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsp/no-scriptlets.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7845e0926f0f8f5dfc86156dda7f80f33ce6518e801ab5230ca63bc0fcab7143"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsp/use-escapexml.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0c59df6fb25432a10107274686e9e75fc62a1b68aae4e60add973f589735dafb"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsp/use-jstl-escaping.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b10f533018114ec7eb3543f8c2e8214b8f7198a9f64c128ce1ab9aded50bfa9b"
+        },
+        {
+          "path": "java/lang/security/audit/xss/no-direct-response-writer.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5bdfe01cbd0d4e5baee7ddd53aee5e6f4a58c88f1a2fc82ab5ce8dd15491c059"
+        },
+        {
+          "path": "java/lang/security/audit/xssrequestwrapper-is-insecure.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a1c7934d4ef9eb5b60608e306909b46f3740b748a0c8ce7b6c4da3cd7cdcc269"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7f28db830a5c215e5f4a89c522640a06b320a423bd4f4306491b183c09bf338b"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-missing.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b5cb9252ae64f8c45cd58b320a252d8348ba56d5b80b6080541525b63640d2a8"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-external-general-entities-true.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ae92ca7c18863520c16f07ac8be25fc99372d1d0ba2add3f113a3cb023b93f2d"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-external-parameter-entities-true.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "326ced48768dc0f4ef9f3488a37da4280304c971e20c46a16ee605da100b2238"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "80b430caa16f223d4bf7471a6232328dfd55c67265da6e6078670c90aa45dad5"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/transformerfactory-dtds-not-disabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5d59a51843eeca45a8584fe69e283e4cd401e4b5c5358dc1aac6948fde812703"
+        },
+        {
+          "path": "java/lang/security/do-privileged-use.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "04f6692f4d81104b19d6ee6fd1ac640e4eda31e753c4e9947b2c022d3e3fc667"
+        },
+        {
+          "path": "java/lang/security/httpservlet-path-traversal.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b80ab0816edf64337c2699bad25fe4a71b1c223f51e8eeebc3c2722ad021ae1e"
+        },
+        {
+          "path": "java/lang/security/insecure-jms-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5cc32a5221c02f0b1f75228f54e2670fb9e0b94c091416a47ce44669e4c4d5c6"
+        },
+        {
+          "path": "java/lang/security/jackson-unsafe-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a84428cbbcc4e4761f382e959cc4fe761ebeb2c27ce251b457bf46253e35bd72"
+        },
+        {
+          "path": "java/lang/security/java-pattern-from-string-parameter.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1d9ca2d2c8f48f8e8178c0541f75d77cb38367fa7fe27def93883a8bc7c04495"
+        },
+        {
+          "path": "java/lang/security/servletresponse-writer-xss.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "15bd86d8dccd2680d4035d27e95ed34d2512ba863812a0bd44ca0adbdd66fa1c"
+        },
+        {
+          "path": "java/lang/security/use-snakeyaml-constructor.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "78107010bf3ba6725311a12486620974f8c6bc1c663e1e55f96205da74371c18"
+        },
+        {
+          "path": "java/lang/security/xmlinputfactory-external-entities-enabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a3cf33989b9533703d0e3de12ea177382eff6c62471ac279492ce4375302476e"
+        },
+        {
+          "path": "java/lang/security/xmlinputfactory-possible-xxe.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7c370eb3ba6bb3977e68b2fb0d6bd4e92187d8a17c71f0f4750c36f5d4ef884f"
+        },
+        {
+          "path": "java/mongodb/security/injection/audit/mongodb-nosqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1a8b5507c8489d291fd428c9064270cd1b60236dcaead14fcfc930f2c2e87d68"
+        },
+        {
+          "path": "java/rmi/security/server-dangerous-class-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "31a3938e9a47df4428c208ec110cd2eb02ce3cf8dc3502b44045ab1c58068b6c"
+        },
+        {
+          "path": "java/rmi/security/server-dangerous-object-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "735232a4845f39a85cba9d9ffc59e387294f50c9be1ad7360d2aa37192f524a0"
+        },
+        {
+          "path": "java/servlets/security/cookie-issecure-false.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "90bfba25a3e10b1c3a958eb91585b3673da1bde51553e33839f67cd6f407c2bd"
+        },
+        {
+          "path": "java/servlets/security/cookie-setSecure.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a34515e0034378227e198448c09e2a4097956c892e1e2916e74f26a362f4c4c5"
+        },
+        {
+          "path": "java/servlets/security/security-constraint-http-method.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "453d4ef2bf485845421bb54167281848e3c1005feb575fbb97cb54ba66bac006"
+        },
+        {
+          "path": "java/spring/security/audit/spel-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "12f87ff100bb37c0ceb43632d5ccd4263b67559af1289f0116bf4d77883183cf"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-fully-enabled-yaml.test.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3ee0d45171b6ca1bc40289f2aa10201b577c8b1564fad24ecf68d2964948c365"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-fully-enabled-yaml.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9d359af28339a151b92bf19e4361eecc8200d448852eb2e49341128704a20abd"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-fully-enabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7f681d6e601fde44571ad86971c73f11ffb0c6c28d44437c495fac489b5d8b15"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-non-health-enabled-yaml.test.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "60ce98f497a7cd2d4b0679c63608269259ffde75c73a46c1a2ad56ed3670b006"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-non-health-enabled-yaml.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "10ffe1b75c5f6837f3d5e7f5e5222e16e6a382cc6673b40d3a02bb05d441198a"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-non-health-enabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "bfe20a918331f45f71d3de983c956fbf2aef8435e4c942263e17b65845d916b7"
+        },
+        {
+          "path": "java/spring/security/audit/spring-csrf-disabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "e71c22c4bd945aeed67d0096a54ce9c2367eaba28f187b923e286f716e8253df"
+        },
+        {
+          "path": "java/spring/security/audit/spring-jsp-eval.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "518c80963c9a4c6a2ea63d918e6d9046268a5cdec4c38e94f7d6d1cc0cc6f6e8"
+        },
+        {
+          "path": "java/spring/security/audit/spring-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4043946a03f9fa556dea02e1137a03e8dc9cdc1fc0417248143a4623ae6abcf0"
+        },
+        {
+          "path": "java/spring/security/audit/spring-unvalidated-redirect.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "45dc1ef6a2b887e11089a0dc4f90ce0d4fd87a85a6bb8eb4a8634088b6cd022a"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-file-path.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3c724b2467238c355d41f9ba61097481f535e12f923b12a83664df1ca8994bee"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-html-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a67e870fcd909505422fcb543d9a37616834b55a0ae9c64a9996d16a90a2dfb4"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-sql-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9493c98155f1a2b6e625eaa723f15dbe52e32cedfb8d96cbb836d1e36b11f0ce"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-system-command.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "de12d7ac6167039ca2acce0ed860694fbeb3c4904112170cfb9f1644d6200d98"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-url-host.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "56e7b17126fd37b46930ca896a3bae6237c9efb3f0fd819ab851579897b4f348"
+        },
+        {
+          "path": "java/spring/security/unrestricted-request-mapping.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "473023a58cfbb7f33f47c9b575ee1fc155939c3a203f36b88f50a33673399fc1"
+        }
+      ],
+      "notice": "SRL; pinned selection, current includes internal patches"
+    },
+    "community-upstream": {
+      "files": [
+        {
+          "path": "java/aws-lambda/security/tainted-sql-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "2e1487f0a22bcc15aeb14cb19cd711a13c1c7284cfe29eec73f65133b61c7ba1"
+        },
+        {
+          "path": "java/aws-lambda/security/tainted-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1560d5e54eb2c1572aac638e55ddbb9995d52bcfa56ab5e3007a63b236464ea2"
+        },
+        {
+          "path": "java/java-jwt/security/audit/jwt-decode-without-verify.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8417c762c147b09e73e9a0f21ada4d629bf6ab8f3aea0de2deabcdcaa7dfabbe"
+        },
+        {
+          "path": "java/java-jwt/security/jwt-hardcode.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "04b4bf16bffa56ec57279bf48637ebe01818d6f2aa22bf93673703008d5928e7"
+        },
+        {
+          "path": "java/java-jwt/security/jwt-none-alg.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "de052a5f6fa74739b2ad2dc71527a771f7576588d8f7eb113c7526b01d4f8012"
+        },
+        {
+          "path": "java/jax-rs/security/insecure-resteasy.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "23801260b7dc47ca70791fe7fc95a5afb16b9ed9c2aa69b5fc4027683d365c94"
+        },
+        {
+          "path": "java/jax-rs/security/jax-rs-path-traversal.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8ef3b90dd083df72f68a4d96dbf752d4ac930156fa855bf001124a2a03450908"
+        },
+        {
+          "path": "java/jboss/security/seam-log-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "186ab669ef9cf7df8470a7560b6fc07e05a3ffd7f407965045c54b7f6f42019d"
+        },
+        {
+          "path": "java/jboss/security/session_sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "c94682a3969086d199dafd10cf4738fdd79523e95ba9682efd09e7e31168a841"
+        },
+        {
+          "path": "java/jjwt/security/jwt-none-alg.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3c30712c3dd81c56a1f4b3612b5926ec96a8b9a35b7676062ea2d712b1befb85"
+        },
+        {
+          "path": "java/lang/security/audit/anonymous-ldap-bind.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3d240fe60f4cb7a36f8cfdeb39a8c780d792c98a7a33bd765728fc971e8f57be"
+        },
+        {
+          "path": "java/lang/security/audit/bad-hexa-conversion.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b9496c99307de853c9e100617e1d4e1c8d122de916695bf5b927a4878e41aa20"
+        },
+        {
+          "path": "java/lang/security/audit/blowfish-insufficient-key-size.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "26ac3e361c769578774fe60e239e4a1f9a9066e34aeda8f734c5862e181cca90"
+        },
+        {
+          "path": "java/lang/security/audit/cbc-padding-oracle.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "c598231903a7089e29e4e3a78dc54aa84f00dd8565011cce9535402c5e149526"
+        },
+        {
+          "path": "java/lang/security/audit/command-injection-formatted-runtime-call.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "037e19135b85497cded2509ddcf19572b3717b99f185c9c2db06dd50a6a6cc5d"
+        },
+        {
+          "path": "java/lang/security/audit/command-injection-process-builder.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a8d032fb81b8bea99be7927b5a41036673ed3e04a501358d32d91d2d551e899a"
+        },
+        {
+          "path": "java/lang/security/audit/cookie-missing-httponly.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "98585b19eb3d3adadae7a70881158a73cae72f27235c9186787f8ad1e5e3b0a3"
+        },
+        {
+          "path": "java/lang/security/audit/cookie-missing-secure-flag.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "944e2c63cfd3cbfd47af97128d12502b16302ef61a76c2cde9f66fdb24ac15fe"
+        },
+        {
+          "path": "java/lang/security/audit/crlf-injection-logs.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1575a4f9e6d7c6750308598e22c96bc5a03cbd75d884c285aded7d623d84c68e"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/des-is-deprecated.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "90c12737cdbd1308d37474b3456839a7572f86ae41f8d050716d7d76643aa072"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/desede-is-deprecated.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9b3cdbb1855ded97d7bf09282da88994835ef7a6479a967fcc16dc9d8c9a1efc"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ecb-cipher.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1b939e35d1d8cd978b30e0b41b684ebfb9b6956e4d016ee563c2ae0eaa11834f"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/gcm-detection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "fd48528470435db41563895c56c7e87843e54a54af7a8c5814b604a27ad118e0"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/gcm-nonce-reuse.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "85b595022273096f72fd81e5351ade0cbb5d465c9a93d92eafd2fcbbffd86426"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/no-null-cipher.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a108236d2b3e63eeddcbe5fd27c1b64f192949a6a3a3371f3b6bd29934dc76a0"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/no-static-initialization-vector.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3e17b7d3b4e2c9bc682d2c1c59f21e542bd0c0911e8e26026598516c642f4a08"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/rsa-no-padding.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ced699d4fe996a7feafbd8e4cedecc32976521b22d45d97a1f408fa69e95f2ac"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/avoid-implementing-custom-digests.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9103cce358de50458908d30fdd24a2d05314f4cc928a54a5f77ccaaab6d27e93"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/defaulthttpclient-is-deprecated.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "6bdcb022cfe83b310ab461c0dba59b3c3889333ab5dd24e7d52fdfc4ffec8d6d"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/insecure-hostname-verifier.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "337aa7f7c211e19efdd935729b89905e3791ba7a00d58ebb305b3d11ab57f4b3"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/insecure-trust-manager.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0358f9341e96202c08e369c4fcd6b567a14882b263b264bacae67011ad41c680"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/unencrypted-socket.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9e19b31dc007b1fe0299bab0b7372dad19b69485bf592bfa78d700423b87224e"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-aes-ecb.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8091f196ba58f485a7ce050f94ef3ec019e1a4cf5943a1044bdeef0b35d5f4cf"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-blowfish.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9139e015ca1506dbe36b5f806b1440122f6a88725df87eb3eadc90a9292e7d30"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-default-aes.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a41ff205d28f54769353ec563efaf4bdbdeb7bd1354d8dfb9c089b73c7ebe03f"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-md5-digest-utils.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a0614baf029418dd9b298713c3328f371faa1edb0eac7cc2c4a3a99ce1a220a5"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-md5.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "2b845f458a59e9138538b81b8d455debe9680e338f18e081a771530e98fb6a3f"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-rc2.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "da8d9553b99dd105321cf8c9ec6e03aeccad868563322399d7b2a709fbfe4f5a"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-rc4.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1928974ce65de38298898daffc4c11dfc34ae588e7c3f50a691f4af842a583d2"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-sha1.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "323fd958ae24a61e901b8ed96a45de4d4fb0eedbe5e1b16f9b587bf8018177b6"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-sha224.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4a78aaaad78c8bec0a23aaa052394dea6d1155595cb7342a40764ae76f67a890"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/weak-random.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b5fd3fdc4dec780eae9d83229d02ff94a319ab1b08492ae1f286bedf0710edbf"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/weak-rsa.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ff3664987b05e97d833d3da794f8721d08872301e8d834eab0bb657d0fdc1222"
+        },
+        {
+          "path": "java/lang/security/audit/dangerous-groovy-shell.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4a31803a1ebe4cc02377d4243db045fe24b364220ddf370781fb0c8653fa6956"
+        },
+        {
+          "path": "java/lang/security/audit/el-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9a31605ac6d1838da075c32f82b4983e430b84f8f001276b80e064a2e02a0bd5"
+        },
+        {
+          "path": "java/lang/security/audit/formatted-sql-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "da30652df4857c6058e9acea6403a2bcd8789f5373d0089792c1e97ebb3e7bda"
+        },
+        {
+          "path": "java/lang/security/audit/http-response-splitting.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0caa7b4bab4dd65d014cc88732f3253772ad198e8981d4c8a29fe4e6dbe9d4f7"
+        },
+        {
+          "path": "java/lang/security/audit/insecure-smtp-connection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4765bc5a91d21329e8e47766656f97f42d3b01a71f67ffdfb3aa5ba4051693b5"
+        },
+        {
+          "path": "java/lang/security/audit/java-reverse-shell.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "d36d47115e9b87120b61faaaa979156d3bf3d7e3d76987944c4eaccafa7b6721"
+        },
+        {
+          "path": "java/lang/security/audit/jdbc-sql-formatted-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ade5c43c741513addddbc6f1d4a53834d08720393a9ceb627f50fcec3e93be17"
+        },
+        {
+          "path": "java/lang/security/audit/ldap-entry-poisoning.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5678a0248d4fc1cc5912804cc6a4c239158ffd03912694dca67c90a0fb38d034"
+        },
+        {
+          "path": "java/lang/security/audit/ldap-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "d7f5b13894962a40dd29a9538be2444e17d12dddef742ae2a6a88727b8c14559"
+        },
+        {
+          "path": "java/lang/security/audit/md5-used-as-password.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ef539e7b430b766aa201cd85e68d33d44ab950752ddc1687fedfa14e029efac9"
+        },
+        {
+          "path": "java/lang/security/audit/object-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "cac2bdf142dba24319c1ef2a8c3406d937d909cd015a32c10851cecc97fa511c"
+        },
+        {
+          "path": "java/lang/security/audit/ognl-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5793d4e39aa3edc8c0ce332ce8d5421bfb3ac7f0faa0397895e1289131cb1fd1"
+        },
+        {
+          "path": "java/lang/security/audit/overly-permissive-file-permission.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "29de19e47e31d254b60e60506b0364022be2a083b833d467398f3a3841f90027"
+        },
+        {
+          "path": "java/lang/security/audit/permissive-cors.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0d94df280577537b9b4fcc5588bf523a7336101613deede2dc1897794bbe62c3"
+        },
+        {
+          "path": "java/lang/security/audit/script-engine-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "e1cac14c0aa526e90439e6e9db2a1193ac80a920cb49f2d1e5ac3c5388dc3b29"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/hibernate-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "60d8edf2ea1fa71b93b2edf47cdf0923cbdcaa62cf64a6ff6a4762c0bf8d6f98"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jdbc-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "37ace89ff03ccf9384e0187f6b03a53e97838d902f8b3ca14e1223bd279956b5"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jdo-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "cfef58cd0396519fe7738e75ef997516087a86f2c34d269ff1d49bdfc9570817"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jpa-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "c2b27cad4c894dd1cf005a829626af627d6fd08bd2bbcb7997e98e44a783eacd"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "29e9de156fe5a3e04c574b8dc3f25c309d1da53f8dc7af11bc636675c03e76a8"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/turbine-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "81c30c1c36b4ef994d2e1ecadef0cc8fdac76c7b66cbfe3779a960d02bc3b1ac"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/vertx-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5e524465dab1936c91a676dbaa507ac41677ab30a5e655b406a349fea3669560"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-cmd-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "68b112fafe0e85eda944e1dd2feafe223973693a312e19be6f0a8b8e88581881"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-env-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "986dd8893edabca49488df8422dd027d6f0d6eaeb1bf1988cee5ff954d2700cf"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-ldapi-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "330d2111dbe0a32a1c66bf64e9fd77675bdfc1e38da6acd2d596e57c30aaf2df"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-session-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "38d316e4d8c52e9834aaea061459c50c6ea2d42a75cc9a7d076a21f68e414cbc"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-xpath-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "2df4d61c4fa7900a59dadbf62077beec0565d95065d50eda7165c490b2237201"
+        },
+        {
+          "path": "java/lang/security/audit/unsafe-reflection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "21150c8c8cdf1fee969cc96b0570728e7969418a1703bd9bb9405162b06ac965"
+        },
+        {
+          "path": "java/lang/security/audit/unvalidated-redirect.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "d8e99a92409851adeb3a11cd18a62209119bf8c6b8c240940e49d3b5ec2685db"
+        },
+        {
+          "path": "java/lang/security/audit/url-rewriting.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "f686499e5d68257b82b5e5666e6ae7f7e498af64f9c6e6630375d5570b192308"
+        },
+        {
+          "path": "java/lang/security/audit/weak-ssl-context.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3f04555daac9b4df611798b568f5a743f1579d3e5ea2cc0680af8b2df90cd4f6"
+        },
+        {
+          "path": "java/lang/security/audit/xml-decoder.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "70a198756d67ba9455a7aa1d9bbbfc0feb0e8468ffb63f08e0a7c3677e2e7952"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsf/autoescape-disabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "596be892262a1ad8c59692517a9899ce9715992c4ef05b5f4b214803bc8a00cc"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsp/no-scriptlets.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7845e0926f0f8f5dfc86156dda7f80f33ce6518e801ab5230ca63bc0fcab7143"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsp/use-escapexml.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0c59df6fb25432a10107274686e9e75fc62a1b68aae4e60add973f589735dafb"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsp/use-jstl-escaping.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b10f533018114ec7eb3543f8c2e8214b8f7198a9f64c128ce1ab9aded50bfa9b"
+        },
+        {
+          "path": "java/lang/security/audit/xss/no-direct-response-writer.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5bdfe01cbd0d4e5baee7ddd53aee5e6f4a58c88f1a2fc82ab5ce8dd15491c059"
+        },
+        {
+          "path": "java/lang/security/audit/xssrequestwrapper-is-insecure.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a1c7934d4ef9eb5b60608e306909b46f3740b748a0c8ce7b6c4da3cd7cdcc269"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7f28db830a5c215e5f4a89c522640a06b320a423bd4f4306491b183c09bf338b"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-missing.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b5cb9252ae64f8c45cd58b320a252d8348ba56d5b80b6080541525b63640d2a8"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-external-general-entities-true.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ae92ca7c18863520c16f07ac8be25fc99372d1d0ba2add3f113a3cb023b93f2d"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-external-parameter-entities-true.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "326ced48768dc0f4ef9f3488a37da4280304c971e20c46a16ee605da100b2238"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "80b430caa16f223d4bf7471a6232328dfd55c67265da6e6078670c90aa45dad5"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/transformerfactory-dtds-not-disabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5d59a51843eeca45a8584fe69e283e4cd401e4b5c5358dc1aac6948fde812703"
+        },
+        {
+          "path": "java/lang/security/do-privileged-use.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "04f6692f4d81104b19d6ee6fd1ac640e4eda31e753c4e9947b2c022d3e3fc667"
+        },
+        {
+          "path": "java/lang/security/httpservlet-path-traversal.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b80ab0816edf64337c2699bad25fe4a71b1c223f51e8eeebc3c2722ad021ae1e"
+        },
+        {
+          "path": "java/lang/security/insecure-jms-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5cc32a5221c02f0b1f75228f54e2670fb9e0b94c091416a47ce44669e4c4d5c6"
+        },
+        {
+          "path": "java/lang/security/jackson-unsafe-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a84428cbbcc4e4761f382e959cc4fe761ebeb2c27ce251b457bf46253e35bd72"
+        },
+        {
+          "path": "java/lang/security/java-pattern-from-string-parameter.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1d9ca2d2c8f48f8e8178c0541f75d77cb38367fa7fe27def93883a8bc7c04495"
+        },
+        {
+          "path": "java/lang/security/servletresponse-writer-xss.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "15bd86d8dccd2680d4035d27e95ed34d2512ba863812a0bd44ca0adbdd66fa1c"
+        },
+        {
+          "path": "java/lang/security/use-snakeyaml-constructor.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "78107010bf3ba6725311a12486620974f8c6bc1c663e1e55f96205da74371c18"
+        },
+        {
+          "path": "java/lang/security/xmlinputfactory-external-entities-enabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a3cf33989b9533703d0e3de12ea177382eff6c62471ac279492ce4375302476e"
+        },
+        {
+          "path": "java/lang/security/xmlinputfactory-possible-xxe.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7c370eb3ba6bb3977e68b2fb0d6bd4e92187d8a17c71f0f4750c36f5d4ef884f"
+        },
+        {
+          "path": "java/mongodb/security/injection/audit/mongodb-nosqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1a8b5507c8489d291fd428c9064270cd1b60236dcaead14fcfc930f2c2e87d68"
+        },
+        {
+          "path": "java/rmi/security/server-dangerous-class-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "31a3938e9a47df4428c208ec110cd2eb02ce3cf8dc3502b44045ab1c58068b6c"
+        },
+        {
+          "path": "java/rmi/security/server-dangerous-object-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "735232a4845f39a85cba9d9ffc59e387294f50c9be1ad7360d2aa37192f524a0"
+        },
+        {
+          "path": "java/servlets/security/cookie-issecure-false.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "90bfba25a3e10b1c3a958eb91585b3673da1bde51553e33839f67cd6f407c2bd"
+        },
+        {
+          "path": "java/servlets/security/cookie-setSecure.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a34515e0034378227e198448c09e2a4097956c892e1e2916e74f26a362f4c4c5"
+        },
+        {
+          "path": "java/servlets/security/security-constraint-http-method.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "453d4ef2bf485845421bb54167281848e3c1005feb575fbb97cb54ba66bac006"
+        },
+        {
+          "path": "java/spring/security/audit/spel-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "12f87ff100bb37c0ceb43632d5ccd4263b67559af1289f0116bf4d77883183cf"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-fully-enabled-yaml.test.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3ee0d45171b6ca1bc40289f2aa10201b577c8b1564fad24ecf68d2964948c365"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-fully-enabled-yaml.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9d359af28339a151b92bf19e4361eecc8200d448852eb2e49341128704a20abd"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-fully-enabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7f681d6e601fde44571ad86971c73f11ffb0c6c28d44437c495fac489b5d8b15"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-non-health-enabled-yaml.test.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "60ce98f497a7cd2d4b0679c63608269259ffde75c73a46c1a2ad56ed3670b006"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-non-health-enabled-yaml.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "10ffe1b75c5f6837f3d5e7f5e5222e16e6a382cc6673b40d3a02bb05d441198a"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-non-health-enabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "bfe20a918331f45f71d3de983c956fbf2aef8435e4c942263e17b65845d916b7"
+        },
+        {
+          "path": "java/spring/security/audit/spring-csrf-disabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "e71c22c4bd945aeed67d0096a54ce9c2367eaba28f187b923e286f716e8253df"
+        },
+        {
+          "path": "java/spring/security/audit/spring-jsp-eval.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "518c80963c9a4c6a2ea63d918e6d9046268a5cdec4c38e94f7d6d1cc0cc6f6e8"
+        },
+        {
+          "path": "java/spring/security/audit/spring-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a9ca00f9da5ac1a61999aecbc292186ece80ac541bf9585915096fdfe62daa7c"
+        },
+        {
+          "path": "java/spring/security/audit/spring-unvalidated-redirect.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "45dc1ef6a2b887e11089a0dc4f90ce0d4fd87a85a6bb8eb4a8634088b6cd022a"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-file-path.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3c724b2467238c355d41f9ba61097481f535e12f923b12a83664df1ca8994bee"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-html-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a67e870fcd909505422fcb543d9a37616834b55a0ae9c64a9996d16a90a2dfb4"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-sql-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9493c98155f1a2b6e625eaa723f15dbe52e32cedfb8d96cbb836d1e36b11f0ce"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-system-command.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "de12d7ac6167039ca2acce0ed860694fbeb3c4904112170cfb9f1644d6200d98"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-url-host.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "56e7b17126fd37b46930ca896a3bae6237c9efb3f0fd819ab851579897b4f348"
+        },
+        {
+          "path": "java/spring/security/unrestricted-request-mapping.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "473023a58cfbb7f33f47c9b575ee1fc155939c3a203f36b88f50a33673399fc1"
+        }
+      ],
+      "notice": "SRL; same selected upstream paths without internal patches"
+    },
+    "qodana": {
+      "files": [
+        {
+          "path": "scala/cors/rule-PermissiveCORSInjection.yml",
+          "origin": "qodana",
+          "sha256": "e8c287f66fe0ef376a7a0252c19a92f524249468c864acc7c7033c005bceb661"
+        },
+        {
+          "path": "scala/xml/rule-XsltTransform.yml",
+          "origin": "qodana",
+          "sha256": "1b9d3becd236b22028c697cab52e447cd70d42a37715ecf07acdb4b93a31e630"
+        }
+      ],
+      "notice": "Qodana: two Scala-located rules also declare Java; not broad Java pack"
+    },
+    "trailofbits": {
+      "files": [
+        {
+          "path": "jvm/gc-call.yaml",
+          "origin": "trailofbits",
+          "sha256": "74ea90dae3866b121c1b825ff8389f44eaad101d09a711f6d06c9b94484d9c36"
+        },
+        {
+          "path": "jvm/mongo-hostname-verification-disabled.yaml",
+          "origin": "trailofbits",
+          "sha256": "1e69c14e12cdb32026c5e6305ec76b0f25d403b6286439d8450f02e4f48ca703"
+        }
+      ],
+      "notice": "AGPL-3.0; two JVM rules, one security, one best-practice"
+    },
+    "gitlab-mit": {
+      "files": [
+        {
+          "path": "java/cookie/rule-CookieInsecure.yml",
+          "origin": "gitlab",
+          "sha256": "6ccdc9d3124d7cbe96d0deae424c2249c59d05cb47547f49febcf3a33d96af51"
+        },
+        {
+          "path": "java/cookie/rule-HttpResponseSplitting.yml",
+          "origin": "gitlab",
+          "sha256": "9f37b3385a48bbf16f2a7872da4cdba38ed6c625a620f96b88302df4d590ede6"
+        },
+        {
+          "path": "java/cookie/rule-RequestParamToHeader.yml",
+          "origin": "gitlab",
+          "sha256": "0d40a67c62f374fe0462d8ba3e371a9515b16aefc78f43f921eca7643aa88b1b"
+        },
+        {
+          "path": "java/cors/rule-PermissiveCORSInjection.yml",
+          "origin": "gitlab",
+          "sha256": "c92bd81dcef0007d36dde4d887ce718f65a1c82696596daff41d8d6d7408086b"
+        },
+        {
+          "path": "java/crypto/rule-BlowfishKeySize.yml",
+          "origin": "gitlab",
+          "sha256": "603a44ca13e67ee61d935502acb0247edd4d05eda7f124b03e3204cf49d84758"
+        },
+        {
+          "path": "java/crypto/rule-CipherDESInsecure.yml",
+          "origin": "gitlab",
+          "sha256": "aa785226525d9e05d59b3a8b6679c3a6ccb51b1549c95a35808c077f40d69913"
+        },
+        {
+          "path": "java/crypto/rule-CipherDESedeInsecure.yml",
+          "origin": "gitlab",
+          "sha256": "cacb2b30067ce28e206777e051749bbef6c9de4ff80e05694cf4ea060b2eef3e"
+        },
+        {
+          "path": "java/crypto/rule-CipherECBMode.yml",
+          "origin": "gitlab",
+          "sha256": "14ac22e6185951e9d45f890f833929dc3fef7440f442a46aacaa61e73774a3c5"
+        },
+        {
+          "path": "java/crypto/rule-CipherIntegrity.yml",
+          "origin": "gitlab",
+          "sha256": "4ee989ddb4958a14a2ca7ff9df8bd48503db72710341de2869fd24b83c99b91a"
+        },
+        {
+          "path": "java/crypto/rule-CipherPaddingOracle.yml",
+          "origin": "gitlab",
+          "sha256": "54a56985718cd56bb21eb16f3dbb5982d9c111ea42cc7c4c39781bf394457570"
+        },
+        {
+          "path": "java/crypto/rule-CustomMessageDigest.yml",
+          "origin": "gitlab",
+          "sha256": "3f648a03592edb262cb41cf28de2cfbf5911c9064d62b307227806f25503a05e"
+        },
+        {
+          "path": "java/crypto/rule-HazelcastSymmetricEncryption.yml",
+          "origin": "gitlab",
+          "sha256": "c80a3fdefe76806ebcda11bacda37b38091d53843841f796f56c2c454e077950"
+        },
+        {
+          "path": "java/crypto/rule-InsufficientKeySizeRsa.yml",
+          "origin": "gitlab",
+          "sha256": "91d920f8cecb14aa041904a1131b64c6dbed7b9b6205ff00a6807e9ec398e4a4"
+        },
+        {
+          "path": "java/crypto/rule-NullCipher.yml",
+          "origin": "gitlab",
+          "sha256": "8ec84fc33a9ee19d593a9db5f64d43388a3c45daaeb52c829b2368c7389e279c"
+        },
+        {
+          "path": "java/crypto/rule-RsaNoPadding.yml",
+          "origin": "gitlab",
+          "sha256": "6d4de39369ee768f1d5bd0e5f1caed85e207e4f6c2d62772c8d471fd8ec69184"
+        },
+        {
+          "path": "java/crypto/rule-WeakMessageDigest.yml",
+          "origin": "gitlab",
+          "sha256": "725e55cce51fd9050606111143a0e367688aa3625c1b80ecf06ef164e04ea22e"
+        },
+        {
+          "path": "java/crypto/rule-WeakTLSProtocolDefaultHttpClient.yml",
+          "origin": "gitlab",
+          "sha256": "87746a780cef99ff17541949c0af34a387bf7d26d5dafd5afd34f836ba335698"
+        },
+        {
+          "path": "java/crypto/rule-WeakTLSProtocolSSLContext.yml",
+          "origin": "gitlab",
+          "sha256": "8a48f928ce6816ffb30d0dd3546f7628e783e0af6a845462e15f050e00ac23c1"
+        },
+        {
+          "path": "java/crypto/rule-WeakTLSProtocolVersion.yml",
+          "origin": "gitlab",
+          "sha256": "5a818f90e3ab6fb68f38de3687d0d80f3c979e85db14613def8f0e8e7d9885ae"
+        },
+        {
+          "path": "java/endpoint/rule-HostnameVerifier.yml",
+          "origin": "gitlab",
+          "sha256": "7f451e5b346cb7e042dcc9afa11a6dc688431fb5d6c245723c471745ac2b28a3"
+        },
+        {
+          "path": "java/endpoint/rule-UnvalidatedRedirect.yml",
+          "origin": "gitlab",
+          "sha256": "d715a7551b3e263d712f192f6698e7a072b73d59364fd4824f9db39193f25e7e"
+        },
+        {
+          "path": "java/endpoint/rule-X509TrustManager.yml",
+          "origin": "gitlab",
+          "sha256": "9a84998103045a041d4c2b1d59ed24fea7a8ff84a23eb3f8a3e65be85e17ad53"
+        },
+        {
+          "path": "java/file/rule-FileUploadFileName.yml",
+          "origin": "gitlab",
+          "sha256": "eaef2f614556932b186d8808d765ddb6e99432fe076f23021e6fae9c239195b9"
+        },
+        {
+          "path": "java/file/rule-FilenameUtils.yml",
+          "origin": "gitlab",
+          "sha256": "7bd9755678437eb33c9b18192e2e57d531c019df9ca0f794091eba5626f58dee"
+        },
+        {
+          "path": "java/inject/rule-CommandInjection.yml",
+          "origin": "gitlab",
+          "sha256": "014d117a4fb6dd2a2cdf12b4e9cf085b757101ec2b69fac99031711a9517da95"
+        },
+        {
+          "path": "java/inject/rule-ELInjection.yml",
+          "origin": "gitlab",
+          "sha256": "ed18e62ac44e768c8eb03d0280a0567e24b73170355cb206091e2ca20109b158"
+        },
+        {
+          "path": "java/inject/rule-FileDisclosureRequestDispatcher.yml",
+          "origin": "gitlab",
+          "sha256": "16e55c4f3b559878e84b59736819abb7f13dc17a15f169f5423a3d1f33ec6cf6"
+        },
+        {
+          "path": "java/inject/rule-FileDisclosureSpringFramework.yml",
+          "origin": "gitlab",
+          "sha256": "54c2d31af82cc2275d5d25ae785f04a734d98a14b7ce4aa05f961fbfcce7a86e"
+        },
+        {
+          "path": "java/inject/rule-HttpParameterPollution.yml",
+          "origin": "gitlab",
+          "sha256": "b2ba80e333930450b0064813b3fe7e2850b49812013861b53b87a2405c56ce04"
+        },
+        {
+          "path": "java/inject/rule-LDAPInjection.yml",
+          "origin": "gitlab",
+          "sha256": "384cda8b480dcfcdbbe03a37644e9ba6608ba893679bc9b10861630eb052aedc"
+        },
+        {
+          "path": "java/inject/rule-OgnlInjection.yml",
+          "origin": "gitlab",
+          "sha256": "74f21a649e1e12d2acbf4db533f86e8b9149560f0f2eeb073f8c4a1e30ca5838"
+        },
+        {
+          "path": "java/inject/rule-SpotbugsPathTraversalAbsolute.yml",
+          "origin": "gitlab",
+          "sha256": "e1b64c3e3ba41868981dc45fcd1300ea39b834fa0da9a6e8e32fea13e7b98402"
+        },
+        {
+          "path": "java/ldap/rule-AnonymousLDAP.yml",
+          "origin": "gitlab",
+          "sha256": "886314b622ecd3f462b1adfb886c69afecf59a60f76d148643496330b9118f01"
+        },
+        {
+          "path": "java/password/rule-ConstantDBPassword.yml",
+          "origin": "gitlab",
+          "sha256": "7cf5a7dd8107bba7c57e8f868ad44e0c9a945a0d1ee3197254af77862cde7350"
+        },
+        {
+          "path": "java/password/rule-EmptyDBPassword.yml",
+          "origin": "gitlab",
+          "sha256": "6d5650e0a70cc8fd8a0c760b12c82e0f2f96eb9b0aec142bfea7ac896853ff87"
+        },
+        {
+          "path": "java/password/rule-HardcodePassword.yml",
+          "origin": "gitlab",
+          "sha256": "0fa17783231531e44b67d4912cd5a0a7b8e1bff954b3e4db7b552f9f0cc2061f"
+        },
+        {
+          "path": "java/perm/rule-DangerousPermissions.yml",
+          "origin": "gitlab",
+          "sha256": "a8072af4aa31b3ab33ecbd60dee57b7b290224fc3befc04aef134aea79a2a3ad"
+        },
+        {
+          "path": "java/perm/rule-OverlyPermissiveFilePermissionInline.yml",
+          "origin": "gitlab",
+          "sha256": "a0ca3ee6e2aa936e9c666418d5378afff90e97d9432179f8ce23be43757e43c2"
+        },
+        {
+          "path": "java/script/rule-ScriptInjection.yml",
+          "origin": "gitlab",
+          "sha256": "48160f5b16bf83d33c6d0e4c8fbe0bd3afdd7e9354d8d7973265c1053c5d4eee"
+        },
+        {
+          "path": "java/script/rule-SpringSpelExpressionParser.yml",
+          "origin": "gitlab",
+          "sha256": "23d8102688842dec379bf72fc736d1806d66e2cd7311b66cec671cda5090cb08"
+        },
+        {
+          "path": "java/smtp/rule-InsecureSmtp.yml",
+          "origin": "gitlab",
+          "sha256": "c904f64afc3885cf107314bfac4a6783a3d77e13d7bb4e331d18b100330a84ae"
+        },
+        {
+          "path": "java/smtp/rule-SmtpClient.yml",
+          "origin": "gitlab",
+          "sha256": "92ceddc866b798ee176ecaa8ee7312be2c761fa7a45e43d99379d8bab4e3da24"
+        },
+        {
+          "path": "java/ssrf/rule-SSRF.yml",
+          "origin": "gitlab",
+          "sha256": "f90b16a033527bedf9f7b65d1d77fa105e0e26f4dc5c4456b3f386f3d137db02"
+        },
+        {
+          "path": "java/strings/rule-BadHexConversion.yml",
+          "origin": "gitlab",
+          "sha256": "f0395aa1b83be2615fabbfb8abf27c41863a8fe6310e5f047d9d4a8c10847600"
+        },
+        {
+          "path": "java/strings/rule-FormatStringManipulation.yml",
+          "origin": "gitlab",
+          "sha256": "c8b9ffe2170e58952ec85b6655f67f7cda658efb695a0fbb54472244877904fb"
+        },
+        {
+          "path": "java/strings/rule-ModifyAfterValidation.yml",
+          "origin": "gitlab",
+          "sha256": "e3634595df92b81604e5652ba974c4744e0f77e421f9c24e28cff138d5aa55e5"
+        },
+        {
+          "path": "java/strings/rule-NormalizeAfterValidation.yml",
+          "origin": "gitlab",
+          "sha256": "d346397f772559d8a98fe3f6f472722bdf41b54277a4a5ee9d5e918449a1b4f7"
+        },
+        {
+          "path": "java/templateinjection/rule-TemplateInjection.yml",
+          "origin": "gitlab",
+          "sha256": "65dad71cc9e5c05f76ba093e750e19998505024ae51081326eab3ead647eab32"
+        },
+        {
+          "path": "java/unsafe/rule-ExternalConfigControl.yml",
+          "origin": "gitlab",
+          "sha256": "d811dc55e4f60904ddf58507fc9781ce326b4d1d4206a835bc74e7f75cdd654c"
+        },
+        {
+          "path": "java/xml/rule-SAMLIgnoreComments.yml",
+          "origin": "gitlab",
+          "sha256": "215b917c5d9ff7036aaac0fab4454a4a353214c9a3d885527ddd832496cb9b4c"
+        },
+        {
+          "path": "java/xml/rule-XmlDecoder.yml",
+          "origin": "gitlab",
+          "sha256": "4acabd60252b9c8e3cd88db36d82fee5f00e996cdd67e013c0fabdd79f167e77"
+        },
+        {
+          "path": "java/xml/rule-XsltTransform.yml",
+          "origin": "gitlab",
+          "sha256": "5f1ded353b3d861105bacaf1f1923fff16aed2b980c092d1791d398da13835c1"
+        },
+        {
+          "path": "java/xss/rule-WicketXSS.yml",
+          "origin": "gitlab",
+          "sha256": "edff508989327220e153f1cd63aaaa9c9c71934ac8e454b3139f29562dec57aa"
+        },
+        {
+          "path": "java/xss/rule-XSSReqParamToServletWriter.yml",
+          "origin": "gitlab",
+          "sha256": "66ff4772b63ce376e9431741ce91815de06bc378996d1e1349db4f7161079da4"
+        },
+        {
+          "path": "java/xxe/rule-XMLRdr.yml",
+          "origin": "gitlab",
+          "sha256": "81f22ba0c74b34dd2effa345173ebf77ba478e9397e8850956aedbcec27bf111"
+        }
+      ],
+      "notice": "MIT top-level Java only"
+    },
+    "gitlab-extended": {
+      "files": [
+        {
+          "path": "java/cookie/rule-CookieInsecure.yml",
+          "origin": "gitlab",
+          "sha256": "6ccdc9d3124d7cbe96d0deae424c2249c59d05cb47547f49febcf3a33d96af51"
+        },
+        {
+          "path": "java/cookie/rule-HttpResponseSplitting.yml",
+          "origin": "gitlab",
+          "sha256": "9f37b3385a48bbf16f2a7872da4cdba38ed6c625a620f96b88302df4d590ede6"
+        },
+        {
+          "path": "java/cookie/rule-RequestParamToHeader.yml",
+          "origin": "gitlab",
+          "sha256": "0d40a67c62f374fe0462d8ba3e371a9515b16aefc78f43f921eca7643aa88b1b"
+        },
+        {
+          "path": "java/cors/rule-PermissiveCORSInjection.yml",
+          "origin": "gitlab",
+          "sha256": "c92bd81dcef0007d36dde4d887ce718f65a1c82696596daff41d8d6d7408086b"
+        },
+        {
+          "path": "java/crypto/rule-BlowfishKeySize.yml",
+          "origin": "gitlab",
+          "sha256": "603a44ca13e67ee61d935502acb0247edd4d05eda7f124b03e3204cf49d84758"
+        },
+        {
+          "path": "java/crypto/rule-CipherDESInsecure.yml",
+          "origin": "gitlab",
+          "sha256": "aa785226525d9e05d59b3a8b6679c3a6ccb51b1549c95a35808c077f40d69913"
+        },
+        {
+          "path": "java/crypto/rule-CipherDESedeInsecure.yml",
+          "origin": "gitlab",
+          "sha256": "cacb2b30067ce28e206777e051749bbef6c9de4ff80e05694cf4ea060b2eef3e"
+        },
+        {
+          "path": "java/crypto/rule-CipherECBMode.yml",
+          "origin": "gitlab",
+          "sha256": "14ac22e6185951e9d45f890f833929dc3fef7440f442a46aacaa61e73774a3c5"
+        },
+        {
+          "path": "java/crypto/rule-CipherIntegrity.yml",
+          "origin": "gitlab",
+          "sha256": "4ee989ddb4958a14a2ca7ff9df8bd48503db72710341de2869fd24b83c99b91a"
+        },
+        {
+          "path": "java/crypto/rule-CipherPaddingOracle.yml",
+          "origin": "gitlab",
+          "sha256": "54a56985718cd56bb21eb16f3dbb5982d9c111ea42cc7c4c39781bf394457570"
+        },
+        {
+          "path": "java/crypto/rule-CustomMessageDigest.yml",
+          "origin": "gitlab",
+          "sha256": "3f648a03592edb262cb41cf28de2cfbf5911c9064d62b307227806f25503a05e"
+        },
+        {
+          "path": "java/crypto/rule-HazelcastSymmetricEncryption.yml",
+          "origin": "gitlab",
+          "sha256": "c80a3fdefe76806ebcda11bacda37b38091d53843841f796f56c2c454e077950"
+        },
+        {
+          "path": "java/crypto/rule-InsufficientKeySizeRsa.yml",
+          "origin": "gitlab",
+          "sha256": "91d920f8cecb14aa041904a1131b64c6dbed7b9b6205ff00a6807e9ec398e4a4"
+        },
+        {
+          "path": "java/crypto/rule-NullCipher.yml",
+          "origin": "gitlab",
+          "sha256": "8ec84fc33a9ee19d593a9db5f64d43388a3c45daaeb52c829b2368c7389e279c"
+        },
+        {
+          "path": "java/crypto/rule-RsaNoPadding.yml",
+          "origin": "gitlab",
+          "sha256": "6d4de39369ee768f1d5bd0e5f1caed85e207e4f6c2d62772c8d471fd8ec69184"
+        },
+        {
+          "path": "java/crypto/rule-WeakMessageDigest.yml",
+          "origin": "gitlab",
+          "sha256": "725e55cce51fd9050606111143a0e367688aa3625c1b80ecf06ef164e04ea22e"
+        },
+        {
+          "path": "java/crypto/rule-WeakTLSProtocolDefaultHttpClient.yml",
+          "origin": "gitlab",
+          "sha256": "87746a780cef99ff17541949c0af34a387bf7d26d5dafd5afd34f836ba335698"
+        },
+        {
+          "path": "java/crypto/rule-WeakTLSProtocolSSLContext.yml",
+          "origin": "gitlab",
+          "sha256": "8a48f928ce6816ffb30d0dd3546f7628e783e0af6a845462e15f050e00ac23c1"
+        },
+        {
+          "path": "java/crypto/rule-WeakTLSProtocolVersion.yml",
+          "origin": "gitlab",
+          "sha256": "5a818f90e3ab6fb68f38de3687d0d80f3c979e85db14613def8f0e8e7d9885ae"
+        },
+        {
+          "path": "java/endpoint/rule-HostnameVerifier.yml",
+          "origin": "gitlab",
+          "sha256": "7f451e5b346cb7e042dcc9afa11a6dc688431fb5d6c245723c471745ac2b28a3"
+        },
+        {
+          "path": "java/endpoint/rule-UnvalidatedRedirect.yml",
+          "origin": "gitlab",
+          "sha256": "d715a7551b3e263d712f192f6698e7a072b73d59364fd4824f9db39193f25e7e"
+        },
+        {
+          "path": "java/endpoint/rule-X509TrustManager.yml",
+          "origin": "gitlab",
+          "sha256": "9a84998103045a041d4c2b1d59ed24fea7a8ff84a23eb3f8a3e65be85e17ad53"
+        },
+        {
+          "path": "java/file/rule-FileUploadFileName.yml",
+          "origin": "gitlab",
+          "sha256": "eaef2f614556932b186d8808d765ddb6e99432fe076f23021e6fae9c239195b9"
+        },
+        {
+          "path": "java/file/rule-FilenameUtils.yml",
+          "origin": "gitlab",
+          "sha256": "7bd9755678437eb33c9b18192e2e57d531c019df9ca0f794091eba5626f58dee"
+        },
+        {
+          "path": "java/inject/rule-CommandInjection.yml",
+          "origin": "gitlab",
+          "sha256": "014d117a4fb6dd2a2cdf12b4e9cf085b757101ec2b69fac99031711a9517da95"
+        },
+        {
+          "path": "java/inject/rule-ELInjection.yml",
+          "origin": "gitlab",
+          "sha256": "ed18e62ac44e768c8eb03d0280a0567e24b73170355cb206091e2ca20109b158"
+        },
+        {
+          "path": "java/inject/rule-FileDisclosureRequestDispatcher.yml",
+          "origin": "gitlab",
+          "sha256": "16e55c4f3b559878e84b59736819abb7f13dc17a15f169f5423a3d1f33ec6cf6"
+        },
+        {
+          "path": "java/inject/rule-FileDisclosureSpringFramework.yml",
+          "origin": "gitlab",
+          "sha256": "54c2d31af82cc2275d5d25ae785f04a734d98a14b7ce4aa05f961fbfcce7a86e"
+        },
+        {
+          "path": "java/inject/rule-HttpParameterPollution.yml",
+          "origin": "gitlab",
+          "sha256": "b2ba80e333930450b0064813b3fe7e2850b49812013861b53b87a2405c56ce04"
+        },
+        {
+          "path": "java/inject/rule-LDAPInjection.yml",
+          "origin": "gitlab",
+          "sha256": "384cda8b480dcfcdbbe03a37644e9ba6608ba893679bc9b10861630eb052aedc"
+        },
+        {
+          "path": "java/inject/rule-OgnlInjection.yml",
+          "origin": "gitlab",
+          "sha256": "74f21a649e1e12d2acbf4db533f86e8b9149560f0f2eeb073f8c4a1e30ca5838"
+        },
+        {
+          "path": "java/inject/rule-SpotbugsPathTraversalAbsolute.yml",
+          "origin": "gitlab",
+          "sha256": "e1b64c3e3ba41868981dc45fcd1300ea39b834fa0da9a6e8e32fea13e7b98402"
+        },
+        {
+          "path": "java/ldap/rule-AnonymousLDAP.yml",
+          "origin": "gitlab",
+          "sha256": "886314b622ecd3f462b1adfb886c69afecf59a60f76d148643496330b9118f01"
+        },
+        {
+          "path": "java/password/rule-ConstantDBPassword.yml",
+          "origin": "gitlab",
+          "sha256": "7cf5a7dd8107bba7c57e8f868ad44e0c9a945a0d1ee3197254af77862cde7350"
+        },
+        {
+          "path": "java/password/rule-EmptyDBPassword.yml",
+          "origin": "gitlab",
+          "sha256": "6d5650e0a70cc8fd8a0c760b12c82e0f2f96eb9b0aec142bfea7ac896853ff87"
+        },
+        {
+          "path": "java/password/rule-HardcodePassword.yml",
+          "origin": "gitlab",
+          "sha256": "0fa17783231531e44b67d4912cd5a0a7b8e1bff954b3e4db7b552f9f0cc2061f"
+        },
+        {
+          "path": "java/perm/rule-DangerousPermissions.yml",
+          "origin": "gitlab",
+          "sha256": "a8072af4aa31b3ab33ecbd60dee57b7b290224fc3befc04aef134aea79a2a3ad"
+        },
+        {
+          "path": "java/perm/rule-OverlyPermissiveFilePermissionInline.yml",
+          "origin": "gitlab",
+          "sha256": "a0ca3ee6e2aa936e9c666418d5378afff90e97d9432179f8ce23be43757e43c2"
+        },
+        {
+          "path": "java/script/rule-ScriptInjection.yml",
+          "origin": "gitlab",
+          "sha256": "48160f5b16bf83d33c6d0e4c8fbe0bd3afdd7e9354d8d7973265c1053c5d4eee"
+        },
+        {
+          "path": "java/script/rule-SpringSpelExpressionParser.yml",
+          "origin": "gitlab",
+          "sha256": "23d8102688842dec379bf72fc736d1806d66e2cd7311b66cec671cda5090cb08"
+        },
+        {
+          "path": "java/smtp/rule-InsecureSmtp.yml",
+          "origin": "gitlab",
+          "sha256": "c904f64afc3885cf107314bfac4a6783a3d77e13d7bb4e331d18b100330a84ae"
+        },
+        {
+          "path": "java/smtp/rule-SmtpClient.yml",
+          "origin": "gitlab",
+          "sha256": "92ceddc866b798ee176ecaa8ee7312be2c761fa7a45e43d99379d8bab4e3da24"
+        },
+        {
+          "path": "java/ssrf/rule-SSRF.yml",
+          "origin": "gitlab",
+          "sha256": "f90b16a033527bedf9f7b65d1d77fa105e0e26f4dc5c4456b3f386f3d137db02"
+        },
+        {
+          "path": "java/strings/rule-BadHexConversion.yml",
+          "origin": "gitlab",
+          "sha256": "f0395aa1b83be2615fabbfb8abf27c41863a8fe6310e5f047d9d4a8c10847600"
+        },
+        {
+          "path": "java/strings/rule-FormatStringManipulation.yml",
+          "origin": "gitlab",
+          "sha256": "c8b9ffe2170e58952ec85b6655f67f7cda658efb695a0fbb54472244877904fb"
+        },
+        {
+          "path": "java/strings/rule-ModifyAfterValidation.yml",
+          "origin": "gitlab",
+          "sha256": "e3634595df92b81604e5652ba974c4744e0f77e421f9c24e28cff138d5aa55e5"
+        },
+        {
+          "path": "java/strings/rule-NormalizeAfterValidation.yml",
+          "origin": "gitlab",
+          "sha256": "d346397f772559d8a98fe3f6f472722bdf41b54277a4a5ee9d5e918449a1b4f7"
+        },
+        {
+          "path": "java/templateinjection/rule-TemplateInjection.yml",
+          "origin": "gitlab",
+          "sha256": "65dad71cc9e5c05f76ba093e750e19998505024ae51081326eab3ead647eab32"
+        },
+        {
+          "path": "java/unsafe/rule-ExternalConfigControl.yml",
+          "origin": "gitlab",
+          "sha256": "d811dc55e4f60904ddf58507fc9781ce326b4d1d4206a835bc74e7f75cdd654c"
+        },
+        {
+          "path": "java/xml/rule-SAMLIgnoreComments.yml",
+          "origin": "gitlab",
+          "sha256": "215b917c5d9ff7036aaac0fab4454a4a353214c9a3d885527ddd832496cb9b4c"
+        },
+        {
+          "path": "java/xml/rule-XmlDecoder.yml",
+          "origin": "gitlab",
+          "sha256": "4acabd60252b9c8e3cd88db36d82fee5f00e996cdd67e013c0fabdd79f167e77"
+        },
+        {
+          "path": "java/xml/rule-XsltTransform.yml",
+          "origin": "gitlab",
+          "sha256": "5f1ded353b3d861105bacaf1f1923fff16aed2b980c092d1791d398da13835c1"
+        },
+        {
+          "path": "java/xss/rule-WicketXSS.yml",
+          "origin": "gitlab",
+          "sha256": "edff508989327220e153f1cd63aaaa9c9c71934ac8e454b3139f29562dec57aa"
+        },
+        {
+          "path": "java/xss/rule-XSSReqParamToServletWriter.yml",
+          "origin": "gitlab",
+          "sha256": "66ff4772b63ce376e9431741ce91815de06bc378996d1e1349db4f7161079da4"
+        },
+        {
+          "path": "java/xxe/rule-XMLRdr.yml",
+          "origin": "gitlab",
+          "sha256": "81f22ba0c74b34dd2effa345173ebf77ba478e9397e8850956aedbcec27bf111"
+        },
+        {
+          "path": "rules/lgpl-cc/java/cookie/rule-CookieHTTPOnly.yml",
+          "origin": "gitlab",
+          "sha256": "ad35de063645aa861883d99d6a486d16b0ab2096678059ccd986764bf8ee65c4"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-DisallowOldTLSVersion.yml",
+          "origin": "gitlab",
+          "sha256": "45bedac00e59c2684e443d3b5c61b43d6af028babe02585541a24a713129d02c"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-GCMNonceReuse.yml",
+          "origin": "gitlab",
+          "sha256": "319986e3b984dd54a4b370d7970c4f0c69a8493c8ef465fa4b2e72ac36e5cdeb"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-HTTPUrlConnectionHTTPRequest.yml",
+          "origin": "gitlab",
+          "sha256": "bc7e4f57b297a174f8596cd3b2cae6c348befe9e84cfbec775859eef242b3310"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-HttpComponentsRequest.yml",
+          "origin": "gitlab",
+          "sha256": "c1ba6b3091af77051c41034039b179879cf4c13626f50ffeeb746ec3295e6260"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-HttpGetHTTPRequest.yml",
+          "origin": "gitlab",
+          "sha256": "8e7e025d32289b3b65d501900d86a78d4749c25ed4c7d1bc7dc5fa48c639a291"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-JwtDecodeWithoutVerify.yml",
+          "origin": "gitlab",
+          "sha256": "08afd4b1d3cab10b6640c5fc10f452b9a6ef2daeefc2fc491e677cde379cb60e"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-JwtNoneAlgorithm.yml",
+          "origin": "gitlab",
+          "sha256": "a662d91885246e229434101226805077df9f86a4509ebf78211dfcdb3ce1dc5f"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-SocketRequestUnsafeProtocols.yml",
+          "origin": "gitlab",
+          "sha256": "4b2f3f519cc0a1aa5ddee2953766620fe2528a2c1af2c90c908dbba2246afce2"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-SpringFTPRequest.yml",
+          "origin": "gitlab",
+          "sha256": "7935c5cf77beba4bead4dbde10549156155eab60e5a24d1247edaf99e060798b"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-SpringHTTPRequestRestTemplate.yml",
+          "origin": "gitlab",
+          "sha256": "fc4e4305f948507be38d8c5fa5857288eb30db52bec36a8262bd62221baf537a"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-TLSUnsafeRenegotiation.yml",
+          "origin": "gitlab",
+          "sha256": "9dd98ae638dfc1db8248e92e3a8c2295cac0200e53a9e99ae9238fbb4ff8df2b"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-TelnetRequest.yml",
+          "origin": "gitlab",
+          "sha256": "3db04fc239798bc6b539eb2e29fb1a7365c6d4c6931fc90111d45c2f4fd41856"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-UnirestHTTPRequest.yml",
+          "origin": "gitlab",
+          "sha256": "ad91edb61a898665a86997c7dbbaebda8d7583b389fab8a074a18579c60390cd"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-UseOfRC2.yml",
+          "origin": "gitlab",
+          "sha256": "35137a60a88878e0029765043526bd983ec0ecf524f80f105f5e3a6d9413080d"
+        },
+        {
+          "path": "rules/lgpl-cc/java/crypto/rule-UseOfRC4.yml",
+          "origin": "gitlab",
+          "sha256": "e716c7eb2927831e22bdba9ab7cec6f1f78507e12baaed0a2c8b078c8744f1cd"
+        },
+        {
+          "path": "rules/lgpl-cc/java/csrf/rule-SpringCSRFDisabled.yml",
+          "origin": "gitlab",
+          "sha256": "5d766a4a61de5a03b684a3dd3cfd1417d7ba7b9df0eafdd16566d676c2524861"
+        },
+        {
+          "path": "rules/lgpl-cc/java/csrf/rule-UnrestrictedRequestMapping.yml",
+          "origin": "gitlab",
+          "sha256": "65130a073c22ac474c1dd4c0cb0397d1c0c487622ae4a4c65293a0892c038b96"
+        },
+        {
+          "path": "rules/lgpl-cc/java/deserialization/rule-InsecureJmsDeserialization.yml",
+          "origin": "gitlab",
+          "sha256": "fa4a87f119c44372f54854fa8992f8185a1b5cb2f9976fa87cdc0e266db2397f"
+        },
+        {
+          "path": "rules/lgpl-cc/java/deserialization/rule-ServerDangerousObjectDeserialization.yml",
+          "origin": "gitlab",
+          "sha256": "970ea3437e9765c7a5d98cacb7ca5fc174a8b77fd5f283e3c9994e79717b8add"
+        },
+        {
+          "path": "rules/lgpl-cc/java/deserialization/rule-SnakeYamlConstructor.yml",
+          "origin": "gitlab",
+          "sha256": "d3cecd4cb4132f463e434e1b87a4aaf06f69f39d098f1ad83ac9e790cd907966"
+        },
+        {
+          "path": "rules/lgpl-cc/java/endpoint/rule-ManuallyConstructedURLs.yml",
+          "origin": "gitlab",
+          "sha256": "460861e83745acd39665bac9156bed4d40584cc2e81247e9d07ce0097029de20"
+        },
+        {
+          "path": "rules/lgpl-cc/java/file/rule-FilePathTraversalHttpServlet.yml",
+          "origin": "gitlab",
+          "sha256": "a57706740a7d87b41a4f17d8d15f22799e75e6fdd060d4618ec86e79e36ca710"
+        },
+        {
+          "path": "rules/lgpl-cc/java/ftp/rule-FTPInsecureTransport.yml",
+          "origin": "gitlab",
+          "sha256": "a1fe9438abf33e6fbad00fa6a81039ab31e9f54c8866ef0d1b5ca7e9ca1a8a15"
+        },
+        {
+          "path": "rules/lgpl-cc/java/inject/rule-DangerousGroovyShell.yml",
+          "origin": "gitlab",
+          "sha256": "1647f7f059d7a9c60138981adcd8f25282a892fce38c814c6980c5a347021b38"
+        },
+        {
+          "path": "rules/lgpl-cc/java/inject/rule-EnvInjection.yml",
+          "origin": "gitlab",
+          "sha256": "aac0a7ee7cad3154fe43b31dcf06a0780091f7d2701070d8d57fb2444353a1bb"
+        },
+        {
+          "path": "rules/lgpl-cc/java/inject/rule-MongodbNoSQLi.yml",
+          "origin": "gitlab",
+          "sha256": "875631674fbcd6c39e60d72468890e7c3f6020e11b7945b481cd1e79fa8b8db1"
+        },
+        {
+          "path": "rules/lgpl-cc/java/inject/rule-SeamLogInjection.yml",
+          "origin": "gitlab",
+          "sha256": "f999e5dea6a4f1f1c8625231041d0168e54eb067b8f9dac7bbef41b107c8bacb"
+        },
+        {
+          "path": "rules/lgpl-cc/java/inject/rule-SqlInjection.yml",
+          "origin": "gitlab",
+          "sha256": "011a54f5873bc9f54fd386c510937bd1d3fd665e3695e02f73577d0319bab789"
+        },
+        {
+          "path": "rules/lgpl-cc/java/traversal/rule-RelativePathTraversal.yml",
+          "origin": "gitlab",
+          "sha256": "9a6e021319d5f7adc1d7e7abc81b3eb101c11147923f21c1ea5ce35a1d4c7a47"
+        },
+        {
+          "path": "rules/lgpl-cc/java/xpathi/rule-XpathInjection.yml",
+          "origin": "gitlab",
+          "sha256": "fccd0e6df2507787d2d81204b3c828838a136b29466a98f0ad06d08da88a747c"
+        },
+        {
+          "path": "rules/lgpl-cc/java/xxe/rule-DisallowDoctypeDeclFalse.yml",
+          "origin": "gitlab",
+          "sha256": "8c774195debf0a49efc1cf40007a409b0c73499a357d948e7b8e14f245ef3d44"
+        },
+        {
+          "path": "rules/lgpl-cc/java/xxe/rule-DocumentBuilderFactoryDisallowDoctypeDeclMissing.yml",
+          "origin": "gitlab",
+          "sha256": "85eea552214800a139fc63a5af46c912e6e62afe02415ba1d34e2fca1d460740"
+        },
+        {
+          "path": "rules/lgpl-cc/java/xxe/rule-ExternalGeneralEntitiesTrue.yml",
+          "origin": "gitlab",
+          "sha256": "e46373458fb8cc3cab889f708db6c7e253277bfd02e85daf3519c44d64bd5d54"
+        },
+        {
+          "path": "rules/lgpl-cc/java/xxe/rule-ExternalParameterEntitiesTrue.yml",
+          "origin": "gitlab",
+          "sha256": "b4835a42230fb7bc2925b2912d9176706a62a4cacdb7e145c06b72152ed94670"
+        },
+        {
+          "path": "rules/lgpl-cc/java/xxe/rule-SAXParserFactoryDisallowDoctypeDeclMissing.yml",
+          "origin": "gitlab",
+          "sha256": "5861d100cf637f87c313dd905d940990c91be97a76694b6ba7af1ac39fe38f18"
+        },
+        {
+          "path": "rules/lgpl-cc/java/xxe/rule-TransformerfactoryDTDNotDisabled.yml",
+          "origin": "gitlab",
+          "sha256": "b91fe974d1c3a1fb491719caee27a2576b5ab70ab1c20c50d426e871e215539e"
+        },
+        {
+          "path": "rules/lgpl-cc/java/xxe/rule-XMLInputFactoryExternalEntitiesEnabled.yml",
+          "origin": "gitlab",
+          "sha256": "ba570ec5926dc2d3bc40b4bda968e42655fd1cf3308f0326832976e19952f57c"
+        },
+        {
+          "path": "rules/lgpl-cc/java/xxe/rule-XMLStreamRdr.yml",
+          "origin": "gitlab",
+          "sha256": "29b4cf607d70b628723d68128196081b7f719845d2ac1e0957f3b896358cc017"
+        }
+      ],
+      "notice": "MIT + LGPL2.1/Commons Clause; experiment only; excludes EE, Android and QA"
+    },
+    "hybrid-review": {
+      "files": [
+        {
+          "path": "java/aws-lambda/security/tainted-sql-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "2e1487f0a22bcc15aeb14cb19cd711a13c1c7284cfe29eec73f65133b61c7ba1"
+        },
+        {
+          "path": "java/aws-lambda/security/tainted-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1560d5e54eb2c1572aac638e55ddbb9995d52bcfa56ab5e3007a63b236464ea2"
+        },
+        {
+          "path": "java/java-jwt/security/audit/jwt-decode-without-verify.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8417c762c147b09e73e9a0f21ada4d629bf6ab8f3aea0de2deabcdcaa7dfabbe"
+        },
+        {
+          "path": "java/java-jwt/security/jwt-hardcode.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "04b4bf16bffa56ec57279bf48637ebe01818d6f2aa22bf93673703008d5928e7"
+        },
+        {
+          "path": "java/java-jwt/security/jwt-none-alg.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "6af87d80a44ea1f653573bdac647b321453d57bbab3355e43acd8c79d75512c2"
+        },
+        {
+          "path": "java/jax-rs/security/insecure-resteasy.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "23801260b7dc47ca70791fe7fc95a5afb16b9ed9c2aa69b5fc4027683d365c94"
+        },
+        {
+          "path": "java/jax-rs/security/jax-rs-path-traversal.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8ef3b90dd083df72f68a4d96dbf752d4ac930156fa855bf001124a2a03450908"
+        },
+        {
+          "path": "java/jboss/security/seam-log-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "186ab669ef9cf7df8470a7560b6fc07e05a3ffd7f407965045c54b7f6f42019d"
+        },
+        {
+          "path": "java/jboss/security/session_sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "c94682a3969086d199dafd10cf4738fdd79523e95ba9682efd09e7e31168a841"
+        },
+        {
+          "path": "java/jjwt/security/jwt-none-alg.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3c30712c3dd81c56a1f4b3612b5926ec96a8b9a35b7676062ea2d712b1befb85"
+        },
+        {
+          "path": "java/lang/security/audit/anonymous-ldap-bind.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3d240fe60f4cb7a36f8cfdeb39a8c780d792c98a7a33bd765728fc971e8f57be"
+        },
+        {
+          "path": "java/lang/security/audit/bad-hexa-conversion.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b9496c99307de853c9e100617e1d4e1c8d122de916695bf5b927a4878e41aa20"
+        },
+        {
+          "path": "java/lang/security/audit/blowfish-insufficient-key-size.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "26ac3e361c769578774fe60e239e4a1f9a9066e34aeda8f734c5862e181cca90"
+        },
+        {
+          "path": "java/lang/security/audit/cbc-padding-oracle.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "c598231903a7089e29e4e3a78dc54aa84f00dd8565011cce9535402c5e149526"
+        },
+        {
+          "path": "java/lang/security/audit/command-injection-formatted-runtime-call.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "037e19135b85497cded2509ddcf19572b3717b99f185c9c2db06dd50a6a6cc5d"
+        },
+        {
+          "path": "java/lang/security/audit/command-injection-process-builder.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a8d032fb81b8bea99be7927b5a41036673ed3e04a501358d32d91d2d551e899a"
+        },
+        {
+          "path": "java/lang/security/audit/cookie-missing-httponly.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "98585b19eb3d3adadae7a70881158a73cae72f27235c9186787f8ad1e5e3b0a3"
+        },
+        {
+          "path": "java/lang/security/audit/cookie-missing-secure-flag.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "944e2c63cfd3cbfd47af97128d12502b16302ef61a76c2cde9f66fdb24ac15fe"
+        },
+        {
+          "path": "java/lang/security/audit/crlf-injection-logs.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1575a4f9e6d7c6750308598e22c96bc5a03cbd75d884c285aded7d623d84c68e"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/des-is-deprecated.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "90c12737cdbd1308d37474b3456839a7572f86ae41f8d050716d7d76643aa072"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/desede-is-deprecated.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9b3cdbb1855ded97d7bf09282da88994835ef7a6479a967fcc16dc9d8c9a1efc"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ecb-cipher.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1b939e35d1d8cd978b30e0b41b684ebfb9b6956e4d016ee563c2ae0eaa11834f"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/gcm-detection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "40ec28e1b6f7aed8e7b51cf47b9bb5054a37326cbcd95aee15db63166b124922"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/gcm-nonce-reuse.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "85b595022273096f72fd81e5351ade0cbb5d465c9a93d92eafd2fcbbffd86426"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/no-null-cipher.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a108236d2b3e63eeddcbe5fd27c1b64f192949a6a3a3371f3b6bd29934dc76a0"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/no-static-initialization-vector.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3e17b7d3b4e2c9bc682d2c1c59f21e542bd0c0911e8e26026598516c642f4a08"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/rsa-no-padding.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ced699d4fe996a7feafbd8e4cedecc32976521b22d45d97a1f408fa69e95f2ac"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/avoid-implementing-custom-digests.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9103cce358de50458908d30fdd24a2d05314f4cc928a54a5f77ccaaab6d27e93"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/defaulthttpclient-is-deprecated.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "6bdcb022cfe83b310ab461c0dba59b3c3889333ab5dd24e7d52fdfc4ffec8d6d"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/insecure-hostname-verifier.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "337aa7f7c211e19efdd935729b89905e3791ba7a00d58ebb305b3d11ab57f4b3"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/ssl/insecure-trust-manager.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0358f9341e96202c08e369c4fcd6b567a14882b263b264bacae67011ad41c680"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/unencrypted-socket.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9e19b31dc007b1fe0299bab0b7372dad19b69485bf592bfa78d700423b87224e"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-aes-ecb.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8091f196ba58f485a7ce050f94ef3ec019e1a4cf5943a1044bdeef0b35d5f4cf"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-blowfish.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9139e015ca1506dbe36b5f806b1440122f6a88725df87eb3eadc90a9292e7d30"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-default-aes.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a41ff205d28f54769353ec563efaf4bdbdeb7bd1354d8dfb9c089b73c7ebe03f"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-md5-digest-utils.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a0614baf029418dd9b298713c3328f371faa1edb0eac7cc2c4a3a99ce1a220a5"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-md5.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "2b845f458a59e9138538b81b8d455debe9680e338f18e081a771530e98fb6a3f"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-rc2.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "da8d9553b99dd105321cf8c9ec6e03aeccad868563322399d7b2a709fbfe4f5a"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-rc4.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1928974ce65de38298898daffc4c11dfc34ae588e7c3f50a691f4af842a583d2"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-sha1.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "323fd958ae24a61e901b8ed96a45de4d4fb0eedbe5e1b16f9b587bf8018177b6"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-sha224.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4a78aaaad78c8bec0a23aaa052394dea6d1155595cb7342a40764ae76f67a890"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/weak-random.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b5fd3fdc4dec780eae9d83229d02ff94a319ab1b08492ae1f286bedf0710edbf"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/weak-rsa.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ff3664987b05e97d833d3da794f8721d08872301e8d834eab0bb657d0fdc1222"
+        },
+        {
+          "path": "java/lang/security/audit/dangerous-groovy-shell.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4a31803a1ebe4cc02377d4243db045fe24b364220ddf370781fb0c8653fa6956"
+        },
+        {
+          "path": "java/lang/security/audit/el-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9a31605ac6d1838da075c32f82b4983e430b84f8f001276b80e064a2e02a0bd5"
+        },
+        {
+          "path": "java/lang/security/audit/formatted-sql-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "da30652df4857c6058e9acea6403a2bcd8789f5373d0089792c1e97ebb3e7bda"
+        },
+        {
+          "path": "java/lang/security/audit/http-response-splitting.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0caa7b4bab4dd65d014cc88732f3253772ad198e8981d4c8a29fe4e6dbe9d4f7"
+        },
+        {
+          "path": "java/lang/security/audit/insecure-smtp-connection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4765bc5a91d21329e8e47766656f97f42d3b01a71f67ffdfb3aa5ba4051693b5"
+        },
+        {
+          "path": "java/lang/security/audit/java-reverse-shell.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "d36d47115e9b87120b61faaaa979156d3bf3d7e3d76987944c4eaccafa7b6721"
+        },
+        {
+          "path": "java/lang/security/audit/jdbc-sql-formatted-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ade5c43c741513addddbc6f1d4a53834d08720393a9ceb627f50fcec3e93be17"
+        },
+        {
+          "path": "java/lang/security/audit/ldap-entry-poisoning.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5678a0248d4fc1cc5912804cc6a4c239158ffd03912694dca67c90a0fb38d034"
+        },
+        {
+          "path": "java/lang/security/audit/ldap-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "d7f5b13894962a40dd29a9538be2444e17d12dddef742ae2a6a88727b8c14559"
+        },
+        {
+          "path": "java/lang/security/audit/md5-used-as-password.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ef539e7b430b766aa201cd85e68d33d44ab950752ddc1687fedfa14e029efac9"
+        },
+        {
+          "path": "java/lang/security/audit/object-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "cac2bdf142dba24319c1ef2a8c3406d937d909cd015a32c10851cecc97fa511c"
+        },
+        {
+          "path": "java/lang/security/audit/ognl-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5793d4e39aa3edc8c0ce332ce8d5421bfb3ac7f0faa0397895e1289131cb1fd1"
+        },
+        {
+          "path": "java/lang/security/audit/overly-permissive-file-permission.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "29de19e47e31d254b60e60506b0364022be2a083b833d467398f3a3841f90027"
+        },
+        {
+          "path": "java/lang/security/audit/permissive-cors.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0d94df280577537b9b4fcc5588bf523a7336101613deede2dc1897794bbe62c3"
+        },
+        {
+          "path": "java/lang/security/audit/script-engine-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "e1cac14c0aa526e90439e6e9db2a1193ac80a920cb49f2d1e5ac3c5388dc3b29"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/hibernate-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "60d8edf2ea1fa71b93b2edf47cdf0923cbdcaa62cf64a6ff6a4762c0bf8d6f98"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jdbc-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "8057d8935a2214e99c089f93b6bcfaa2a53fe14ae40092a6db3de707e8a79dcb"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jdo-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "cfef58cd0396519fe7738e75ef997516087a86f2c34d269ff1d49bdfc9570817"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jpa-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "c2b27cad4c894dd1cf005a829626af627d6fd08bd2bbcb7997e98e44a783eacd"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "e1a1226b7824117d86484ebb33c5791e97164e9fde8c8559afc3159a1ce3ca2d"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/turbine-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "81c30c1c36b4ef994d2e1ecadef0cc8fdac76c7b66cbfe3779a960d02bc3b1ac"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/vertx-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5e524465dab1936c91a676dbaa507ac41677ab30a5e655b406a349fea3669560"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-cmd-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "68b112fafe0e85eda944e1dd2feafe223973693a312e19be6f0a8b8e88581881"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-env-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "986dd8893edabca49488df8422dd027d6f0d6eaeb1bf1988cee5ff954d2700cf"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-ldapi-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "330d2111dbe0a32a1c66bf64e9fd77675bdfc1e38da6acd2d596e57c30aaf2df"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-session-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "38d316e4d8c52e9834aaea061459c50c6ea2d42a75cc9a7d076a21f68e414cbc"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-xpath-from-http-request.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "2df4d61c4fa7900a59dadbf62077beec0565d95065d50eda7165c490b2237201"
+        },
+        {
+          "path": "java/lang/security/audit/unsafe-reflection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "21150c8c8cdf1fee969cc96b0570728e7969418a1703bd9bb9405162b06ac965"
+        },
+        {
+          "path": "java/lang/security/audit/unvalidated-redirect.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "d8e99a92409851adeb3a11cd18a62209119bf8c6b8c240940e49d3b5ec2685db"
+        },
+        {
+          "path": "java/lang/security/audit/url-rewriting.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "f686499e5d68257b82b5e5666e6ae7f7e498af64f9c6e6630375d5570b192308"
+        },
+        {
+          "path": "java/lang/security/audit/weak-ssl-context.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3f04555daac9b4df611798b568f5a743f1579d3e5ea2cc0680af8b2df90cd4f6"
+        },
+        {
+          "path": "java/lang/security/audit/xml-decoder.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "70a198756d67ba9455a7aa1d9bbbfc0feb0e8468ffb63f08e0a7c3677e2e7952"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsf/autoescape-disabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "596be892262a1ad8c59692517a9899ce9715992c4ef05b5f4b214803bc8a00cc"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsp/no-scriptlets.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7845e0926f0f8f5dfc86156dda7f80f33ce6518e801ab5230ca63bc0fcab7143"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsp/use-escapexml.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "0c59df6fb25432a10107274686e9e75fc62a1b68aae4e60add973f589735dafb"
+        },
+        {
+          "path": "java/lang/security/audit/xss/jsp/use-jstl-escaping.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b10f533018114ec7eb3543f8c2e8214b8f7198a9f64c128ce1ab9aded50bfa9b"
+        },
+        {
+          "path": "java/lang/security/audit/xss/no-direct-response-writer.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5bdfe01cbd0d4e5baee7ddd53aee5e6f4a58c88f1a2fc82ab5ce8dd15491c059"
+        },
+        {
+          "path": "java/lang/security/audit/xssrequestwrapper-is-insecure.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a1c7934d4ef9eb5b60608e306909b46f3740b748a0c8ce7b6c4da3cd7cdcc269"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7f28db830a5c215e5f4a89c522640a06b320a423bd4f4306491b183c09bf338b"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-missing.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b5cb9252ae64f8c45cd58b320a252d8348ba56d5b80b6080541525b63640d2a8"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-external-general-entities-true.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "ae92ca7c18863520c16f07ac8be25fc99372d1d0ba2add3f113a3cb023b93f2d"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-external-parameter-entities-true.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "326ced48768dc0f4ef9f3488a37da4280304c971e20c46a16ee605da100b2238"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "80b430caa16f223d4bf7471a6232328dfd55c67265da6e6078670c90aa45dad5"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/transformerfactory-dtds-not-disabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5d59a51843eeca45a8584fe69e283e4cd401e4b5c5358dc1aac6948fde812703"
+        },
+        {
+          "path": "java/lang/security/do-privileged-use.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "04f6692f4d81104b19d6ee6fd1ac640e4eda31e753c4e9947b2c022d3e3fc667"
+        },
+        {
+          "path": "java/lang/security/httpservlet-path-traversal.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "b80ab0816edf64337c2699bad25fe4a71b1c223f51e8eeebc3c2722ad021ae1e"
+        },
+        {
+          "path": "java/lang/security/insecure-jms-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "5cc32a5221c02f0b1f75228f54e2670fb9e0b94c091416a47ce44669e4c4d5c6"
+        },
+        {
+          "path": "java/lang/security/jackson-unsafe-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a84428cbbcc4e4761f382e959cc4fe761ebeb2c27ce251b457bf46253e35bd72"
+        },
+        {
+          "path": "java/lang/security/java-pattern-from-string-parameter.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1d9ca2d2c8f48f8e8178c0541f75d77cb38367fa7fe27def93883a8bc7c04495"
+        },
+        {
+          "path": "java/lang/security/servletresponse-writer-xss.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "15bd86d8dccd2680d4035d27e95ed34d2512ba863812a0bd44ca0adbdd66fa1c"
+        },
+        {
+          "path": "java/lang/security/use-snakeyaml-constructor.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "78107010bf3ba6725311a12486620974f8c6bc1c663e1e55f96205da74371c18"
+        },
+        {
+          "path": "java/lang/security/xmlinputfactory-external-entities-enabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a3cf33989b9533703d0e3de12ea177382eff6c62471ac279492ce4375302476e"
+        },
+        {
+          "path": "java/lang/security/xmlinputfactory-possible-xxe.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7c370eb3ba6bb3977e68b2fb0d6bd4e92187d8a17c71f0f4750c36f5d4ef884f"
+        },
+        {
+          "path": "java/mongodb/security/injection/audit/mongodb-nosqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "1a8b5507c8489d291fd428c9064270cd1b60236dcaead14fcfc930f2c2e87d68"
+        },
+        {
+          "path": "java/rmi/security/server-dangerous-class-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "31a3938e9a47df4428c208ec110cd2eb02ce3cf8dc3502b44045ab1c58068b6c"
+        },
+        {
+          "path": "java/rmi/security/server-dangerous-object-deserialization.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "735232a4845f39a85cba9d9ffc59e387294f50c9be1ad7360d2aa37192f524a0"
+        },
+        {
+          "path": "java/servlets/security/cookie-issecure-false.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "90bfba25a3e10b1c3a958eb91585b3673da1bde51553e33839f67cd6f407c2bd"
+        },
+        {
+          "path": "java/servlets/security/cookie-setSecure.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a34515e0034378227e198448c09e2a4097956c892e1e2916e74f26a362f4c4c5"
+        },
+        {
+          "path": "java/servlets/security/security-constraint-http-method.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "453d4ef2bf485845421bb54167281848e3c1005feb575fbb97cb54ba66bac006"
+        },
+        {
+          "path": "java/spring/security/audit/spel-injection.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "12f87ff100bb37c0ceb43632d5ccd4263b67559af1289f0116bf4d77883183cf"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-fully-enabled-yaml.test.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3ee0d45171b6ca1bc40289f2aa10201b577c8b1564fad24ecf68d2964948c365"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-fully-enabled-yaml.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9d359af28339a151b92bf19e4361eecc8200d448852eb2e49341128704a20abd"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-fully-enabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "7f681d6e601fde44571ad86971c73f11ffb0c6c28d44437c495fac489b5d8b15"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-non-health-enabled-yaml.test.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "60ce98f497a7cd2d4b0679c63608269259ffde75c73a46c1a2ad56ed3670b006"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-non-health-enabled-yaml.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "10ffe1b75c5f6837f3d5e7f5e5222e16e6a382cc6673b40d3a02bb05d441198a"
+        },
+        {
+          "path": "java/spring/security/audit/spring-actuator-non-health-enabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "bfe20a918331f45f71d3de983c956fbf2aef8435e4c942263e17b65845d916b7"
+        },
+        {
+          "path": "java/spring/security/audit/spring-csrf-disabled.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "e71c22c4bd945aeed67d0096a54ce9c2367eaba28f187b923e286f716e8253df"
+        },
+        {
+          "path": "java/spring/security/audit/spring-jsp-eval.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "518c80963c9a4c6a2ea63d918e6d9046268a5cdec4c38e94f7d6d1cc0cc6f6e8"
+        },
+        {
+          "path": "java/spring/security/audit/spring-sqli.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "4043946a03f9fa556dea02e1137a03e8dc9cdc1fc0417248143a4623ae6abcf0"
+        },
+        {
+          "path": "java/spring/security/audit/spring-unvalidated-redirect.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "45dc1ef6a2b887e11089a0dc4f90ce0d4fd87a85a6bb8eb4a8634088b6cd022a"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-file-path.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "3c724b2467238c355d41f9ba61097481f535e12f923b12a83664df1ca8994bee"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-html-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "a67e870fcd909505422fcb543d9a37616834b55a0ae9c64a9996d16a90a2dfb4"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-sql-string.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "9493c98155f1a2b6e625eaa723f15dbe52e32cedfb8d96cbb836d1e36b11f0ce"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-system-command.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "de12d7ac6167039ca2acce0ed860694fbeb3c4904112170cfb9f1644d6200d98"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-url-host.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "56e7b17126fd37b46930ca896a3bae6237c9efb3f0fd819ab851579897b4f348"
+        },
+        {
+          "path": "java/spring/security/unrestricted-request-mapping.yaml",
+          "origin": "semgrep-rules",
+          "sha256": "473023a58cfbb7f33f47c9b575ee1fc155939c3a203f36b88f50a33673399fc1"
+        },
+        {
+          "path": "supplement/gitlab/java/xml/rule-XmlDecoder.yml",
+          "origin": "gitlab",
+          "upstream_path": "java/xml/rule-XmlDecoder.yml",
+          "license": "MIT",
+          "sha256": "4acabd60252b9c8e3cd88db36d82fee5f00e996cdd67e013c0fabdd79f167e77"
+        },
+        {
+          "path": "supplement/gitlab/java/cors/rule-PermissiveCORSInjection.yml",
+          "origin": "gitlab",
+          "upstream_path": "java/cors/rule-PermissiveCORSInjection.yml",
+          "license": "MIT",
+          "sha256": "c92bd81dcef0007d36dde4d887ce718f65a1c82696596daff41d8d6d7408086b"
+        },
+        {
+          "path": "supplement/gitlab/java/xml/rule-XsltTransform.yml",
+          "origin": "gitlab",
+          "upstream_path": "java/xml/rule-XsltTransform.yml",
+          "license": "MIT",
+          "sha256": "5f1ded353b3d861105bacaf1f1923fff16aed2b980c092d1791d398da13835c1"
+        },
+        {
+          "path": "supplement/trailofbits/jvm/mongo-hostname-verification-disabled.yaml",
+          "origin": "trailofbits",
+          "upstream_path": "jvm/mongo-hostname-verification-disabled.yaml",
+          "license": "AGPL-3.0",
+          "sha256": "1e69c14e12cdb32026c5e6305ec76b0f25d403b6286439d8450f02e4f48ca703"
+        }
+      ],
+      "notice": "EXPERIMENT ONLY: current SRL + three MIT rules + one AGPL3 rule; known additional FPs; not active in SecureCode or GitLab"
+    }
+  },
+  "targeted_expected": [
+    {
+      "file": "MongoBad.java",
+      "cwe": "295",
+      "unsafe": true,
+      "scope": "Disabling Mongo hostname verification"
+    },
+    {
+      "file": "MongoGood.java",
+      "cwe": "295",
+      "unsafe": false,
+      "scope": "Hostname verification remains enabled"
+    },
+    {
+      "file": "VerifierBad.java",
+      "cwe": "295",
+      "unsafe": true,
+      "scope": "HostnameVerifier behaviour only"
+    },
+    {
+      "file": "VerifierGood.java",
+      "cwe": "295",
+      "unsafe": false,
+      "scope": "HostnameVerifier behaviour only"
+    },
+    {
+      "file": "DecoderBad.java",
+      "cwe": "502",
+      "unsafe": true,
+      "scope": "Untrusted XMLDecoder deserialization"
+    },
+    {
+      "file": "DecoderGood.java",
+      "cwe": "502",
+      "unsafe": false,
+      "scope": "No deserialization operation; not a global safety claim"
+    },
+    {
+      "file": "ObjectShortBad.java",
+      "cwe": "502",
+      "unsafe": true,
+      "scope": "Unrestricted Java native deserialization from request"
+    },
+    {
+      "file": "ObjectQualifiedBad.java",
+      "cwe": "502",
+      "unsafe": true,
+      "scope": "Unrestricted Java native deserialization from request"
+    },
+    {
+      "file": "ObjectGood.java",
+      "cwe": "502",
+      "unsafe": false,
+      "scope": "No native deserialization"
+    },
+    {
+      "file": "SqlBad.java",
+      "cwe": "89",
+      "unsafe": true,
+      "scope": "SQL value injection, fixed query structure in good variant"
+    },
+    {
+      "file": "SqlGood.java",
+      "cwe": "89",
+      "unsafe": false,
+      "scope": "SQL value injection, fixed query structure in good variant"
+    },
+    {
+      "file": "PathBad.java",
+      "cwe": "22",
+      "unsafe": true,
+      "scope": "User directly controls file path"
+    },
+    {
+      "file": "PathGood.java",
+      "cwe": "22",
+      "unsafe": false,
+      "scope": "No user input in file path"
+    },
+    {
+      "file": "CommandBad.java",
+      "cwe": "78",
+      "unsafe": true,
+      "scope": "Request reaches shell command string"
+    },
+    {
+      "file": "CommandGood.java",
+      "cwe": "78",
+      "unsafe": false,
+      "scope": "Fixed command and arguments"
+    },
+    {
+      "file": "HashBad.java",
+      "cwe": "328",
+      "unsafe": true,
+      "scope": "Weak digest policy only; SHA256 is not a password-storage recommendation"
+    },
+    {
+      "file": "HashGood.java",
+      "cwe": "328",
+      "unsafe": false,
+      "scope": "Weak digest policy only; SHA256 is not a password-storage recommendation"
+    },
+    {
+      "file": "GcAudit.java",
+      "cwe": "audit",
+      "unsafe": false,
+      "scope": "Best-practice audit outside vulnerability metrics"
+    },
+    {
+      "file": "CorsBad.java",
+      "cwe": "942",
+      "unsafe": true,
+      "scope": "Untrusted request value used as allowed CORS origin"
+    },
+    {
+      "file": "CorsGood.java",
+      "cwe": "942",
+      "unsafe": false,
+      "scope": "Fixed trusted origin, this category only"
+    },
+    {
+      "file": "XsltBad.java",
+      "cwe": "91",
+      "unsafe": true,
+      "scope": "Fixture assumes method argument is externally controlled stylesheet path"
+    },
+    {
+      "file": "XsltGood.java",
+      "cwe": "91",
+      "unsafe": false,
+      "scope": "Fixed trusted local stylesheet, this category only"
+    },
+    {
+      "file": "DecoderTrusted.java",
+      "cwe": "502",
+      "unsafe": false,
+      "scope": "All decoder input is a fixed local literal; untrusted deserialization category only"
+    },
+    {
+      "file": "MongoOverwritten.java",
+      "cwe": "295",
+      "unsafe": false,
+      "scope": "Final built settings have hostname validation enabled; intermediate true is overwritten"
+    },
+    {
+      "file": "CorsAllowlisted.java",
+      "cwe": "942",
+      "unsafe": false,
+      "scope": "Exact trusted origin check dominates header assignment"
+    },
+    {
+      "file": "XsltAllowlisted.java",
+      "cwe": "91",
+      "unsafe": false,
+      "scope": "Only trusted.xsl can reach the local stylesheet operation; exact allowlist"
+    }
+  ],
+  "hybrid": {
+    "status": "experimental-review-only",
+    "active": false,
+    "gate_eligible": false,
+    "additions": [
+      {
+        "path": "supplement/gitlab/java/xml/rule-XmlDecoder.yml",
+        "origin": "gitlab",
+        "upstream_path": "java/xml/rule-XmlDecoder.yml",
+        "license": "MIT",
+        "sha256": "4acabd60252b9c8e3cd88db36d82fee5f00e996cdd67e013c0fabdd79f167e77"
+      },
+      {
+        "path": "supplement/gitlab/java/cors/rule-PermissiveCORSInjection.yml",
+        "origin": "gitlab",
+        "upstream_path": "java/cors/rule-PermissiveCORSInjection.yml",
+        "license": "MIT",
+        "sha256": "c92bd81dcef0007d36dde4d887ce718f65a1c82696596daff41d8d6d7408086b"
+      },
+      {
+        "path": "supplement/gitlab/java/xml/rule-XsltTransform.yml",
+        "origin": "gitlab",
+        "upstream_path": "java/xml/rule-XsltTransform.yml",
+        "license": "MIT",
+        "sha256": "5f1ded353b3d861105bacaf1f1923fff16aed2b980c092d1791d398da13835c1"
+      },
+      {
+        "path": "supplement/trailofbits/jvm/mongo-hostname-verification-disabled.yaml",
+        "origin": "trailofbits",
+        "upstream_path": "jvm/mongo-hostname-verification-disabled.yaml",
+        "license": "AGPL-3.0",
+        "sha256": "1e69c14e12cdb32026c5e6305ec76b0f25d403b6286439d8450f02e4f48ca703"
+      }
+    ]
+  },
+  "method": "file+CWE category on OWASP; method-range CWE89 on 180 Juliet cases; target-file+CWE on 25 targeted cases. NOT official OWASP/Juliet scorecard. GitLab WeakMessageDigest CWE327 explicitly mapped to hash. Other-category findings unscored. Author-created targeted set after inspecting packs; not blind holdout. Runtime single run.",
+  "recommendation": "Keep current default. Optional experimental hybrid for review only, not gate: adds targeted detections with additional false positives. No production configuration changed.",
+  "input_hashes": {
+    "source/owasp-benchmark-java-a452b3a/expectedresults-1.2.csv": "1809f6a690c6cf7dd6685df6ebe2eef8fe3ca93d19a7ca0ce45987ca4f5d78e1",
+    "reports/rule-packs-20261124/holdout-expected.json": "602a97dfd676d330d61ceabd9143f27eae156fade96585df7eac799237bd5de3",
+    "reports/multi-project-20261120/juliet-method-score.json": "8b69f0eba8495b3e430d64cffdfb59c0e256c08b0099b0281c69f50f7f941036"
+  }
+}

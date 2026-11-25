@@ -1,0 +1,269 @@
+{
+  "date": "2026-11-20",
+  "status": "withdrawn_after_independent_juliet_validation",
+  "engine": "OpenGrep 2.0.0 intrafile",
+  "patch_id": "jdbc-conservative-map-flow-v1",
+  "rule_path": "java/lang/security/audit/sqli/jdbc-sqli.yaml",
+  "upstream_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "rule_sha256": "ccfb3882da9ee3df628f3e28a777f8526f201069f817145a25b22f174ef0fd07",
+  "catalog_sha256": "733837826554f235dfc982992a6aaec2244532f0d1f91a9c90f4a95fc78f462f",
+  "benchmark": {
+    "before": {
+      "counts": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 307,
+        "tn": 1018
+      },
+      "report_sha256": "d435dfbf4fe7439c88ee78f2eab10a605aad86fff857c3c643c1749915ff08c2",
+      "errors": 0,
+      "scanned_files": 2766
+    },
+    "after": {
+      "counts": {
+        "tp": 1296,
+        "fn": 119,
+        "fp": 291,
+        "tn": 1034
+      },
+      "report_sha256": "62e85b39ce728f63258d368d93fb9e8415629fd01bfe754a13d24031f95c8077",
+      "errors": 0,
+      "scanned_files": 2766
+    }
+  },
+  "removed_fp_cases": [
+    "BenchmarkTest00105",
+    "BenchmarkTest00113",
+    "BenchmarkTest00114",
+    "BenchmarkTest00343",
+    "BenchmarkTest00344",
+    "BenchmarkTest00436",
+    "BenchmarkTest00437",
+    "BenchmarkTest00440",
+    "BenchmarkTest00513",
+    "BenchmarkTest00514",
+    "BenchmarkTest00517",
+    "BenchmarkTest00519",
+    "BenchmarkTest00601",
+    "BenchmarkTest00605",
+    "BenchmarkTest00680",
+    "BenchmarkTest00851"
+  ],
+  "lost_tp_cases": [],
+  "added_fp_cases": [],
+  "noise_grouping": {
+    "method": "Heuristic grouping, not proof of semantics",
+    "groups": {
+      "constant_ternary": [
+        "BenchmarkTest00105",
+        "BenchmarkTest00514",
+        "BenchmarkTest00517",
+        "BenchmarkTest00601",
+        "BenchmarkTest00605",
+        "BenchmarkTest01218",
+        "BenchmarkTest01220",
+        "BenchmarkTest01315",
+        "BenchmarkTest01392",
+        "BenchmarkTest01732",
+        "BenchmarkTest01816",
+        "BenchmarkTest01969",
+        "BenchmarkTest02285",
+        "BenchmarkTest02366",
+        "BenchmarkTest02368",
+        "BenchmarkTest02541",
+        "BenchmarkTest02657"
+      ],
+      "fixed_helper_chain": [
+        "BenchmarkTest00107",
+        "BenchmarkTest00110",
+        "BenchmarkTest00202",
+        "BenchmarkTest00206",
+        "BenchmarkTest01217",
+        "BenchmarkTest01393",
+        "BenchmarkTest01472",
+        "BenchmarkTest01886",
+        "BenchmarkTest02188",
+        "BenchmarkTest02367",
+        "BenchmarkTest02652"
+      ],
+      "map_overwrite": [
+        "BenchmarkTest00113",
+        "BenchmarkTest00440",
+        "BenchmarkTest00513",
+        "BenchmarkTest00519",
+        "BenchmarkTest00680",
+        "BenchmarkTest01219",
+        "BenchmarkTest01815",
+        "BenchmarkTest01819",
+        "BenchmarkTest02095",
+        "BenchmarkTest02097",
+        "BenchmarkTest02648"
+      ],
+      "constant_if": [
+        "BenchmarkTest00114",
+        "BenchmarkTest00343",
+        "BenchmarkTest00344",
+        "BenchmarkTest00436",
+        "BenchmarkTest00437",
+        "BenchmarkTest00602",
+        "BenchmarkTest00851",
+        "BenchmarkTest01092",
+        "BenchmarkTest01095",
+        "BenchmarkTest01216",
+        "BenchmarkTest01629",
+        "BenchmarkTest01817",
+        "BenchmarkTest02093",
+        "BenchmarkTest02098",
+        "BenchmarkTest02365",
+        "BenchmarkTest02456",
+        "BenchmarkTest02740"
+      ],
+      "other": [
+        "BenchmarkTest00205",
+        "BenchmarkTest00682",
+        "BenchmarkTest00772",
+        "BenchmarkTest00773",
+        "BenchmarkTest00774",
+        "BenchmarkTest00937",
+        "BenchmarkTest00938",
+        "BenchmarkTest00939",
+        "BenchmarkTest00940",
+        "BenchmarkTest01012",
+        "BenchmarkTest01096",
+        "BenchmarkTest01098",
+        "BenchmarkTest01310",
+        "BenchmarkTest01628",
+        "BenchmarkTest01729",
+        "BenchmarkTest01818",
+        "BenchmarkTest01820",
+        "BenchmarkTest01885",
+        "BenchmarkTest01973",
+        "BenchmarkTest02185",
+        "BenchmarkTest02283",
+        "BenchmarkTest02544",
+        "BenchmarkTest02546",
+        "BenchmarkTest02738",
+        "BenchmarkTest02739"
+      ]
+    }
+  },
+  "own_regressions": {
+    "counts": {
+      "tp": 26,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2
+    },
+    "suites": [
+      {
+        "name": "jdbc-map-flow",
+        "counts": {
+          "tp": 26,
+          "fn": 0,
+          "fp": 0,
+          "tn": 2
+        },
+        "assessment": {
+          "counts": {
+            "tp": 26,
+            "fn": 0,
+            "fp": 0,
+            "tn": 2
+          },
+          "known_misses": [],
+          "unexpected_misses": [],
+          "false_positives": [],
+          "failed": false,
+          "status": "passed"
+        },
+        "report_sha256": "3b5c0ff8ec6d4695a82444388e2ac1f9687d7afe8226ecaf71e6440221884ef4",
+        "fixture_sha256": {
+          "SafeMapSelection.java": "70c94ab354bc2d05874bc25d0e8566fe0f73df9f9259172d8d5c90d88ccfeb75",
+          "SafeOverwrite.java": "85266bc702b613abb6dbec6a57881a62b6f6a581b82e3d5bc4788478e3eb25aa",
+          "UnsafeAlias.java": "41661d6cdedd1429638f1c26e005baf8250fd6b84abd3af739f8ee3b7edc84f8",
+          "UnsafeAliasMutation.java": "c1e9e01cbecd3d332bb006086a63c5031c1ae49a378366a57b8e13680503e19f",
+          "UnsafeArraySource.java": "cffe33bedad75239e294c4d75851cf63df813c3a503b0078d8d4aa943881358b",
+          "UnsafeBuilder.java": "8753a4bd2a8668c6beb335a74e8ceeee32d1b221d18a1800f2ff3eb238e6b7ec",
+          "UnsafeConstructorSubclass.java": "d57aeff2a6271b8f1c7e8f970a14947a6c2fa6eb70b517da9a253d5757f6cfc8",
+          "UnsafeDirect.java": "2316f2f47c72165eb206c2dbca161856f90d42c9b20c84f909d4aa3eb47a8203",
+          "UnsafeDuplicateKey.java": "183fbcd2173b5cbdd3ab0182268d0a9620b4a599c49c236056f2685a5ade1392",
+          "UnsafeDynamicKey.java": "ffc587f4bc20392a3333352f5a944aeea90598e5d677a5f767b427a8be904f69",
+          "UnsafeEscapedKey.java": "333aab4570c36a75a08a46eb43f20f29a2a7935866f5911532bb2f7484f6fe55",
+          "UnsafeExternalField.java": "84a0e8a13c8ba97de9415a2398a770497dae058085b488acda5575e85f9dc86e",
+          "UnsafeFieldSource.java": "abb02d9e5e1a3f05389b7aed3bcd0cb7100ac95b88724154b56610cba0e92da7",
+          "UnsafeFormat.java": "1a21cce1dc7226ba6e821d4b77a6793b3639ebeae020a314e9884399c2c9df94",
+          "UnsafeInitializedField.java": "1e248561e63a28227dd6070ec2ce4d8b8ee45f41efa6e82a93ecc688bc1a31b6",
+          "UnsafeLaterOverwrite.java": "36e308814a8c3b19228fa9c491fff0247c29ab7cb0c7b8481fdc8d0f08fe7f3b",
+          "UnsafeLaterValueChange.java": "67e20b5765c338d23a3207512bb15cbedf8128eeb224dde1259c40f038a58482",
+          "UnsafeMap.java": "e3d76b79595b8b3f6856b525596a929d4149c2cb30b97d415c82a931e17d1646",
+          "UnsafeMutationBeforeSafeRead.java": "efbb512cd5698fa32ae34e9999b608fc782bd51aeb0ca4ef3cb2bb519276c5ea",
+          "UnsafeObjectParameter.java": "a5f0242cfb7ce9a4e9d13164899383ce21fe4cd21a18916b97be39513390d56e",
+          "UnsafePackageParameter.java": "ca44041d77f7b756f0938149e0dd1d81f194d0a092a9564368780cad009bf512",
+          "UnsafePrivateParameter.java": "ac7e4f2b54c6effa4e7bc3325fce9c86268da4dd63f6687ac73fb3c58a767a63",
+          "UnsafeReassignResult.java": "2eb799f3a0cfdb514c3829c91e1c977bbf2ce3780197dcbe400501b96f239dec",
+          "UnsafeSecondReadAfterMutation.java": "87f7b2ea2af8c9a361bad38bbc7ffc0ccaba46ee8080aef6fad3a00b36ef7f34",
+          "UnsafeSelectedKey.java": "5cd96f714fca331b26847940ceeed9f0c8373b612f03292d1947e0e544edb975",
+          "UnsafeSideEffectValue.java": "9d528ad4976c79bce167c0360c1ef102831a154195035c595a16aa79e8e44624",
+          "UnsafeThirdOverwrite.java": "416145f82a5d6b64049983b2a7bc059ed0ab22cbd35e310ba139798e7832257c",
+          "UnsafeUnknownSource.java": "265086451e17300a19f6315177db7b0cdf598bb977bf6c17999fe12176906dc9",
+          "expected.json": "68cfa2f320e5bb05b1f53b57a7516c64e33e937560624f197ab83bc1c306a492"
+        }
+      }
+    ],
+    "upstream_checks": 0,
+    "rule_sha256": "ccfb3882da9ee3df628f3e28a777f8526f201069f817145a25b22f174ef0fd07",
+    "upstream_report_sha256": null,
+    "upstream_fixture_status": "not_pinned"
+  },
+  "previous_known_misses": 4,
+  "projects": {
+    "fineract": {
+      "before": {
+        "findings": 0,
+        "errors": 0,
+        "scanned_files": 7253,
+        "report_sha256": "fe37a5b58cf1680ebb899d3622214c966fdcc711e960594cfaabe872b0038768",
+        "scope": "Only jdbc-sqli; not a complete project security assessment"
+      },
+      "after": {
+        "findings": 0,
+        "errors": 0,
+        "scanned_files": 7253,
+        "report_sha256": "fe37a5b58cf1680ebb899d3622214c966fdcc711e960594cfaabe872b0038768",
+        "scope": "Only jdbc-sqli; not a complete project security assessment"
+      }
+    },
+    "teeth": {
+      "before": {
+        "findings": 0,
+        "errors": 0,
+        "scanned_files": 562,
+        "report_sha256": "f40359a3b47c4cdf48df650421a52805920e36b592a34906f9839a2708961c62",
+        "scope": "Only jdbc-sqli; not a complete project security assessment"
+      },
+      "after": {
+        "findings": 0,
+        "errors": 0,
+        "scanned_files": 562,
+        "report_sha256": "f40359a3b47c4cdf48df650421a52805920e36b592a34906f9839a2708961c62",
+        "scope": "Only jdbc-sqli; not a complete project security assessment"
+      }
+    }
+  },
+  "unit_tests": {
+    "total": 174,
+    "status": "passed"
+  },
+  "scope": "Portable Java rule amendment. No project/file/class name exclusions. Local working tree only; no GitHub/GitLab publication.",
+  "limitations": [
+    "Finite benchmark and holdouts; no guarantee of zero new misses on arbitrary code.",
+    "Original two safe holdout cases (map-key and fixed helper) outside the proven shape still signal.",
+    "No pinned upstream author fixture for this amendment; explicitly reported as not_pinned."
+  ],
+  "withdrawal": {
+    "date": "2026-11-20",
+    "additional_bad_methods_missed": 21,
+    "report": "five-project-java-evaluation-2026-11-20.json",
+    "production_lock_contains_patch": false
+  }
+}

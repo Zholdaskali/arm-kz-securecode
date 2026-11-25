@@ -1,5 +1,5 @@
 """Локальное opt-in сравнение на собственном compile-only fixture; не оценка prod-готовности.
-Подготовка закреплённых инструментов: docs/java-analyzer-comparison.md.
+Подготовка закреплённых инструментов: docs/archive/java-analyzer-comparison.md.
 """
 import argparse
 from datetime import datetime, timezone

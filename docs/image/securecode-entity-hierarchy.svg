@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="2220" viewBox="0 0 2600 2220">
+<rect width="2600" height="2220" fill="#f3f6fc"/>
+<text x="80" y="77" fill="#2563eb" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">AFM SecureCode · сущности и область решений</text>
+<text x="80" y="158" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="53" font-weight="700">Одна история проверок — три способа разбора</text>
+<text x="80" y="215" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="30" font-weight="400">Карточки помогают организовать работу. Сигналы и CVE сохраняют доказательства.</text>
+<rect x="80" y="260" width="780" height="190" rx="20" fill="#eaf1ff" stroke="#d7e1ef" stroke-width="2"/><rect x="80" y="260" width="8" height="190" fill="#2563eb"/>
+<text x="110" y="314" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">ПРОЕКТ</text>
+<text x="110" y="359" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Репозиторий · команда · ветка.</text>
+<text x="110" y="396" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Собственная область отчётности.</text>
+<rect x="910" y="260" width="780" height="190" rx="20" fill="#eaf1ff" stroke="#d7e1ef" stroke-width="2"/><rect x="910" y="260" width="8" height="190" fill="#2563eb"/>
+<text x="940" y="314" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">КОММИТ</text>
+<text x="940" y="359" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">SHA · автор Git · версия исходников.</text>
+<text x="940" y="396" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">На один коммит бывает несколько запусков.</text>
+<rect x="1740" y="260" width="780" height="190" rx="20" fill="#eaf1ff" stroke="#d7e1ef" stroke-width="2"/><rect x="1740" y="260" width="8" height="190" fill="#2563eb"/>
+<text x="1770" y="314" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">ЗАПУСК ПРОВЕРКИ</text>
+<text x="1770" y="359" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Run ID · время · профиль · версия правил.</text>
+<text x="1770" y="396" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Отдельный сохранённый отчёт запуска.</text>
+<polyline points="860,355 910,355" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="910,355 896,346 896,364" fill="#7890b2"/>
+<polyline points="1690,355 1740,355" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="1740,355 1726,346 1726,364" fill="#7890b2"/>
+<polyline points="2130,450 2130,545 470,545 470,610" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="470,610 461,596 479,596" fill="#7890b2"/>
+<polyline points="1300,545 1300,610" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="1300,610 1291,596 1309,596" fill="#7890b2"/>
+<polyline points="2130,545 2130,610" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="2130,610 2121,596 2139,596" fill="#7890b2"/>
+<text x="80" y="514" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="400">Инструменты работают параллельно; результаты привязаны к конкретному запуску.</text>
+<rect x="80" y="610" width="780" height="145" rx="20" fill="white" stroke="#d7e1ef" stroke-width="2"/><rect x="80" y="610" width="8" height="145" fill="#2563eb"/>
+<text x="110" y="664" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">OpenGrep · SAST</text>
+<text x="110" y="709" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Сигналы по исходному коду.</text>
+<rect x="910" y="610" width="780" height="145" rx="20" fill="white" stroke="#d7e1ef" stroke-width="2"/><rect x="910" y="610" width="8" height="145" fill="#7c3aed"/>
+<text x="940" y="664" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">Trivy · SCA</text>
+<text x="940" y="709" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Компонент + версия + известная CVE.</text>
+<rect x="1740" y="610" width="780" height="145" rx="20" fill="white" stroke="#d7e1ef" stroke-width="2"/><rect x="1740" y="610" width="8" height="145" fill="#b45309"/>
+<text x="1770" y="664" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">Gitleaks · Secrets</text>
+<text x="1770" y="709" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Возможные ключи и токены.</text>
+<polyline points="470,755 470,810" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="470,810 461,796 479,796" fill="#7890b2"/>
+<polyline points="1300,755 1300,810" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="1300,810 1291,796 1309,796" fill="#7890b2"/>
+<polyline points="2130,755 2130,810" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="2130,810 2121,796 2139,796" fill="#7890b2"/>
+<rect x="80" y="810" width="780" height="365" rx="20" fill="#fff8e6" stroke="#d7e1ef" stroke-width="2"/><rect x="80" y="810" width="8" height="365" fill="#d6a129"/>
+<text x="110" y="864" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">КАРТОЧКА КАТЕГОРИИ</text>
+<text x="110" y="909" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Например: SQL-инъекция · CWE-89.</text>
+<text x="110" y="946" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Внутри — 4 отдельных случая:</text>
+<text x="110" y="983" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">SQL-01: поиск клиента</text>
+<text x="110" y="1020" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">SQL-02: поиск заказа</text>
+<text x="110" y="1057" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">SQL-03: выгрузка счетов</text>
+<text x="110" y="1094" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">SQL-04: журнал событий</text>
+<text x="110" y="1131" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">У каждого — свои сигналы и правила.</text>
+<rect x="910" y="810" width="780" height="365" rx="20" fill="#f4efff" stroke="#d7e1ef" stroke-width="2"/><rect x="910" y="810" width="8" height="365" fill="#7c3aed"/>
+<text x="940" y="864" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">КАРТОЧКА КОМПОНЕНТА</text>
+<text x="940" y="909" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Например: jackson-databind 2.9.9.</text>
+<text x="940" y="946" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Ключ: проект + экосистема + полное имя</text>
+<text x="940" y="983" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">компонента + версия; ветки разделены.</text>
+<text x="940" y="1020" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Внутри: 59 CVE и места использования.</text>
+<text x="940" y="1057" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Одна задача обновления, много CVE.</text>
+<text x="940" y="1094" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">В демо: 8 компонентов → 80 CVE.</text>
+<text x="940" y="1131" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">80 CVE ≠ 80 задач обновления.</text>
+<rect x="1740" y="810" width="780" height="365" rx="20" fill="#fff7ed" stroke="#d7e1ef" stroke-width="2"/><rect x="1740" y="810" width="8" height="365" fill="#b45309"/>
+<text x="1770" y="864" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">ЗАПИСИ ПО СЕКРЕТАМ</text>
+<text x="1770" y="909" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Отдельные записи по правилу и месту.</text>
+<text x="1770" y="946" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Разные ключи не разрешаются вместе.</text>
+<text x="1770" y="983" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">В демо: 7 сигналов для 6 сервисов.</text>
+<text x="1770" y="1020" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">GitHub · GitLab · AWS · Slack</text>
+<text x="1770" y="1057" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Stripe · SendGrid</text>
+<text x="1770" y="1094" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Все учебные ключи искусственные.</text>
+<text x="1770" y="1131" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Значения в отчётах замаскированы.</text>
+<polyline points="470,1175 470,1230" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="470,1230 461,1216 479,1216" fill="#7890b2"/>
+<polyline points="1300,1175 1300,1230" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="1300,1230 1291,1216 1309,1216" fill="#7890b2"/>
+<polyline points="2130,1175 2130,1230" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="2130,1230 2121,1216 2139,1216" fill="#7890b2"/>
+<rect x="80" y="1230" width="780" height="310" rx="20" fill="#edf8f3" stroke="#d7e1ef" stroke-width="2"/><rect x="80" y="1230" width="8" height="310" fill="#16845d"/>
+<text x="110" y="1280" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="700">РЕШЕНИЕ КОНКРЕТНОГО СЛУЧАЯ</text>
+<text x="110" y="1329" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Фрагмент + правила + контекст.</text>
+<text x="110" y="1366" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Решение одного места не разрешает другие.</text>
+<text x="110" y="1403" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Изменился снимок контекста —</text>
+<text x="110" y="1440" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">нужен повторный разбор.</text>
+<text x="110" y="1477" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Категория не имеет общего разрешения.</text>
+<rect x="910" y="1230" width="780" height="310" rx="20" fill="#edf8f3" stroke="#d7e1ef" stroke-width="2"/><rect x="910" y="1230" width="8" height="310" fill="#16845d"/>
+<text x="940" y="1280" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="700">РЕШЕНИЕ ПО CVE И МЕСТУ</text>
+<text x="940" y="1329" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">У каждой CVE и места — своё решение.</text>
+<text x="940" y="1366" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Неприменимость одной CVE</text>
+<text x="940" y="1403" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">не разрешает остальные.</text>
+<text x="940" y="1440" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Выбор версии → обновление → проверка.</text>
+<text x="940" y="1477" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Переноса решений между SCA-запусками</text>
+<text x="940" y="1514" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">пока нет. Общего разрешения компонента нет.</text>
+<rect x="1740" y="1230" width="780" height="310" rx="20" fill="#edf8f3" stroke="#d7e1ef" stroke-width="2"/><rect x="1740" y="1230" width="8" height="310" fill="#16845d"/>
+<text x="1770" y="1280" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="700">РЕШЕНИЕ ПО ОТДЕЛЬНОЙ ЗАПИСИ</text>
+<text x="1770" y="1329" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Проверить назначение и применимость.</text>
+<text x="1770" y="1366" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Действующий секрет требует устранения</text>
+<text x="1770" y="1403" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">утечки и отзыва / ротации ключа.</text>
+<text x="1770" y="1440" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Решение не переносится автоматически</text>
+<text x="1770" y="1477" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">на следующие Secrets-проверки.</text>
+<polyline points="470,1540 470,1610 1300,1610 1300,1670" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="1300,1670 1291,1656 1309,1656" fill="#7890b2"/>
+<polyline points="1300,1540 1300,1610 1300,1610 1300,1670" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="1300,1670 1291,1656 1309,1656" fill="#7890b2"/>
+<polyline points="2130,1540 2130,1610 1300,1610 1300,1670" fill="none" stroke="#7890b2" stroke-width="5"/>
+<polygon points="1300,1670 1291,1656 1309,1656" fill="#7890b2"/>
+<rect x="80" y="1670" width="2440" height="255" rx="20" fill="#eaf1ff" stroke="#d7e1ef" stroke-width="2"/><rect x="80" y="1670" width="8" height="255" fill="#2563eb"/>
+<text x="110" y="1724" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="32" font-weight="700">ЧЕРНОВИК ОТЧЁТА ДЛЯ ТИМЛИДА</text>
+<text x="110" y="1769" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Проект → коммит → запуск → инструменты → сигналы → карточки → отдельные решения.</text>
+<text x="110" y="1806" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Раздельные показатели: случаи SAST, компоненты SCA, связанные CVE, секреты и места использования.</text>
+<text x="110" y="1843" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Автор решения · обоснование · доказательства · срок временного принятия риска.</text>
+<text x="110" y="1880" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="400">Тимлид проверяет и оформляет решение сам. Зелёный pipeline не является его подписью.</text>
+<text x="95" y="2009" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="34" font-weight="700">Почему разделяем</text>
+<text x="95" y="2058" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="400">История запусков не раздувает текущую очередь. Обновление библиотеки объединяет работу, но не решения по CVE.</text>
+<text x="95" y="2103" fill="#1b2d4c" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="400">Одно разрешение не скрывает другие опасные места. У каждого числа понятны единица, область и источник.</text>
+<text x="95" y="2177" fill="#94611a" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="700">Сигнал не доказывает уязвимость. Автоматическое разрешение merge по решениям Dojo пока не подключено.</text>
+</svg>
