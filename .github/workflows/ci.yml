@@ -49,7 +49,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Prepare Trivy vulnerability database
-        run: LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --rm -T trivy image --download-db-only --cache-dir /cache
+        run: |
+          export LOCAL_UID=$(id -u) LOCAL_GID=$(id -g)
+          docker compose run --rm -T --no-deps trivy-cache-init
+          docker compose run --rm -T --no-deps trivy-db-update
       - run: python3 scripts/setup_opengrep.py
       - run: python3 scripts/setup_community_rules.py
       - run: python3 scripts/self_test.py

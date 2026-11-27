@@ -83,7 +83,10 @@ jobs:
       - name: Prepare Trivy vulnerability database
         if: inputs.scan-profile == 'full'
         working-directory: securecode
-        run: LOCAL_UID=$(id -u) LOCAL_GID=$(id -g) docker compose run --rm -T trivy image --download-db-only --cache-dir /cache
+        run: |
+          export LOCAL_UID=$(id -u) LOCAL_GID=$(id -g)
+          docker compose run --rm -T --no-deps trivy-cache-init
+          docker compose run --rm -T --no-deps trivy-db-update
       - name: Install pinned OpenGrep and Community rules
         working-directory: securecode
         run: |

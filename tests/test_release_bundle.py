@@ -1,12 +1,9 @@
-import importlib.util
 import pathlib
 import tempfile
 import unittest
 import tarfile
 
-spec = importlib.util.spec_from_file_location('release_bundle', pathlib.Path(__file__).parents[1] / 'scripts/release_bundle.py')
-release = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(release)
+from securecode.delivery import release_bundle as release
 
 
 class ReleaseTests(unittest.TestCase):
@@ -15,14 +12,15 @@ class ReleaseTests(unittest.TestCase):
             root = pathlib.Path(tmp)
             for name in ('scripts/scan.sh', 'infra/ui/new.html', 'infra/.state/token',
                          'infra/.env', 'rules/community/rule.yaml', 'reports/raw.json',
-                         'source/app.java', 'scripts/__pycache__/x.pyc'):
+                         'source/app.java', 'scripts/__pycache__/x.pyc',
+                         'rules/README.md', 'STRUCTURE.md'):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(name)
             first = release.build(root, root / 'a.tar.gz')
             release.build(root, root / 'b.tar.gz')
             self.assertEqual((root / 'a.tar.gz').read_bytes(), (root / 'b.tar.gz').read_bytes())
-            self.assertEqual(set(first['files']), {'scripts/scan.sh', 'infra/ui/new.html'})
+            self.assertEqual(set(first['files']), {'scripts/scan.sh', 'infra/ui/new.html', 'rules/README.md', 'STRUCTURE.md'})
             self.assertEqual(release.verify(root / 'a.tar.gz'), first)
 
     def test_symlink_is_rejected(self):

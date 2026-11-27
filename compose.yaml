@@ -47,8 +47,33 @@ services:
   trivy:
     <<: *common
     user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    network_mode: none
     environment:
       HOME: /tmp
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        for db in db java-db; do
+          metadata="/cache/$$db/metadata.json"
+          if [ "$$db" = java-db ] && [ ! -e "$$metadata" ]; then
+            continue
+          fi
+          if [ ! -r "$$metadata" ]; then
+            echo "Missing Trivy metadata: $$db" >&2
+            exit 20
+          fi
+          updated=$$(sed -n 's/.*"UpdatedAt"[[:space:]]*:[[:space:]]*"\([0-9-]*\)T\([0-9:]*\)[.0-9]*Z".*/\1 \2/p' "$$metadata")
+          [ -n "$$updated" ] || exit 20
+          timestamp=$$(date -u -d "$$updated" +%s 2>/dev/null) || exit 20
+          now=$$(date -u +%s)
+          if [ "$$timestamp" -gt "$$now" ] || [ "$$((now - timestamp))" -gt 172800 ]; then
+            echo "Trivy database timestamp outside the 48-hour window: $$db" >&2
+            exit 21
+          fi
+        done
+        exec trivy "$$@"
+      - trivy-offline
     depends_on:
       trivy-cache-init:
         condition: service_completed_successfully
@@ -62,7 +87,19 @@ services:
           create_host_path: false
       - ${REPORTS_DIR:-./reports}:/reports
       - trivy-cache:/cache
-    command: [fs, --scanners, vuln, --exit-code, "0", --cache-dir, /cache, --format, json, --output, /reports/trivy.json, /src]
+    command: [fs, --scanners, vuln, --exit-code, "0", --cache-dir, /cache, --skip-db-update, --skip-java-db-update, --offline-scan, --skip-version-check, --format, json, --output, /reports/trivy.json, /src]
+  trivy-db-update:
+    <<: *common
+    profiles: [maintenance]
+    image: aquasec/trivy:0.69.3@sha256:bcc376de8d77cfe086a917230e818dc9f8528e3c852f7b1aff648949b6258d1c
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: /tmp
+      TRIVY_DB_REPOSITORY: "${TRIVY_DB_REPOSITORY:-mirror.gcr.io/aquasec/trivy-db:2}"
+      TRIVY_JAVA_DB_REPOSITORY: "${TRIVY_JAVA_DB_REPOSITORY:-mirror.gcr.io/aquasec/trivy-java-db:1}"
+    volumes:
+      - trivy-cache:/cache
+    command: [image, --cache-dir, /cache, --download-db-only, --skip-version-check]
   gitleaks:
     <<: *common
     image: zricethezav/gitleaks:v8.30.0@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9

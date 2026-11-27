@@ -16,6 +16,7 @@ class ScanScriptTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             p = Path(folder)
             shutil.copytree(ROOT / 'scripts', p / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
+            shutil.copytree(ROOT / 'securecode', p / 'securecode', ignore=shutil.ignore_patterns('__pycache__'))
             (p / 'rules/community/java').mkdir(parents=True)
             (p / 'rules/community/java/test.yaml').write_text('rules: []')
             (p / 'config').mkdir()

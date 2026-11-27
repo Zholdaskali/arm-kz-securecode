@@ -21,6 +21,8 @@ SCANNER_COLORS = {
     'sca': '#7c3aed',
     'secrets': '#e05252',
     'findsecbugs': '#0f9f8f',
+    'dast': '#0891b2',
+    'context': '#a16207',
     'other': '#64748b',
 }
 COVERAGE_COLORS = {

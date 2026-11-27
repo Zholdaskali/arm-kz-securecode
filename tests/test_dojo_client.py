@@ -36,3 +36,9 @@ class DojoClientTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             worker.join()
+
+class UploadNameTests(unittest.TestCase):
+    def test_unsafe_upload_filename_is_rejected_before_network(self):
+        from dojo_client import Client
+        client=Client('http://127.0.0.1:8088','synthetic-token')
+        with self.assertRaises(ValueError):client.request('import-scan/','POST',{},upload=b'<xml/>',upload_name='x\r\nBad: header')
