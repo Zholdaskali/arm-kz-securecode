@@ -25,7 +25,7 @@ controls/                       Матрица требований КЗ, не �
 analyzers/java/                 Дополнительный Java-анализатор
 ci/                             Шаблоны подключения GitLab/GitHub
 infra/defectdojo/                Compose, настройки, собственные Django views/templates
-lab/                            Демонстрационные приложения и локальное окружение
+lab/                            Локальное окружение GitLab и исторические тестовые фрагменты
 examples/                       Минимальные примеры входных проектов
 scripts/                        Стабильные старые команды; логики здесь больше нет
 tests/                         Регрессии, безопасные/опасные fixtures, live checks
@@ -64,7 +64,7 @@ flowchart LR
 | Импорт и API Dojo | `integrations/defectdojo/dojo_import.py`, `dojo_client.py` |
 | Кнопки, страницы, стили Dojo | `infra/defectdojo/ui/`; это отдельное Django-окружение |
 | Файлы правил OpenGrep, база Trivy и правила Gitleaks | [Правила и базы сканеров](rules/README.md) |
-| Демо для выступления | `lab/security-demo/README.md` |
+| Деплой на сервер | `docs/07-server-deployment.md` |
 | Запуск GitLab/Runner | `lab/local-gitlab/README.md` |
 | Проверку результатов правил | `quality/`, `tests/`, `docs/archive/benchmarks/` |
 

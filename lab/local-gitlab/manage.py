@@ -195,11 +195,7 @@ def main(argv=None):
         return 0
     try:
         if (STATE / 'controlled-demo.json').exists() and args.command != 'test':
-            commands={'start':'start','demo':'scan','results':'results','status':'results','stop':'stop'}
-            if args.command not in commands:
-                raise RuntimeError('Активна новая демонстрация. Используйте python3 lab/security-demo/manage.py start|scan|results|stop; старое развёртывание Django отключено.')
-            subprocess.run([sys.executable,str(ROOT/'lab/security-demo/manage.py'),commands[args.command]],check=True)
-            return 0
+            raise RuntimeError('Старая демонстрация удалена. Для сервисов используйте python3 scripts/server.py up|status|stop; CI подключайте по docs/07-server-deployment.md.')
         if args.command == 'setup':
             print('Первичная настройка: загружает GitLab, Runner и исходники Django. Зависимости Django не устанавливаются.', flush=True)
             subprocess.run([sys.executable, str(HERE / 'setup.py')], check=True)

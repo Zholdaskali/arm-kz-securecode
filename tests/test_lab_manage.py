@@ -141,10 +141,9 @@ class LabCommandsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.object(m,'STATE',Path(d)):
             (Path(d)/'controlled-demo.json').write_text('{}')
             with patch.object(m.subprocess,'run') as run,patch.object(m,'launch') as legacy:
-                self.assertEqual(m.main(['demo']),0)
+                self.assertEqual(m.main(['demo']),1)
                 legacy.assert_not_called()
-                self.assertEqual(run.call_args[0][0][-1],'scan')
-                self.assertIn('security-demo',run.call_args[0][0][-2])
+                run.assert_not_called()
 
 
 if __name__ == '__main__':

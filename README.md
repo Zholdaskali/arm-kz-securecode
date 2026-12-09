@@ -120,7 +120,7 @@ Trivy проверяет наличие метаданных и корректн
 ## Дополнительные материалы
 
 - [Структура репозитория](STRUCTURE.md) и [архитектура](docs/03-capabilities-and-architecture.md).
-- [Подробный runbook](docs/05-runbook.md), [демонстрационный стенд](lab/security-demo/README.md) и [ограничения](docs/04-limitations-and-roadmap.md).
+- [Подробный runbook](docs/05-runbook.md) и [ограничения](docs/04-limitations-and-roadmap.md).
 - [История](docs/01-history.md), [измерения](docs/02-tools-and-evidence.md), [архив](docs/archive/README.md) и [материалы защиты](docs/defense/README.md).
 
 ## Поставка через Docker Hub
