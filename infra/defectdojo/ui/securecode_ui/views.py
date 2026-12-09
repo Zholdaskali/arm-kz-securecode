@@ -36,7 +36,6 @@ SCANNER_LABELS = {
     "sca": "Trivy / SCA",
     "secrets": "Gitleaks / Secrets",
     "findsecbugs": "FindSecBugs",
-    "dast": "ZAP / DAST",
     "context": "SecureCode / API policies",
     "other": "Другие сканеры",
 }
@@ -184,8 +183,6 @@ def _scanner(test):
     value = f"{test.scan_type or ''} {test.title or ''}".lower()
     if "securecode-context" in value:
         key = "context"
-    elif "zap scan" in value or "dast-" in value:
-        key = "dast"
     elif "findsecbugs" in value:
         key = "findsecbugs"
     elif "semgrep" in value or "opengrep" in value:

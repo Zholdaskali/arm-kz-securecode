@@ -11,7 +11,6 @@
 | Правила | `test_community_*.py`, `community-regressions/` |
 | Отчёты | `test_render_report.py`, `test_project_assessment.py` |
 | Интеграции | `test_dojo_*.py`, `test_ci_publish.py` |
-| DAST | `test_dast.py` |
 
 `live_*.py` требуют реального окружения и не входят в unittest discovery. Папки с Java/Python/JS-примерами — намеренные безопасные и опасные fixtures, их нельзя удалять как неиспользуемые production-файлы.
 
