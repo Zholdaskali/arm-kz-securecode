@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-08",
+  "target": {
+    "project_id": 5,
+    "upstream_commit": "15c65a8959bc67e2871da9cac259598b2186cc2c",
+    "ci_commit": "8008ac2a1eadfd288a4b91271a4663072fdce071",
+    "files": 8704,
+    "java_files": 7252,
+    "source_bytes": 101620107,
+    "upstream_url": "https://github.com/apache/fineract",
+    "build_executed": false,
+    "git_history": "source snapshot without upstream history; local CI added",
+    "java_lines": 962931,
+    "src_main_java_files": 5539,
+    "src_test_java_files": 1711
+  },
+  "pipeline": {
+    "id": 73,
+    "sha": "8008ac2a1eadfd288a4b91271a4663072fdce071",
+    "status": "failed",
+    "web_url": "http://127.0.0.1:8929/root/fineract-resource-pilot/-/pipelines/73",
+    "duration": 113,
+    "queued_duration": 1,
+    "started_at": "2026-12-08T06:59:32.928Z",
+    "finished_at": "2026-12-08T07:01:26.716Z"
+  },
+  "job": {
+    "id": 67,
+    "status": "failed",
+    "duration": 113.684059,
+    "started_at": "2026-12-08T06:59:32.890Z",
+    "finished_at": "2026-12-08T07:01:26.574Z"
+  },
+  "run_id": "8dd3d7ad94bd4b4a96cd8301850d925c",
+  "scan_seconds": 106.396974,
+  "profile": "full",
+  "mode": "parallel",
+  "status": "failed",
+  "scanners": {
+    "semgrep": {
+      "status": "technical_error",
+      "reason": "partial_analysis",
+      "seconds": 100.564,
+      "findings": null,
+      "error_types": {
+        "PartialParsing": 4
+      },
+      "manifest_targets": null,
+      "packages_reported": null,
+      "dependency_coverage": null
+    },
+    "trivy": {
+      "status": "complete",
+      "reason": null,
+      "seconds": 3.546,
+      "findings": 0,
+      "error_types": null,
+      "manifest_targets": 0,
+      "packages_reported": 0,
+      "dependency_coverage": {
+        "schema_version": 1,
+        "status": "no_package_evidence",
+        "completeness": "not_established",
+        "targets_reported": 0,
+        "ecosystems": {
+          "java": {
+            "status": "not_checked",
+            "targets": 0,
+            "package_records": 0,
+            "findings": 0
+          },
+          "javascript": {
+            "status": "not_checked",
+            "targets": 0,
+            "package_records": 0,
+            "findings": 0
+          },
+          "python": {
+            "status": "not_checked",
+            "targets": 0,
+            "package_records": 0,
+            "findings": 0
+          }
+        }
+      }
+    },
+    "gitleaks": {
+      "status": "complete",
+      "reason": null,
+      "seconds": 29.096,
+      "findings": 20,
+      "error_types": null,
+      "manifest_targets": null,
+      "packages_reported": null,
+      "dependency_coverage": null
+    },
+    "findsecbugs": {
+      "status": "not_configured",
+      "reason": "no_java_build_artifacts",
+      "seconds": null,
+      "findings": null,
+      "error_types": null,
+      "manifest_targets": null,
+      "packages_reported": null,
+      "dependency_coverage": null
+    }
+  },
+  "sast": {
+    "raw_signals": 165,
+    "scanned_paths": 8695,
+    "scanned_java_files": 7252,
+    "error_count": 4,
+    "error_type": "PartialParsing",
+    "grammar": "Java pattern matching in switch",
+    "published": false,
+    "signals_manually_verified": false
+  },
+  "dojo": {
+    "status": "incomplete",
+    "product_id": 37,
+    "tests": [
+      {
+        "scanner": "trivy",
+        "test_id": 281,
+        "title_matches_run": true,
+        "finding_count": 0
+      },
+      {
+        "scanner": "gitleaks",
+        "test_id": 282,
+        "title_matches_run": true,
+        "finding_count": 20
+      }
+    ]
+  },
+  "environment": {
+    "NCPU": 10,
+    "MemTotal": 8321712128,
+    "Architecture": "aarch64",
+    "ServerVersion": "29.4.0",
+    "OperatingSystem": "Docker Desktop"
+  },
+  "metrics": {
+    "vm": {
+      "samples": 269,
+      "nonavailable_peak_gib": 4.270053863525391,
+      "used_including_cache_peak_gib": 6.7646331787109375,
+      "swap_peak_mib": 0.0,
+      "cpu_busy_peak_cores": 4.569402228976697,
+      "vm_including_cache_plus_runner_rss_peak_gib": 6.8241424560546875,
+      "vm_nonavailable_plus_runner_rss_peak_gib": 4.329563140869141
+    },
+    "pipeline": {
+      "samples": 463,
+      "seconds": 117.04770994186401,
+      "memory_peak_gib": 3.8963241577148438,
+      "memory_median_gib": 3.6987571716308594,
+      "raw_memory_peak_gib": 4.7210235595703125,
+      "cpu_peak_cores": 4.425965207768462,
+      "runner_tree_rss_peak_mib": 294.328125,
+      "container_plus_runner_peak_gib": 3.9557418823242188
+    },
+    "scanners": {
+      "securecode-8dd3d7ad94bd4b4a96cd8301850d925c-semgrep": {
+        "samples": 396,
+        "memory_peak_mib": 411.5078125
+      },
+      "securecode-8dd3d7ad94bd4b4a96cd8301850d925c-gitleaks": {
+        "samples": 112,
+        "memory_peak_mib": 85.8203125
+      },
+      "securecode-8dd3d7ad94bd4b4a96cd8301850d925c-trivy": {
+        "samples": 12,
+        "memory_peak_mib": 44.98046875
+      }
+    },
+    "sampling_error_count": 0
+  },
+  "disk": {
+    "before-start": {
+      "volumes_bytes": 3007372837,
+      "images_logical_sum_bytes": 8548068019,
+      "all_build_cache_bytes": 13374654290,
+      "host_free_bytes": 15547187200
+    },
+    "after-import-source": {
+      "volumes_bytes": 3023664658,
+      "images_logical_sum_bytes": 8548068019,
+      "all_build_cache_bytes": 13374654290,
+      "host_free_bytes": 15536058368
+    },
+    "after-run": {
+      "volumes_bytes": 3025114527,
+      "images_logical_sum_bytes": 8548068018,
+      "all_build_cache_bytes": 13540226898,
+      "host_free_bytes": 15079350272
+    }
+  },
+  "limits": [
+    "No application build or runtime",
+    "No complete SCA evidence: Gradle source snapshot produced zero packages",
+    "SAST partial parsing failed; performance result is not a successful full security scan",
+    "Runner on macOS outside Docker VM, RSS approximation; CPU runner not separately measured",
+    "Source tests included; signal counts are not verified vulnerability counts",
+    "No lower CPU/RAM quota test"
+  ],
+  "recommendation": {
+    "vcpus": 8,
+    "application_ram_gib": 12,
+    "free_ssd_before_install_gb": 40,
+    "verified_minimum": false,
+    "note": "Resource estimate retained; successful full large-project analysis is not yet established"
+  }
+}

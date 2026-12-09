@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Almaty",
+  "environment": {
+    "NCPU": 10,
+    "MemTotal": 8321712128,
+    "Architecture": "aarch64",
+    "ServerVersion": "29.4.0",
+    "OperatingSystem": "Docker Desktop"
+  },
+  "host": {
+    "ram_gib": 16,
+    "logical_cpu": 10,
+    "runner_location": "macOS host; shell executor; concurrent=1"
+  },
+  "target": {
+    "commit": "59bdd755360cd8ebf825cf6fce34b730ca769b80",
+    "files": 25,
+    "source_bytes": 24198,
+    "archive_bytes": 9061,
+    "java_files": 13,
+    "description": "controlled Java demo; intentionally unsafe fixtures, no application build"
+  },
+  "runs": [
+    {
+      "pipeline": {
+        "id": 70,
+        "sha": "59bdd755360cd8ebf825cf6fce34b730ca769b80",
+        "status": "success",
+        "web_url": "http://127.0.0.1:8929/root/securecode-security-demo/-/pipelines/70",
+        "duration": 10,
+        "queued_duration": 2,
+        "created_at": "2026-12-08T06:25:18.054Z",
+        "started_at": "2026-12-08T06:25:20.670Z",
+        "finished_at": "2026-12-08T06:25:31.064Z"
+      },
+      "run_id": "f5e9a70518384e70968571ab5155e147",
+      "profile": "full",
+      "mode": "parallel",
+      "scan_seconds": 1.973587,
+      "scanners": {
+        "semgrep": {
+          "status": "complete",
+          "findings": 8,
+          "seconds": 1.25
+        },
+        "trivy": {
+          "status": "complete",
+          "findings": 72,
+          "seconds": 1.224
+        },
+        "gitleaks": {
+          "status": "complete",
+          "findings": 7,
+          "seconds": 0.843
+        },
+        "findsecbugs": {
+          "status": "not_configured",
+          "findings": null,
+          "seconds": null
+        }
+      },
+      "dojo": {
+        "status": "complete",
+        "product_id": 33,
+        "tests": [
+          {
+            "scanner": "semgrep",
+            "test_id": 275
+          },
+          {
+            "scanner": "trivy",
+            "test_id": 276
+          },
+          {
+            "scanner": "gitleaks",
+            "test_id": 277
+          }
+        ]
+      }
+    },
+    {
+      "pipeline": {
+        "id": 71,
+        "sha": "59bdd755360cd8ebf825cf6fce34b730ca769b80",
+        "status": "success",
+        "web_url": "http://127.0.0.1:8929/root/securecode-security-demo/-/pipelines/71",
+        "duration": 7,
+        "queued_duration": 1,
+        "started_at": "2026-12-08T06:28:28.159Z",
+        "finished_at": "2026-12-08T06:28:35.316Z"
+      },
+      "run_id": "fed7437fd85c4708a6401b7e224f0b12",
+      "profile": "full",
+      "mode": "parallel",
+      "scan_seconds": 1.418709,
+      "scanners": {
+        "semgrep": {
+          "status": "complete",
+          "findings": 8,
+          "seconds": 0.827
+        },
+        "trivy": {
+          "status": "complete",
+          "findings": 72,
+          "seconds": 0.461
+        },
+        "gitleaks": {
+          "status": "complete",
+          "findings": 7,
+          "seconds": 0.423
+        },
+        "findsecbugs": {
+          "status": "not_configured",
+          "findings": null,
+          "seconds": null
+        }
+      },
+      "dojo": {
+        "status": "complete",
+        "product_id": 33,
+        "tests": [
+          {
+            "scanner": "semgrep",
+            "test_id": 278
+          },
+          {
+            "scanner": "trivy",
+            "test_id": 279
+          },
+          {
+            "scanner": "gitleaks",
+            "test_id": 280
+          }
+        ]
+      }
+    }
+  ],
+  "metrics": {
+    "idle_container_median_gib": 3.0979766845703125,
+    "startup_cpu_vm_peak_cores": 5.333333333333333,
+    "repeat_container_sample_peak_gib": 3.421985626220703,
+    "repeat_container_and_runner_sample_peak_gib": 3.6267166137695312,
+    "repeat_runner_rss_peak_mib": 322.21875,
+    "vm_and_runner_simultaneous_nonavailable_peak_gib": 3.9370880126953125,
+    "vm_and_runner_simultaneous_with_cache_peak_gib": 6.102313995361328,
+    "vm_peak_nonavailable_gib": 3.7233619689941406,
+    "vm_peak_with_cache_gib": 5.907798767089844,
+    "swap_peak_mib": 0
+  },
+  "disk": {
+    "before": {
+      "volumes_bytes": 2998900863,
+      "logical_image_size_sum_bytes": 8548068019,
+      "all_docker_build_cache_bytes": 13043509074,
+      "host_free_bytes": 16131592192
+    },
+    "after_start": {
+      "volumes_bytes": 3000257004,
+      "logical_image_size_sum_bytes": 8548068019,
+      "all_docker_build_cache_bytes": 13043509074,
+      "host_free_bytes": 16065425408
+    },
+    "after_first": {
+      "volumes_bytes": 3002650549,
+      "logical_image_size_sum_bytes": 8548068017,
+      "all_docker_build_cache_bytes": 13209081682,
+      "host_free_bytes": 14518706176
+    },
+    "after_repeat": {
+      "volumes_bytes": 3004939745,
+      "logical_image_size_sum_bytes": 8548068019,
+      "all_docker_build_cache_bytes": 13374654290,
+      "host_free_bytes": 14330929152
+    }
+  },
+  "recommendation": {
+    "vcpus": 8,
+    "application_ram_gib": 12,
+    "free_ssd_before_install_gb": 40,
+    "free_ssd_operating_headroom_gb": 15,
+    "verified_minimum": false
+  },
+  "limitations": [
+    "Very small synthetic repository; no build or application runtime",
+    "Full local GitLab and Dojo measured, runner outside Docker VM",
+    "First container filter omitted ephemeral scanners; full VM probe captured them",
+    "Repeat sampled one OpenGrep container; very short Trivy/Gitleaks lifetimes not reliably sampled; VM probe covers all",
+    "Container samples 0.25–0.5 seconds, VM samples about 1 second; subinterval peaks may be missed",
+    "Runner CPU not separately measured; CPU figure covers Linux VM, not macOS runner",
+    "RSS sum is not PSS; VM plus runner uses nearest timestamps, not sum of independent maxima",
+    "Logical image sizes can double-count shared layers; host disk deltas include unrelated OS/Desktop activity",
+    "No lower VM or CPU limit test; no confirmed minimum claimed"
+  ],
+  "runtime": {
+    "base_commit": "c6074643f0c5d4171bcdb80a7faafb0f6c337c90",
+    "synced_local_worktree": true,
+    "compose_sha256": "d8d5ce92c5976d2a5c010abba546221d94c8b3cd946ac6e0c490d8d1fcedd558",
+    "gitlab_memory_limit_gib": 4,
+    "gitlab_cpu_limit": 4,
+    "rules_sha256": "0b9f3e1fbf2d1e50d6927eef41956be7e19af045553cd953b73c1e3f35c0afb2"
+  }
+}

@@ -2,7 +2,7 @@ name: securecode-dojo
 x-app: &app
   image: defectdojo/defectdojo-django:3.5.102@sha256:19d2510e0b9698f7214462630c795fb5efe2f4258a1606e928ecb5531dd2047b
   env_file: [.state/dojo.env]
-  restart: 'no'
+  restart: '${SERVER_RESTART:-no}'
   security_opt: [no-new-privileges:true]
 services:
   postgres:
@@ -10,15 +10,16 @@ services:
     env_file: [.state/postgres.env]
     volumes: [database:/var/lib/postgresql/data]
     mem_limit: 512m
-    restart: 'no'
+    restart: '${SERVER_RESTART:-no}'
   valkey:
     image: valkey/valkey:9.1.2-alpine@sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11
     command: [valkey-server, --maxmemory, 192mb, --maxmemory-policy, noeviction, --appendonly, 'yes']
     volumes: [queue:/data]
     mem_limit: 256m
-    restart: 'no'
+    restart: '${SERVER_RESTART:-no}'
   initializer:
     <<: *app
+    restart: 'no'
     env_file: [.state/dojo.env, .state/admin.env]
     depends_on: [postgres]
     entrypoint: [/wait-for-it.sh, 'postgres:5432', --, /entrypoint-initializer.sh]
@@ -60,12 +61,12 @@ services:
       DD_UWSGI_HOST: uwsgi
       DD_UWSGI_PORT: '3031'
       NGINX_METRICS_ENABLED: 'false'
-    ports: ['127.0.0.1:8088:8080']
+    ports: ['127.0.0.1:${DOJO_PORT:-8088}:8080']
     volumes:
       - media:/usr/share/nginx/html/media
       - ./ui/brand:/usr/share/nginx/html/static/afm:ro
     mem_limit: 128m
-    restart: 'no'
+    restart: '${SERVER_RESTART:-no}'
 volumes:
   database:
   media:

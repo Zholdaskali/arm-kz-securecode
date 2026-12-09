@@ -5,14 +5,14 @@ services:
     image: gitlab/gitlab-ce@sha256:392e6bd5bf118ae520e4038261a5ae39aea05de0d2299a162b4c822a9684cf9b
     hostname: securecode-gitlab
     ports:
-      - '127.0.0.1:8929:8929'
+      - '127.0.0.1:${GITLAB_PORT:-8929}:${GITLAB_PORT:-8929}'
     shm_size: 256m
     mem_limit: 4g
     cpus: 4
-    restart: 'no'
+    restart: '${SERVER_RESTART:-no}'
     environment:
       GITLAB_OMNIBUS_CONFIG: |
-        external_url 'http://127.0.0.1:8929'
+        external_url 'http://127.0.0.1:${GITLAB_PORT:-8929}'
         letsencrypt['enable'] = false
         gitlab_rails['gitlab_signup_enabled'] = false
         gitlab_rails['smtp_enable'] = false

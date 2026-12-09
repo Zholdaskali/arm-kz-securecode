@@ -20,7 +20,7 @@ def allowed(name):
     return bool(parts and not name.startswith('/') and '..' not in parts
                 and not EXCLUDED.intersection(parts)
                 and not any(p.startswith('.env') and p != '.env.example' for p in parts)
-                and not name.endswith(('.pyc', '.class'))
+                and not name.endswith(('.pyc', '.class', '.local.md'))
                 and (parts[0] in DIRECTORIES or name in INDIVIDUAL_FILES)
                 and not name.startswith(('docs/archive/', 'docs/image/')))
 

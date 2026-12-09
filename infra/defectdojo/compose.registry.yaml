@@ -1,0 +1,16 @@
+# Compose >= 2.24.4 (!override). Apply AFTER compose.yaml.
+services:
+  initializer:
+    image: ${SECURECODE_REGISTRY:?Set registry namespace}/securecode-dojo:${SECURECODE_VERSION:?Set version}
+  uwsgi:
+    image: ${SECURECODE_REGISTRY}/securecode-dojo:${SECURECODE_VERSION}
+    volumes: !override
+      - media:/app/media
+  celeryworker:
+    image: ${SECURECODE_REGISTRY}/securecode-dojo:${SECURECODE_VERSION}
+    volumes: !override
+      - media:/app/media
+  nginx:
+    image: ${SECURECODE_REGISTRY}/securecode-nginx:${SECURECODE_VERSION}
+    volumes: !override
+      - media:/usr/share/nginx/html/media

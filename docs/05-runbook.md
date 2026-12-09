@@ -1,5 +1,9 @@
 # 5. Запуск, демонстрация и повседневная работа
 
+**Новый Linux-сервер с установленной ОС:** [пошаговая инструкция деплоя с доступом через SSH](07-server-deployment.md).
+
+[Фактические замеры ресурсов полного стенда и условия пилота](06-deployment-resources.md).
+
 ## Текущая чистая демонстрация — 23 ноября 2026
 
 Активен один проект с контролируемыми ловушками. **Начните с
@@ -19,8 +23,7 @@ docker compose -f lab/local-gitlab/compose.yaml start gitlab
 
 # DefectDojo
 
-docker compose -f infra/defectdojo/compose.yaml start postgres valkey uwsgi
-celeryworker nginx
+docker compose -f infra/defectdojo/compose.yaml start postgres valkey uwsgi celeryworker nginx
 
 Docker Desktop должен быть запущен. После запуска открой:
 

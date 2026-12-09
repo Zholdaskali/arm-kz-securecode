@@ -38,3 +38,6 @@ htmlcov/
 *.log
 *.tmp
 *.swp
+
+# Local post-pilot tasks
+/docs/TODO.local.md

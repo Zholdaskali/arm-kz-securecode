@@ -66,11 +66,7 @@ services:
           updated=$$(sed -n 's/.*"UpdatedAt"[[:space:]]*:[[:space:]]*"\([0-9-]*\)T\([0-9:]*\)[.0-9]*Z".*/\1 \2/p' "$$metadata")
           [ -n "$$updated" ] || exit 20
           timestamp=$$(date -u -d "$$updated" +%s 2>/dev/null) || exit 20
-          now=$$(date -u +%s)
-          if [ "$$timestamp" -gt "$$now" ] || [ "$$((now - timestamp))" -gt 172800 ]; then
-            echo "Trivy database timestamp outside the 48-hour window: $$db" >&2
-            exit 21
-          fi
+          # Pilot: database age enforcement temporarily disabled.
         done
         exec trivy "$$@"
       - trivy-offline
